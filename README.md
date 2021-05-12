@@ -1,2 +1,2 @@
-# cheongmac-backend
-청맥병원 서버
+# nest-boilerplate-graphql
+A Nest.JS boilerplate project with graphql
