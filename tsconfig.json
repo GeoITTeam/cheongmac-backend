@@ -16,11 +16,7 @@
     "strict": true,
     "esModuleInterop": true, // for using third-party libraries (moment, ...)
     "paths": {
-      "@common/*": ["./src/common/*"],
-      "@infrastructure/*": ["./src/infrastructure/*"],
-      "@modules/*": ["./src/modules/*"],
-      "@notifications/*": ["./src/notifications/*"],
-      "@shared/*": ["./src/shared/*"]
+      "@/*": ["./src/*"]
     }
   }
 }
