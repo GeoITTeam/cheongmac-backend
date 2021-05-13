@@ -3,31 +3,31 @@ import { SetCompnayEntity } from '../entities';
 
 export class CompanyPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
-  readonly companyNo: string;
+  companyNo: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  readonly company: string;
+  company: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  readonly president: string;
+  president: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  readonly tel1: string;
+  tel1: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  readonly tel2: string;
+  tel2: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  readonly fax: string;
+  fax: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  readonly zipcode: string;
+  zipcode: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  readonly addr1: string;
+  addr1: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  readonly addr2: string;
+  addr2: string;
 }
 
 export const toCompanyPreview = (entity: SetCompnayEntity): CompanyPreviewDto => ({

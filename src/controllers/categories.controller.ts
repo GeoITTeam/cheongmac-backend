@@ -1,0 +1,18 @@
+import { Controller, Get, HttpStatus } from '@nestjs/common';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { toCategoriesPreview, CategoryPreviewDto } from '../dtos';
+import { CategoryRepository } from '../repositories';
+
+@Controller('Categories')
+@ApiTags('Categories')
+export default class CategoriesController {
+  constructor(private readonly categoryRepo: CategoryRepository) {}
+
+  @Get('')
+  @ApiOperation({ summary: '모든 메뉴 데이터 불러오기' })
+  @ApiResponse({ status: HttpStatus.OK, type: [CategoryPreviewDto] })
+  async getAllBoardsAsync(): Promise<CategoryPreviewDto[]> {
+    const categories = await this.categoryRepo.getAllAsync();
+    return toCategoriesPreview(categories);
+  }
+}

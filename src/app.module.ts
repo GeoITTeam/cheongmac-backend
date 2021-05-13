@@ -3,13 +3,13 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { BoardsController, CompaniesController } from './controllers';
-import { BoardEntity, SetCompnayEntity } from './entities';
-import { BoardRepository, SetCompnayRepository } from './repositories';
+import { BoardsController, CategoriesController, CompaniesController } from './controllers';
+import { BoardEntity, CategoryEntity, SetCompnayEntity } from './entities';
+import { BoardRepository, CategoryRepository, SetCompnayRepository } from './repositories';
 
-const allControllers = [BoardsController, CompaniesController];
-const allEntities = [BoardEntity, SetCompnayEntity];
-const allRepositories = [BoardRepository, SetCompnayRepository];
+const allControllers = [BoardsController, CategoriesController, CompaniesController];
+const allEntities = [BoardEntity, CategoryEntity, SetCompnayEntity];
+const allRepositories = [BoardRepository, CategoryRepository, SetCompnayRepository];
 
 @Module({
   imports: [
