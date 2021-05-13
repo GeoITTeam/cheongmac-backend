@@ -11,11 +11,6 @@ export default class BoardRepository {
   ) {}
 
   public async getAllAsync(): Promise<BoardEntity[]> {
-    return await this.entityRepo.find({
-      order: {
-        signdate: 'ASC',
-      },
-      take: 10,
-    });
+    return await this.entityRepo.find();
   }
 }

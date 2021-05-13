@@ -18,9 +18,4 @@ export const toBoardPreview = (entity: BoardEntity): BoardPreviewDto => ({
   contents: entity.contents,
 });
 
-export const toBoardsPreview = (entities: BoardEntity[]): BoardPreviewDto[] =>
-  entities.map((e) => ({
-    seq: e.seq,
-    subject: e.subject,
-    contents: e.contents,
-  }));
+export const toBoardsPreview = (entities: BoardEntity[]): BoardPreviewDto[] => entities.map((e) => toBoardPreview(e));
