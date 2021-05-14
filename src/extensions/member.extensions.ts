@@ -4,16 +4,16 @@ import { MemberEntity } from '../entities';
 
 const convertTypeFromValue = (value: string): string => {
   if (value === '1') {
-    return 'Admin';
+    return 'admin';
   }
   if (value === '2') {
-    return 'Manager';
+    return 'manager';
   }
   if (value === '8') {
-    return 'Withdrawal';
+    return 'withdrawal';
   }
 
-  return 'User';
+  return 'user';
 };
 
 export const toMemberPreview = (entity: MemberEntity): MemberPreviewDto => ({
