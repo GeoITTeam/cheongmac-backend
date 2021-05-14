@@ -1,0 +1,16 @@
+import { Repository } from 'typeorm/index';
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { PopupEntity } from '../entities';
+
+@Injectable()
+export default class PopupRepository {
+  constructor(
+    @InjectRepository(PopupEntity)
+    private readonly entityRepo: Repository<PopupEntity>,
+  ) {}
+
+  public async getAllAsync(): Promise<PopupEntity[]> {
+    return await this.entityRepo.find();
+  }
+}

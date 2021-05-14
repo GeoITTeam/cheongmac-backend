@@ -8,13 +8,15 @@ import {
   CategoriesController,
   CompaniesController,
   MembersController,
+  PopupsController,
   ReservationsController,
 } from './controllers';
-import { BoardEntity, CategoryEntity, MemberEntity, ReserveEntity, SetCompnayEntity } from './entities';
+import { BoardEntity, CategoryEntity, MemberEntity, PopupEntity, ReserveEntity, SetCompnayEntity } from './entities';
 import {
   BoardRepository,
   CategoryRepository,
   MemberRepository,
+  PopupRepository,
   ReserveRepository,
   SetCompnayRepository,
 } from './repositories';
@@ -24,13 +26,15 @@ const allControllers = [
   CategoriesController,
   CompaniesController,
   MembersController,
+  PopupsController,
   ReservationsController,
 ];
-const allEntities = [BoardEntity, CategoryEntity, MemberEntity, ReserveEntity, SetCompnayEntity];
+const allEntities = [BoardEntity, CategoryEntity, MemberEntity, PopupEntity, ReserveEntity, SetCompnayEntity];
 const allRepositories = [
   BoardRepository,
   CategoryRepository,
   MemberRepository,
+  PopupRepository,
   ReserveRepository,
   SetCompnayRepository,
 ];
