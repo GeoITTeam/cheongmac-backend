@@ -1,6 +1,7 @@
 import { Controller, Get, HttpStatus } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { toReservesPreview, ReservePreviewDto } from '../dtos';
+import { ReservePreviewDto } from '../dtos';
+import { toReservesPreview } from '../extensions';
 import { ReserveRepository } from '../repositories';
 
 @Controller('Reservations')

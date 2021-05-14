@@ -1,6 +1,6 @@
+import DayJS from 'dayjs';
 import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
-import { getCurrentTimestamp } from '@/shared/utils';
 
 export type CalendarType = '0' | '1' | '2';
 export type CheckEmailType = '0' | '1' | '2';
@@ -191,6 +191,6 @@ export default class MemberEntity {
 
   increaseVisit(): void {
     this.visit += 1;
-    this.lastlogindate = getCurrentTimestamp();
+    this.lastlogindate = DayJS(new Date()).unix();
   }
 }

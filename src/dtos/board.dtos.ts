@@ -1,21 +1,21 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { BoardEntity } from '../entities';
 
 export class BoardPreviewDto {
   @ApiProperty({ type: Number })
   seq: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
+  forumId: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  name: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
   subject: string;
 
-  @ApiProperty({ type: String })
-  contents: string;
+  @ApiProperty({ type: Date })
+  createdAt: Date;
+
+  @ApiProperty({ type: Date })
+  updatedAt: Date;
 }
-
-export const toBoardPreview = (entity: BoardEntity): BoardPreviewDto => ({
-  seq: entity.seq,
-  subject: entity.subject,
-  contents: entity.contents,
-});
-
-export const toBoardsPreview = (entities: BoardEntity[]): BoardPreviewDto[] => entities.map((e) => toBoardPreview(e));

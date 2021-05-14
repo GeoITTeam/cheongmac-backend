@@ -11,15 +11,8 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import {
-  toMemberPreview,
-  toMembersPreview,
-  toMemLoginsPreview,
-  MemberPreviewDto,
-  MemLoginPreviewDto,
-  SignInInput,
-  UpdateVisitInput,
-} from '../dtos';
+import { MemberPreviewDto, MemLoginPreviewDto, SignInInput, UpdateVisitInput } from '../dtos';
+import { toMemberPreview, toMembersPreview, toMemLoginsPreview } from '../extensions';
 import { MemberRepository, MemLoginRepository } from '../repositories';
 
 @Controller('Members')

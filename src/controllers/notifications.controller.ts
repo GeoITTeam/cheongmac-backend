@@ -1,6 +1,7 @@
 import { Controller, Get, HttpStatus } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { toSentSMSsPreview, SentSMSPreviewDto } from '../dtos';
+import { SentSMSPreviewDto } from '../dtos';
+import { toSentSMSsPreview } from '../extensions';
 import { SMSSendRepository } from '../repositories';
 
 @Controller('Notifications')

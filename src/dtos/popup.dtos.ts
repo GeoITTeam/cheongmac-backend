@@ -1,5 +1,4 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { PopupEntity } from '../entities';
 
 export class PopupPreviewDto {
   @ApiProperty({ type: Number })
@@ -16,6 +15,12 @@ export class PopupPreviewDto {
 
   @ApiProperty({ type: String, maxLength: 255 })
   attfileLink: string;
+
+  @ApiProperty({ type: Boolean })
+  isActive: boolean;
+
+  @ApiProperty({ type: Date })
+  updatedAt: Date;
 }
 
 export class CreatePopupInput {
@@ -31,13 +36,3 @@ export class CreatePopupInput {
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   attfileLink?: string;
 }
-
-export const toPopupPreview = (entity: PopupEntity): PopupPreviewDto => ({
-  seq: entity.seq,
-  title: entity.title,
-  userfile: entity.userfile,
-  savedir: entity.savedir,
-  attfileLink: entity.attfileLink,
-});
-
-export const toPopupsPreview = (entities: PopupEntity[]): PopupPreviewDto[] => entities.map((e) => toPopupPreview(e));

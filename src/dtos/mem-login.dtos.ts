@@ -1,5 +1,4 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { MemLoginEntity } from '../entities';
 
 export class MemLoginPreviewDto {
   @ApiProperty({ type: Number })
@@ -14,13 +13,3 @@ export class MemLoginPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   connReferer: string;
 }
-
-export const toMemLoginPreview = (entity: MemLoginEntity): MemLoginPreviewDto => ({
-  seq: entity.seq,
-  connDate: entity.connDate,
-  connIP: entity.connIP,
-  connReferer: entity.connReferer,
-});
-
-export const toMemLoginsPreview = (entities: MemLoginEntity[]): MemLoginPreviewDto[] =>
-  entities.map((e) => toMemLoginPreview(e));

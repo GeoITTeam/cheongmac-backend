@@ -1,6 +1,7 @@
 import { Controller, Get, HttpStatus } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { toBoardsPreview, BoardPreviewDto } from '../dtos';
+import { BoardPreviewDto } from '../dtos';
+import { toBoardsPreview } from '../extensions';
 import { BoardRepository } from '../repositories';
 
 @Controller('Boards')

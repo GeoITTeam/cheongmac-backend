@@ -1,7 +1,8 @@
 import { BadRequestException, Body, Controller, Get, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { toPopupPreview, toPopupsPreview, CreatePopupInput, PopupPreviewDto } from '../dtos';
+import { CreatePopupInput, PopupPreviewDto } from '../dtos';
 import { PopupEntity } from '../entities';
+import { toPopupPreview, toPopupsPreview } from '../extensions';
 import { PopupRepository } from '../repositories';
 
 @Controller('Popups')

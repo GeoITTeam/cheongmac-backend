@@ -1,6 +1,7 @@
 import { Controller, Get, HttpStatus, NotFoundException } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { toCompanyPreview, CompanyPreviewDto } from '../dtos';
+import { CompanyPreviewDto } from '../dtos';
+import { toCompanyPreview } from '../extensions';
 import { SetCompnayRepository } from '../repositories';
 
 @Controller('Companies')
