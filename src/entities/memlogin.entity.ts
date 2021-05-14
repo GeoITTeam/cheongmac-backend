@@ -25,5 +25,5 @@ export default class MemLoginEntity {
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly onnReferer: string;
+  readonly connReferer: string;
 }

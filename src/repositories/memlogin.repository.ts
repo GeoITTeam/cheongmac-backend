@@ -11,6 +11,6 @@ export default class MemLoginRepository {
   ) {}
 
   public async getAllAsync(): Promise<MemLoginEntity[]> {
-    return await this.entityRepo.find();
+    return await this.entityRepo.find({ take: 300 });
   }
 }
