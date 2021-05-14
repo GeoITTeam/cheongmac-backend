@@ -13,7 +13,7 @@ export default class ReservationsController {
   @ApiOperation({ summary: '모든 온라인 상담 데이터 불러오기' })
   @ApiResponse({ status: HttpStatus.OK, type: [ReservePreviewDto] })
   async getAllReservationsAsync(): Promise<ReservePreviewDto[]> {
-    const reserves = await this.reserveRepo.getAllAsync();
+    const reserves = await this.reserveRepo.findAllAsync();
     return toReservesPreview(reserves);
   }
 }

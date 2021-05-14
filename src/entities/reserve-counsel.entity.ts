@@ -1,0 +1,29 @@
+import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { ApiProperty } from '@nestjs/swagger';
+
+@Entity('crm_reserve_counsel')
+export default class ReserveCounselEntity {
+  @ApiProperty({ type: Number })
+  @PrimaryGeneratedColumn()
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'varchar', length: 255, default: '' })
+  uid: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ name: 'ans_type', type: 'varchar', length: 255, default: '' })
+  ansType: string;
+
+  @ApiProperty({ type: String })
+  @Column({ type: 'text', default: '' })
+  contents: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ name: 'admin_name', type: 'varchar', length: 255, default: '' })
+  adminName: string;
+
+  @ApiProperty({ type: Number })
+  @Column({ type: 'int', default: 0 })
+  signdate: number;
+}
