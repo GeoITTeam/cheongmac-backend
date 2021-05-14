@@ -10,6 +10,10 @@ export default class BoardRepository {
     private readonly entityRepo: Repository<BoardEntity>,
   ) {}
 
+  public async createAsync(entity: BoardEntity): Promise<BoardEntity> {
+    return await this.entityRepo.save(entity);
+  }
+
   public async getAllAsync(): Promise<BoardEntity[]> {
     return await this.entityRepo.find();
   }

@@ -1,5 +1,28 @@
 import { ApiProperty } from '@nestjs/swagger';
 
+export class BoardDetailDto {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  forumId: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  subject: string;
+
+  @ApiProperty({ type: String })
+  contents: string;
+
+  @ApiProperty({ type: Number })
+  ref: number;
+
+  @ApiProperty({ type: Date })
+  createdAt: Date;
+
+  @ApiProperty({ type: Date })
+  updatedAt: Date;
+}
+
 export class BoardPreviewDto {
   @ApiProperty({ type: Number })
   seq: number;
@@ -13,9 +36,23 @@ export class BoardPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   subject: string;
 
+  @ApiProperty({ type: Number })
+  ref: number;
+
   @ApiProperty({ type: Date })
   createdAt: Date;
 
   @ApiProperty({ type: Date })
   updatedAt: Date;
+}
+
+export class CreateBoardInput {
+  @ApiProperty({ enum: ['notice', 'contribution', 'news', 'media', 'care_postscript'] })
+  forumId: 'notice' | 'contribution' | 'news' | 'media' | 'care_postscript';
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  subject: string;
+
+  @ApiProperty({ type: String })
+  contents: string;
 }

@@ -21,7 +21,7 @@ export default class PopupsController {
   @Post('')
   @ApiOperation({ summary: '팝업 등록' })
   @ApiResponse({ status: HttpStatus.OK, type: PopupPreviewDto, description: '새로운 팝업이 등록되었습니다.' })
-  async createPopipAsync(@Body() data: CreatePopupInput): Promise<PopupPreviewDto> {
+  async createPopupAsync(@Body() data: CreatePopupInput): Promise<PopupPreviewDto> {
     if (!data) {
       throw new BadRequestException('PopupsController.createPopipAsync: 팝업생성 데이터를 찾을 수 없습니다.');
     }

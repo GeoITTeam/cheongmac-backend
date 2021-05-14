@@ -1,12 +1,23 @@
 import DayJS from 'dayjs';
-import { BoardPreviewDto } from '../dtos';
+import { BoardDetailDto, BoardPreviewDto } from '../dtos';
 import { BoardEntity } from '../entities';
+
+export const toBoardDetail = (entity: BoardEntity): BoardDetailDto => ({
+  seq: entity.seq,
+  forumId: entity.forumId,
+  subject: entity.subject,
+  contents: entity.contents,
+  ref: entity.ref,
+  createdAt: DayJS.unix(entity.signdate).toDate(),
+  updatedAt: DayJS.unix(entity.uptodate).toDate(),
+});
 
 export const toBoardPreview = (entity: BoardEntity): BoardPreviewDto => ({
   seq: entity.seq,
   forumId: entity.forumId,
   name: entity.name,
   subject: entity.subject,
+  ref: entity.ref,
   createdAt: DayJS.unix(entity.signdate).toDate(),
   updatedAt: DayJS.unix(entity.uptodate).toDate(),
 });

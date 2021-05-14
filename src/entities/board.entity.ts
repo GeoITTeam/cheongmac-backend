@@ -1,3 +1,4 @@
+import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 
@@ -186,4 +187,12 @@ export default class BoardEntity {
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'prev_user_code', type: 'varchar', length: 255, nullable: true })
   prevUserCode: string;
+
+  constructor(forumId: string, subject: string, contents: string) {
+    this.forumId = forumId;
+    this.subject = subject;
+    this.contents = contents;
+    this.signdate = DayJS(new Date()).unix();
+    this.uptodate = DayJS(new Date()).unix();
+  }
 }
