@@ -1,3 +1,4 @@
 export { default as BoardEntity } from './board.entity';
 export { default as CategoryEntity } from './category.entity';
+export { default as MemberEntity } from './member.entity';
 export { default as SetCompnayEntity } from './set-company.entity';
