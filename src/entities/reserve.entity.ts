@@ -148,6 +148,6 @@ export default class ReserveEntity {
   readonly ref: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'tmp_keyt', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'tmp_key', type: 'varchar', length: 255, default: '' })
   readonly tmpKey: string;
 }

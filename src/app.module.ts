@@ -3,13 +3,37 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { BoardsController, CategoriesController, CompaniesController, MembersController } from './controllers';
-import { BoardEntity, CategoryEntity, MemberEntity, SetCompnayEntity } from './entities';
-import { BoardRepository, CategoryRepository, MemberRepository, SetCompnayRepository } from './repositories';
+import {
+  BoardsController,
+  CategoriesController,
+  CompaniesController,
+  MembersController,
+  ReservationsController,
+} from './controllers';
+import { BoardEntity, CategoryEntity, MemberEntity, ReserveEntity, SetCompnayEntity } from './entities';
+import {
+  BoardRepository,
+  CategoryRepository,
+  MemberRepository,
+  ReserveRepository,
+  SetCompnayRepository,
+} from './repositories';
 
-const allControllers = [BoardsController, CategoriesController, CompaniesController, MembersController];
-const allEntities = [BoardEntity, CategoryEntity, MemberEntity, SetCompnayEntity];
-const allRepositories = [BoardRepository, CategoryRepository, MemberRepository, SetCompnayRepository];
+const allControllers = [
+  BoardsController,
+  CategoriesController,
+  CompaniesController,
+  MembersController,
+  ReservationsController,
+];
+const allEntities = [BoardEntity, CategoryEntity, MemberEntity, ReserveEntity, SetCompnayEntity];
+const allRepositories = [
+  BoardRepository,
+  CategoryRepository,
+  MemberRepository,
+  ReserveRepository,
+  SetCompnayRepository,
+];
 
 @Module({
   imports: [
