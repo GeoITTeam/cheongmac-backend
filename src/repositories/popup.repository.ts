@@ -10,6 +10,10 @@ export default class PopupRepository {
     private readonly entityRepo: Repository<PopupEntity>,
   ) {}
 
+  public async createAsync(entity: PopupEntity): Promise<PopupEntity> {
+    return await this.entityRepo.save(entity);
+  }
+
   public async getAllAsync(): Promise<PopupEntity[]> {
     return await this.entityRepo.find();
   }

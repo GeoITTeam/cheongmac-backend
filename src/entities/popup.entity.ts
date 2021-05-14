@@ -85,4 +85,11 @@ export default class PopupEntity {
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
   signdate: number;
+
+  constructor(title: string, userfile: string, savedir: string, attfileLink = '') {
+    this.title = title;
+    this.userfile = userfile;
+    this.savedir = savedir;
+    this.attfileLink = attfileLink;
+  }
 }

@@ -10,8 +10,8 @@ export default class MemberRepository {
     private readonly entityRepo: Repository<MemberEntity>,
   ) {}
 
-  public createAsync(entity: MemberEntity): Promise<MemberEntity> {
-    return this.entityRepo.save(entity);
+  public async createAsync(entity: MemberEntity): Promise<MemberEntity> {
+    return await this.entityRepo.save(entity);
   }
 
   public async findAllAsync(): Promise<MemberEntity[]> {
@@ -26,7 +26,7 @@ export default class MemberRepository {
     });
   }
 
-  public updateAsync(entity: MemberEntity): Promise<MemberEntity> {
-    return this.entityRepo.save(entity);
+  public async updateAsync(entity: MemberEntity): Promise<MemberEntity> {
+    return await this.entityRepo.save(entity);
   }
 }

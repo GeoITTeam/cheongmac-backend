@@ -1,6 +1,7 @@
-import { Controller, Get, HttpStatus } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { toPopupsPreview, PopupPreviewDto } from '../dtos';
+import { toPopupPreview, toPopupsPreview, CreatePopupInput, PopupPreviewDto } from '../dtos';
+import { PopupEntity } from '../entities';
 import { PopupRepository } from '../repositories';
 
 @Controller('Popups')
@@ -14,5 +15,19 @@ export default class PopupsController {
   async getAllPopupsAsync(): Promise<PopupPreviewDto[]> {
     const popups = await this.popupRepo.getAllAsync();
     return toPopupsPreview(popups);
+  }
+
+  @Post('')
+  @ApiOperation({ summary: '팝업 등록' })
+  @ApiResponse({ status: HttpStatus.OK, type: PopupPreviewDto, description: '새로운 팝업이 등록되었습니다.' })
+  async createPopipAsync(@Body() data: CreatePopupInput): Promise<PopupPreviewDto> {
+    if (!data) {
+      throw new BadRequestException('PopupsController.createPopipAsync: 팝업생성 데이터를 찾을 수 없습니다.');
+    }
+
+    const newEntity = new PopupEntity(data.title, data.userfile, data.savedir, data.attfileLink);
+    const newPopup = await this.popupRepo.createAsync(newEntity);
+
+    return toPopupPreview(newPopup);
   }
 }
