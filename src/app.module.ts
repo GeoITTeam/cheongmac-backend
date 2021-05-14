@@ -8,10 +8,19 @@ import {
   CategoriesController,
   CompaniesController,
   MembersController,
+  NotificationsController,
   PopupsController,
   ReservationsController,
 } from './controllers';
-import { BoardEntity, CategoryEntity, MemberEntity, PopupEntity, ReserveEntity, SetCompnayEntity } from './entities';
+import {
+  BoardEntity,
+  CategoryEntity,
+  MemberEntity,
+  PopupEntity,
+  ReserveEntity,
+  SetCompnayEntity,
+  SMSSendEntity,
+} from './entities';
 import {
   BoardRepository,
   CategoryRepository,
@@ -19,6 +28,7 @@ import {
   PopupRepository,
   ReserveRepository,
   SetCompnayRepository,
+  SMSSendRepository,
 } from './repositories';
 
 const allControllers = [
@@ -26,10 +36,19 @@ const allControllers = [
   CategoriesController,
   CompaniesController,
   MembersController,
+  NotificationsController,
   PopupsController,
   ReservationsController,
 ];
-const allEntities = [BoardEntity, CategoryEntity, MemberEntity, PopupEntity, ReserveEntity, SetCompnayEntity];
+const allEntities = [
+  BoardEntity,
+  CategoryEntity,
+  MemberEntity,
+  PopupEntity,
+  ReserveEntity,
+  SetCompnayEntity,
+  SMSSendEntity,
+];
 const allRepositories = [
   BoardRepository,
   CategoryRepository,
@@ -37,6 +56,7 @@ const allRepositories = [
   PopupRepository,
   ReserveRepository,
   SetCompnayRepository,
+  SMSSendRepository,
 ];
 
 @Module({
