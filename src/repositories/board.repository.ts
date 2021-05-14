@@ -14,11 +14,19 @@ export default class BoardRepository {
     return await this.entityRepo.save(entity);
   }
 
-  public async getAllAsync(): Promise<BoardEntity[]> {
+  public async findBySeqAsync(seq: number): Promise<BoardEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        seq,
+      },
+    });
+  }
+
+  public async findAllAsync(): Promise<BoardEntity[]> {
     return await this.entityRepo.find();
   }
 
-  async findCareReviewAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+  public async findCareReviewAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: 'care_postscript',
@@ -31,7 +39,7 @@ export default class BoardRepository {
     });
   }
 
-  async findContributionAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+  public async findContributionAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: 'contribution',
@@ -44,7 +52,7 @@ export default class BoardRepository {
     });
   }
 
-  async findMediaAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+  public async findMediaAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: 'media',
@@ -57,7 +65,7 @@ export default class BoardRepository {
     });
   }
 
-  async findNewsAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+  public async findNewsAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: 'news',
@@ -70,7 +78,7 @@ export default class BoardRepository {
     });
   }
 
-  async findNoticeAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+  public async findNoticeAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: 'notice',
@@ -81,5 +89,9 @@ export default class BoardRepository {
       skip,
       take,
     });
+  }
+
+  public async updateAsync(entity: BoardEntity): Promise<BoardEntity> {
+    return await this.entityRepo.save(entity);
   }
 }

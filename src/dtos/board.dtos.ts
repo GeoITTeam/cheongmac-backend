@@ -62,3 +62,17 @@ export class CreateBoardInput {
   @ApiProperty({ type: String })
   contents: string;
 }
+
+export class UpdateBoardInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ enum: ['notice', 'contribution', 'news', 'media', 'care_postscript'] })
+  forumId: 'notice' | 'contribution' | 'news' | 'media' | 'care_postscript';
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  subject: string;
+
+  @ApiProperty({ type: String })
+  contents: string;
+}

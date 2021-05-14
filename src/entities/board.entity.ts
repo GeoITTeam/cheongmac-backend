@@ -195,4 +195,11 @@ export default class BoardEntity {
     this.signdate = DayJS(new Date()).unix();
     this.uptodate = DayJS(new Date()).unix();
   }
+
+  updateContents(forumId: string, subject: string, contents: string): void {
+    this.forumId = forumId;
+    this.subject = subject;
+    this.contents = contents;
+    this.uptodate = DayJS(new Date()).unix();
+  }
 }

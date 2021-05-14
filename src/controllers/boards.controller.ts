@@ -1,6 +1,16 @@
-import { BadRequestException, Body, Controller, Get, HttpStatus, Post, Query } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  HttpStatus,
+  NotFoundException,
+  Post,
+  Put,
+  Query,
+} from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CreateBoardInput, BoardDetailDto, BoardPreviewDto, PaginatedItemsViewModel } from '../dtos';
+import { CreateBoardInput, BoardDetailDto, BoardPreviewDto, PaginatedItemsViewModel, UpdateBoardInput } from '../dtos';
 import { BoardEntity } from '../entities';
 import { toBoardDetail, toBoardsPreview } from '../extensions';
 import { BoardRepository } from '../repositories';
@@ -14,7 +24,7 @@ export default class BoardsController {
   @ApiOperation({ summary: '모든 게시판 데이터 불러오기' })
   @ApiResponse({ status: HttpStatus.OK, type: [BoardPreviewDto] })
   async getAllBoardsAsync(): Promise<BoardPreviewDto[]> {
-    const boards = await this.boardRepo.getAllAsync();
+    const boards = await this.boardRepo.findAllAsync();
     return toBoardsPreview(boards);
   }
 
@@ -95,5 +105,24 @@ export default class BoardsController {
     const newBoard = await this.boardRepo.createAsync(newEntity);
 
     return toBoardDetail(newBoard);
+  }
+
+  @Put('')
+  @ApiOperation({ summary: '게시글 수정' })
+  @ApiResponse({ status: HttpStatus.OK, type: BoardDetailDto, description: '해당 게시글이 수정되었습니다.' })
+  async updateBoardAsync(@Body() data: UpdateBoardInput): Promise<BoardDetailDto> {
+    if (!data) {
+      throw new BadRequestException('BoardsController.updateBoardAsync: 게시글생성 데이터를 찾을 수 없습니다.');
+    }
+
+    const board = await this.boardRepo.findBySeqAsync(data.seq);
+    if (!board) {
+      throw new NotFoundException('BoardsController.updateBoardAsync: 해당 게시글을 찾을 수 없습니다.');
+    }
+
+    board.updateContents(data.forumId, data.subject, data.contents);
+    await this.boardRepo.updateAsync(board);
+
+    return toBoardDetail(board);
   }
 }
