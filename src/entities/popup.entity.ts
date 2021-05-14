@@ -8,11 +8,11 @@ export type PopupType = 'window' | 'layer' | 'sum';
 export default class PopupEntity {
   @ApiProperty({ type: Number })
   @PrimaryGeneratedColumn()
-  readonly seq: number;
+  seq: number;
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   @Column({ type: 'varchar', length: 255, nullable: true })
-  readonly code?: string;
+  code?: string;
 
   @ApiProperty({ enum: ['window', 'layer', 'sum'] })
   @Column({
@@ -20,51 +20,51 @@ export default class PopupEntity {
     enum: ['window', 'layer', 'sum'],
     nullable: true,
   })
-  readonly ptype: PopupType;
+  ptype: PopupType;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly title: string;
+  title: string;
 
   @ApiProperty({ type: String })
   @Column({ type: 'longtext', nullable: true })
-  readonly contents?: string;
+  contents?: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly userfile: string;
+  userfile: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly savedir: string;
+  savedir: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'attfile_link', type: 'varchar', length: 255, default: '' })
-  readonly attfileLink: string;
+  attfileLink: string;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly toplocation: number;
+  toplocation: number;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly leftlocation: number;
+  leftlocation: number;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly widthsize: number;
+  widthsize: number;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly heightsize: number;
+  heightsize: number;
 
   @ApiProperty({ type: String, maxLength: 3 })
   @Column({ type: 'char', length: 3, default: '0' })
-  readonly chkscroll: string;
+  chkscroll: string;
 
   @ApiProperty({ type: String, maxLength: 3 })
   @Column({ type: 'char', length: 3, default: '0' })
-  readonly chkdisplay: string;
+  chkdisplay: string;
 
   @ApiProperty({ enum: ['0', '1', '2'] })
   @Column({
@@ -72,17 +72,17 @@ export default class PopupEntity {
     enum: ['0', '1', '2'],
     default: '0',
   })
-  readonly chkdate: CheckDateType;
+  chkdate: CheckDateType;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly startdate: string;
+  startdate: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly enddate: string;
+  enddate: string;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly signdate: number;
+  signdate: number;
 }

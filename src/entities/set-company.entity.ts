@@ -5,89 +5,89 @@ import { ApiProperty } from '@nestjs/swagger';
 export default class SetCompnayEntity {
   @ApiProperty({ type: Number })
   @PrimaryGeneratedColumn()
-  readonly seq: number;
+  seq: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'company_no', type: 'varchar', length: 255, default: '' })
-  readonly companyNo: string;
+  companyNo: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly company: string;
+  company: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly bizNum: string;
+  bizNum: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly president: string;
+  president: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'president_hp', type: 'varchar', length: 255, default: '' })
-  readonly presidentHp: string;
+  presidentHp: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'president_email', type: 'varchar', length: 255, default: '' })
-  readonly presidentEmail: string;
+  presidentEmail: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly tel1: string;
+  tel1: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly tel2: string;
+  tel2: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly tel3: string;
+  tel3: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly fax: string;
+  fax: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly zipcode: string;
+  zipcode: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly addr1: string;
+  addr1: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly addr2: string;
+  addr2: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly upjong: string;
+  upjong: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly uptae: string;
+  uptae: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly charge: string;
+  charge: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'charge_tel', type: 'varchar', length: 255, default: '' })
-  readonly chargeTel: string;
+  chargeTel: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'charge_telline', type: 'varchar', length: 255, default: '' })
-  readonly chargeTelline: string;
+  chargeTelline: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'charge_hp', type: 'varchar', length: 255, default: '' })
-  readonly chargeHp: string;
+  chargeHp: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'charge_email', type: 'varchar', length: 255, default: '' })
-  readonly chargeEmail: string;
+  chargeEmail: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly opendate: string;
+  opendate: string;
 }

@@ -1,5 +1,6 @@
 import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
+import { getCurrentTimestamp } from '@/shared/utils';
 
 export type CalendarType = '0' | '1' | '2';
 export type CheckEmailType = '0' | '1' | '2';
@@ -9,60 +10,60 @@ export type CheckSMSType = '0' | '1' | '2';
 export default class MemberEntity {
   @ApiProperty({ type: Number })
   @PrimaryGeneratedColumn()
-  readonly seq: number;
+  seq: number;
 
   @ApiProperty({ type: Number, nullable: true })
   @Column({ name: 'user_group', type: 'int', nullable: true })
-  readonly userGroup?: number;
+  userGroup?: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'user_code', type: 'varchar', length: 255 })
-  readonly userCode: string;
+  userCode: string;
 
   @ApiProperty({ type: String, maxLength: 3 })
   @Column({ name: 'user_type', type: 'char', length: 3, default: '9' })
-  readonly userType: string;
+  userType: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255 })
   @Index({ unique: true })
-  readonly id: string;
+  id: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255 })
-  readonly passwd: string;
+  passwd: string;
 
   @ApiProperty({ type: Number, nullable: true })
   @Column({ name: 'pw_question', type: 'int', nullable: true })
-  readonly pwQuestion?: number;
+  pwQuestion?: number;
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   @Column({ name: 'pw_answer', type: 'varchar', length: 255, nullable: true })
-  readonly pwAnswer?: string;
+  pwAnswer?: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly name: string;
+  name: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly jumin: string;
+  jumin: string;
 
   @ApiProperty({ type: String, maxLength: 3 })
   @Column({ type: 'char', length: 3, default: '9' })
-  readonly sex: string;
+  sex: string;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly age: number;
+  age: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly tel: string;
+  tel: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly hp: string;
+  hp: string;
 
   @ApiProperty({ enum: ['0', '1', '2'] })
   @Column({
@@ -70,39 +71,39 @@ export default class MemberEntity {
     enum: ['0', '1', '2'],
     default: '2',
   })
-  readonly chksms: CheckSMSType;
+  chksms: CheckSMSType;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly zipcode: string;
+  zipcode: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly addr1: string;
+  addr1: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly addr2: string;
+  addr2: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly sido: string;
+  sido: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly gugun: string;
+  gugun: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly dong: string;
+  dong: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'email_id', type: 'varchar', length: 255, default: '' })
-  readonly emailId: string;
+  emailId: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'email_domain', type: 'varchar', length: 255, default: '' })
-  readonly emailDomain: string;
+  emailDomain: string;
 
   @ApiProperty({ enum: ['0', '1', '2'] })
   @Column({
@@ -110,11 +111,11 @@ export default class MemberEntity {
     enum: ['0', '1', '2'],
     default: '2',
   })
-  readonly chkemail: CheckEmailType;
+  chkemail: CheckEmailType;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly birthday: string;
+  birthday: string;
 
   @ApiProperty({ enum: ['0', '1', '2'] })
   @Column({
@@ -122,69 +123,74 @@ export default class MemberEntity {
     enum: ['0', '1', '2'],
     default: '0',
   })
-  readonly calendar: CalendarType;
+  calendar: CalendarType;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly duty: string;
+  duty: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'join_motive', type: 'varchar', length: 255, default: '' })
-  readonly joinMotive: string;
+  joinMotive: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'join_motive_etc', type: 'varchar', length: 255, default: '' })
-  readonly joinMotiveEtc: string;
+  joinMotiveEtc: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly interest: string;
+  interest: string;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly signdate: number;
+  signdate: number;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly modifydate: number;
+  modifydate: number;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 9 })
-  readonly per: number;
+  per: number;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly visit: number;
+  visit: number;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly lastlogindate: number;
+  lastlogindate: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly connIP: string;
+  connIP: string;
 
   @ApiProperty({ type: String })
   @Column({ type: 'text', default: '' })
-  readonly etc: string;
+  etc: string;
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   @Column({ name: 'LOCALADMIN', type: 'varchar', length: 255, nullable: true })
-  readonly localadmin?: string;
+  localadmin?: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'recomm_user_code', type: 'varchar', length: 255, default: '' })
-  readonly recommUserCode: string;
+  recommUserCode: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'recomm_name', type: 'varchar', length: 255, default: '' })
-  readonly recommName: string;
+  recommName: string;
 
   @ApiProperty({ type: String, maxLength: 3 })
   @Column({ name: 'mem_target_int', type: 'char', length: 3, default: '0' })
-  readonly memTargetInt: string;
+  memTargetInt: string;
 
   @ApiProperty({ type: String, maxLength: 3 })
   @Column({ name: 'mem_target_op', type: 'char', length: 3, default: '0' })
-  readonly memTargetOp: string;
+  memTargetOp: string;
+
+  increaseVisit(): void {
+    this.visit += 1;
+    this.lastlogindate = getCurrentTimestamp();
+  }
 }

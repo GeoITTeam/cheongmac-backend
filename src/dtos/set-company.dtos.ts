@@ -28,6 +28,12 @@ export class CompanyPreviewDto {
 
   @ApiProperty({ type: String, maxLength: 255 })
   addr2: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  charge: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  chargeTel: string;
 }
 
 export const toCompanyPreview = (entity: SetCompnayEntity): CompanyPreviewDto => ({
@@ -40,6 +46,8 @@ export const toCompanyPreview = (entity: SetCompnayEntity): CompanyPreviewDto =>
   zipcode: entity.zipcode,
   addr1: entity.addr1,
   addr2: entity.addr2,
+  charge: entity.charge,
+  chargeTel: entity.chargeTel,
 });
 
 export const toCompaniesPreview = (entities: SetCompnayEntity[]): CompanyPreviewDto[] =>

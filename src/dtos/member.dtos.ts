@@ -21,7 +21,23 @@ export class MemberPreviewDto {
   hp: string;
 
   @ApiProperty({ type: Number })
+  signdate: number;
+
+  @ApiProperty({ type: Number })
   lastlogindate: number;
+}
+
+export class SignInInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  id: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  passwd: string;
+}
+
+export class UpdateVisitInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  id: string;
 }
 
 export const toMemberPreview = (entity: MemberEntity): MemberPreviewDto => ({
@@ -31,6 +47,7 @@ export const toMemberPreview = (entity: MemberEntity): MemberPreviewDto => ({
   id: entity.id,
   name: entity.name,
   hp: entity.hp,
+  signdate: entity.signdate,
   lastlogindate: entity.lastlogindate,
 });
 

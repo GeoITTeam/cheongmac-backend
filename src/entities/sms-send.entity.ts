@@ -7,31 +7,31 @@ export type SentSMSType = '0' | '1' | '2';
 export default class SMSSendEntity {
   @ApiProperty({ type: Number })
   @PrimaryGeneratedColumn()
-  readonly seq: number;
+  seq: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly uid: string;
+  uid: string;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly resuid: number;
+  resuid: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'send_user_code', type: 'varchar', length: 255, default: '' })
-  readonly sendUserCode: string;
+  sendUserCode: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'send_user_name', type: 'varchar', length: 255, default: '' })
-  readonly sendUserName: string;
+  sendUserName: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'rev_user_code', type: 'varchar', length: 255, default: '' })
-  readonly revUserCode: string;
+  revUserCode: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'rev_user_name', type: 'varchar', length: 255, default: '' })
-  readonly revUserName: string;
+  revUserName: string;
 
   @ApiProperty({ enum: ['0', '1', '2'] })
   @Column({
@@ -40,29 +40,29 @@ export default class SMSSendEntity {
     enum: ['0', '1', '2'],
     default: '1',
   })
-  readonly smsType: SentSMSType;
+  smsType: SentSMSType;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'sms_to', type: 'varchar', length: 255, default: '' })
-  readonly smsTo: string;
+  smsTo: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'sms_from', type: 'varchar', length: 255, default: '' })
-  readonly smsFrom: string;
+  smsFrom: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
-  readonly msg: string;
+  msg: string;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'datetime', default: '0000-00-00 00:00:00' })
-  readonly reqdate: Date;
+  reqdate: Date;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
-  readonly signdate: number;
+  signdate: number;
 
   @ApiProperty({ type: String, maxLength: 3 })
   @Column({ type: 'char', length: 3, default: '01' })
-  readonly chkstate: string;
+  chkstate: string;
 }

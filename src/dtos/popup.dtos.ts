@@ -13,6 +13,9 @@ export class PopupPreviewDto {
 
   @ApiProperty({ type: String, maxLength: 255 })
   savedir: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  attfileLink: string;
 }
 
 export const toPopupPreview = (entity: PopupEntity): PopupPreviewDto => ({
@@ -20,6 +23,7 @@ export const toPopupPreview = (entity: PopupEntity): PopupPreviewDto => ({
   title: entity.title,
   userfile: entity.userfile,
   savedir: entity.savedir,
+  attfileLink: entity.attfileLink,
 });
 
 export const toPopupsPreview = (entities: PopupEntity[]): PopupPreviewDto[] => entities.map((e) => toPopupPreview(e));
