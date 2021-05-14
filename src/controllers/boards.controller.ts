@@ -1,6 +1,6 @@
-import { BadRequestException, Body, Controller, Get, HttpStatus, Post } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CreateBoardInput, BoardDetailDto, BoardPreviewDto } from '../dtos';
+import { BadRequestException, Body, Controller, Get, HttpStatus, Post, Query } from '@nestjs/common';
+import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { CreateBoardInput, BoardDetailDto, BoardPreviewDto, PaginatedItemsViewModel } from '../dtos';
 import { BoardEntity } from '../entities';
 import { toBoardDetail, toBoardsPreview } from '../extensions';
 import { BoardRepository } from '../repositories';
@@ -16,6 +16,71 @@ export default class BoardsController {
   async getAllBoardsAsync(): Promise<BoardPreviewDto[]> {
     const boards = await this.boardRepo.getAllAsync();
     return toBoardsPreview(boards);
+  }
+
+  @Get('careReview')
+  @ApiOperation({ summary: '치료후기 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getCareReviewAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
+    const [boards, totalItems] = await this.boardRepo.findCareReviewAsync(pageIndex, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
+  }
+
+  @Get('contribution')
+  @ApiOperation({ summary: '착한청맥 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getContributionAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
+    const [boards, totalItems] = await this.boardRepo.findContributionAsync(pageIndex, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
+  }
+
+  @Get('media')
+  @ApiOperation({ summary: '청맥뉴스 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getMediaAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
+    const [boards, totalItems] = await this.boardRepo.findMediaAsync(pageIndex, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
+  }
+
+  @Get('news')
+  @ApiOperation({ summary: '연구학회 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getNewsAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
+    const [boards, totalItems] = await this.boardRepo.findNewsAsync(pageIndex, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
+  }
+
+  @Get('notice')
+  @ApiOperation({ summary: '공지사항 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getNoticeAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
+    const [boards, totalItems] = await this.boardRepo.findNoticeAsync(pageIndex, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 
   @Post('')

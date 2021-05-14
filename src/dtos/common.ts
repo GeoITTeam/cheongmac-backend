@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsNotEmpty } from 'class-validator';
 
-export default class PaginatedItemsViewModel<T> {
+export class PaginatedItemsViewModel<T> {
   @ApiProperty({ type: Number })
   @IsNotEmpty()
   pageIndex: number;
