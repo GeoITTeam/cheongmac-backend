@@ -17,6 +17,8 @@ export const toBoardPreview = (entity: BoardEntity): BoardPreviewDto => ({
   forumId: entity.forumId,
   name: entity.name,
   subject: entity.subject,
+  savedir: entity.savedir,
+  userfile: entity.userfile,
   ref: entity.ref,
   createdAt: DayJS.unix(entity.signdate).toDate(),
   updatedAt: DayJS.unix(entity.uptodate).toDate(),

@@ -36,6 +36,12 @@ export class BoardPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   subject: string;
 
+  @ApiProperty({ type: String, maxLength: 255 })
+  savedir: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  userfile: string;
+
   @ApiProperty({ type: Number })
   ref: number;
 
