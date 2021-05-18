@@ -32,6 +32,8 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe());
   app.useGlobalFilters(new AllExceptionsFilter());
 
+  app.enableCors();
+
   const options = new DocumentBuilder()
     .setTitle('Api v1')
     .setDescription('청맥병원 API 문서')
