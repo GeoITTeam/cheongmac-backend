@@ -1,5 +1,5 @@
 import { Controller, Body, Delete, NotAcceptableException, Post, Req, ForbiddenException } from '@nestjs/common';
-import { ApiConsumes, ApiTags } from '@nestjs/swagger';
+import { ApiConsumes, ApiTags, ApiOperation } from '@nestjs/swagger';
 import { FastifyRequest } from 'fastify';
 import { ApiFile, ApiFiles } from '../infrastructure/decorators';
 import { BlobService } from '../shared/services';
@@ -11,6 +11,7 @@ export default class UploadController {
   constructor(private readonly blobSvc: BlobService) {}
 
   @Delete('editor/image')
+  @ApiOperation({ summary: 'Blob 에서 에디터 내부의 이미지 삭제 (Single)' })
   async deleteImage(@Body() req: DeleteEditorImageInput): Promise<boolean> {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
       throw new ForbiddenException('UploadController.deleteImage: blob container name not found');
@@ -22,6 +23,7 @@ export default class UploadController {
   }
 
   @Delete('editor/images')
+  @ApiOperation({ summary: 'Blob 에서 에디터 내부의 이미지 삭제 (Multiple)' })
   async deleteImages(@Body() req: DeleteEditorImagesInput): Promise<boolean> {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
       throw new ForbiddenException('UploadController.deleteImage: blob container name not found');
@@ -35,6 +37,7 @@ export default class UploadController {
   @Post('editor/image')
   @ApiConsumes('multipart/form-data')
   @ApiFile('image')
+  @ApiOperation({ summary: 'Blob 에에디터 내부의 이미지 업로드 (Single)' })
   async uploadImage(@Req() req: FastifyRequest): Promise<string> {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
       throw new ForbiddenException('UploadController.uploadImage: blob container name not found');
@@ -52,6 +55,7 @@ export default class UploadController {
   @Post('editor/images')
   @ApiConsumes('multipart/form-data')
   @ApiFiles('images')
+  @ApiOperation({ summary: 'Blob 에에디터 내부의 이미지 업로드 (Multiple)' })
   async uploadImages(@Req() req: FastifyRequest): Promise<string[]> {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
       throw new ForbiddenException('UploadController.uploadImages: blob container name not found');
