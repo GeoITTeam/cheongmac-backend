@@ -1,5 +1,6 @@
 import FastifyCompress from 'fastify-compress';
 import FastifyHelmet from 'fastify-helmet';
+import FastifyMultipart from 'fastify-multipart';
 import FastifyRateLimiter from 'fastify-rate-limit';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -25,6 +26,7 @@ async function bootstrap() {
       },
     },
   });
+  fAdapt.register(FastifyMultipart);
 
   const app = await NestFactory.create<NestFastifyApplication>(AppModule, fAdapt);
   app.useGlobalPipes(new ValidationPipe());

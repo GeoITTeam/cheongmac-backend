@@ -27,6 +27,7 @@
     "lint-staged": "lint-staged"
   },
   "dependencies": {
+    "@azure/storage-blob": "^12.5.0",
     "@nestjs/common": "^7.6.15",
     "@nestjs/config": "^0.6.3",
     "@nestjs/core": "^7.6.15",
@@ -43,6 +44,7 @@
     "dayjs": "^1.10.4",
     "fastify-compress": "^3.4.2",
     "fastify-helmet": "^5.3.1",
+    "fastify-multipart": "^4.0.5",
     "fastify-rate-limit": "^5.5.0",
     "fastify-swagger": "^4.7.0",
     "mysql": "^2.18.1",
@@ -57,6 +59,7 @@
     "@nestjs/cli": "^7.6.0",
     "@nestjs/schematics": "^7.3.1",
     "@types/bcrypt": "^5.0.0",
+    "@types/busboy": "^0.2.3",
     "@types/crypto-js": "^4.0.1",
     "@types/jest": "^26.0.23",
     "@types/node": "^15.0.2",

@@ -7,3 +7,4 @@ export * from './popup.dtos';
 export * from './reserve.dtos';
 export * from './set-company.dtos';
 export * from './sms-send.dtos';
+export * from './upload.dtos';

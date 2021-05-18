@@ -11,6 +11,7 @@ import {
   NotificationsController,
   PopupsController,
   ReservationsController,
+  UploadController,
 } from './controllers';
 import {
   BoardEntity,
@@ -34,6 +35,7 @@ import {
   SetCompnayRepository,
   SMSSendRepository,
 } from './repositories';
+import SharedModule from './shared/shared.module';
 
 const allControllers = [
   BoardsController,
@@ -43,6 +45,7 @@ const allControllers = [
   NotificationsController,
   PopupsController,
   ReservationsController,
+  UploadController,
 ];
 const allEntities = [
   BoardEntity,
@@ -83,6 +86,7 @@ const allRepositories = [
       ssl: true,
     }),
     TypeOrmModule.forFeature([...allEntities]),
+    SharedModule,
   ],
   controllers: [AppController, ...allControllers],
   providers: [AppService, ...allRepositories],
