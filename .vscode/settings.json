@@ -22,5 +22,11 @@
   },
   "javascript.preferences.importModuleSpecifier": "relative",
   "typescript.preferences.importModuleSpecifier": "relative",
-  "prettier.configPath": ".prettierrc.json"
+  "prettier.configPath": ".prettierrc.json",
+  "appService.zipIgnorePattern": [
+    "node_modules{,/**}",
+    ".vscode{,/**}"
+  ],
+  "appService.defaultWebAppToDeploy": "/subscriptions/833c03a2-1089-4a1c-adcf-88a4fcc8baba/resourceGroups/cheongmac/providers/Microsoft.Web/sites/CheongmacBackend",
+  "appService.deploySubpath": "."
 }
