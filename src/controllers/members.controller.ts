@@ -11,9 +11,17 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { MemberPreviewDto, MemLoginPreviewDto, SignInInput, UpdateVisitInput } from '../dtos';
-import { toMemberPreview, toMembersPreview, toMemLoginsPreview } from '../extensions';
+import {
+  MemberDetailDto,
+  MemberPreviewDto,
+  MemLoginPreviewDto,
+  SignInInput,
+  SignUpInput,
+  UpdateVisitInput,
+} from '../dtos';
+import { toMemberDetail, toMemberPreview, toMembersPreview, toMemLoginsPreview } from '../extensions';
 import { MemberRepository, MemLoginRepository } from '../repositories';
+import { MemberEntity } from '../entities';
 
 @Controller('Members')
 @ApiTags('Members')
@@ -52,7 +60,30 @@ export default class MembersController {
       throw new UnauthorizedException('MembersController.signInAsync: 비밀번호가 올바르지 않습니다.');
     }
 
-    return toMemberPreview(member);
+    return toMemberDetail(member);
+  }
+
+  @Post('signUp')
+  @ApiOperation({ summary: '회원가입' })
+  @ApiResponse({ status: HttpStatus.OK, type: MemberPreviewDto, description: '회원가입이 완료되었습니다.' })
+  async signUpAsync(@Body() data: SignUpInput): Promise<MemberDetailDto> {
+    if (!data) {
+      throw new BadRequestException('MembersController.signUpAsync: 회원가입에 필요한 데이터를 찾을 수 없습니다.');
+    }
+
+    const newEntity = new MemberEntity(
+      data.id,
+      data.password,
+      data.name,
+      data.hp,
+      data.userType,
+      data.sex,
+      data.emailId,
+      data.emailDomain,
+    );
+    const newMember = await this.memberRepo.createAsync(newEntity);
+
+    return toMemberDetail(newMember);
   }
 
   @Put('visit')

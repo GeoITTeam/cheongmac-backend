@@ -1,5 +1,5 @@
 import DayJS from 'dayjs';
-import { MemberPreviewDto } from '../dtos';
+import { MemberDetailDto, MemberPreviewDto } from '../dtos';
 import { MemberEntity } from '../entities';
 
 const convertTypeFromValue = (value: string): string => {
@@ -16,9 +16,21 @@ const convertTypeFromValue = (value: string): string => {
   return 'user';
 };
 
+export const toMemberDetail = (entity: MemberEntity): MemberDetailDto => ({
+  seq: entity.seq,
+  userType: convertTypeFromValue(entity.userType),
+  id: entity.id,
+  name: entity.name,
+  sex: entity.sex,
+  hp: entity.hp,
+  emailId: entity.emailId,
+  emailDomain: entity.emailDomain,
+  createdAt: DayJS.unix(entity.signdate).toDate(),
+  lastlogindate: DayJS.unix(entity.lastlogindate).toDate(),
+});
+
 export const toMemberPreview = (entity: MemberEntity): MemberPreviewDto => ({
   seq: entity.seq,
-  userCode: entity.userCode,
   userType: convertTypeFromValue(entity.userType),
   id: entity.id,
   name: entity.name,

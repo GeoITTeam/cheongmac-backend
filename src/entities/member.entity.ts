@@ -1,3 +1,4 @@
+import CryptoJS from 'crypto-js';
 import DayJS from 'dayjs';
 import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
@@ -50,7 +51,7 @@ export default class MemberEntity {
   jumin: string;
 
   @ApiProperty({ type: String, maxLength: 3 })
-  @Column({ type: 'char', length: 3, default: '9' })
+  @Column({ type: 'char', length: 3, default: '1' })
   sex: string;
 
   @ApiProperty({ type: Number })
@@ -188,6 +189,28 @@ export default class MemberEntity {
   @ApiProperty({ type: String, maxLength: 3 })
   @Column({ name: 'mem_target_op', type: 'char', length: 3, default: '0' })
   memTargetOp: string;
+
+  constructor(
+    id: string,
+    password: string,
+    name: string,
+    hp: string,
+    userType = '9',
+    sex = '1',
+    emailId = '',
+    emailDomain = '',
+  ) {
+    this.id = id;
+    this.passwd = CryptoJS.MD5(password).toString();
+    this.name = name;
+    this.hp = hp;
+    this.userType = userType;
+    this.sex = sex;
+    this.emailId = emailId;
+    this.emailDomain = emailDomain;
+    this.signdate = DayJS(new Date()).unix();
+    this.lastlogindate = DayJS(new Date()).unix();
+  }
 
   increaseVisit(): void {
     this.visit += 1;

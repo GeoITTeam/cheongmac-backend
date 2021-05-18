@@ -1,13 +1,42 @@
 import { ApiProperty } from '@nestjs/swagger';
 
+export class MemberDetailDto {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 3 })
+  userType: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  id: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  name: string;
+
+  @ApiProperty({ type: String, maxLength: 3 })
+  sex: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  hp: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  emailId: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  emailDomain: string;
+
+  @ApiProperty({ type: Date })
+  createdAt: Date;
+
+  @ApiProperty({ type: Date })
+  lastlogindate: Date;
+}
+
 export class MemberPreviewDto {
   @ApiProperty({ type: Number })
   seq: number;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  userCode: string;
-
-  @ApiProperty({ type: String, maxLength: 255 })
+  @ApiProperty({ type: String, maxLength: 3 })
   userType: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
@@ -32,6 +61,32 @@ export class SignInInput {
 
   @ApiProperty({ type: String, maxLength: 255 })
   passwd: string;
+}
+
+export class SignUpInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  id: string;
+
+  @ApiProperty({ enum: ['1', '2', '9'], nullable: true })
+  userType?: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  password: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  name: string;
+
+  @ApiProperty({ enum: ['1', '2'], nullable: true })
+  sex?: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  hp: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  emailId?: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  emailDomain?: string;
 }
 
 export class UpdateVisitInput {
