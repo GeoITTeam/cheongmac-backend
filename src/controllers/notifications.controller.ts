@@ -1,7 +1,8 @@
+import lodash from 'lodash';
 import { BadRequestException, Body, Controller, Get, HttpStatus, Post, Query } from '@nestjs/common';
 import { ApiQuery, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Cafe24SMSService } from '../shared/services';
-import { PaginatedItemsViewModel, SendSMSInput, SentSMSPreviewDto } from '../dtos';
+import { PaginatedItemsViewModel, SendSMSInput, SendMultipleSMSInput, SentSMSPreviewDto } from '../dtos';
 import { SMSSendEntity } from '../entities';
 import { toSentSMSsPreview } from '../extensions';
 import { SMSSendRepository } from '../repositories';
@@ -53,5 +54,35 @@ export default class NotificationsController {
     }
 
     return remainingCount;
+  }
+
+  @Post('sms/multiple')
+  @ApiOperation({ summary: 'Cafe 24 SMS 다중 보내기' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async sendMultipleSMSAsync(@Body() data: SendMultipleSMSInput): Promise<number> {
+    if (!data) {
+      throw new BadRequestException(
+        'NotificationsController.sendMultipleSMSAsync: SMS 전송 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    let totalRemainingCount = -1;
+    for await (const receiver of data.receiverData) {
+      const remainingCount = await this.smsSvc.sendSMSAsync(receiver.to, data.msg);
+      if (remainingCount) {
+        const newEntity = new SMSSendEntity(
+          data.senderUsername,
+          receiver.receiverUsername,
+          receiver.to,
+          process.env.CAFE24_SMS_FROM ?? '',
+          data.msg,
+        );
+        await this.smsRepo.createAsync(newEntity);
+
+        totalRemainingCount = remainingCount;
+      }
+    }
+
+    return totalRemainingCount;
   }
 }

@@ -38,3 +38,23 @@ export class SendSMSInput {
   @ApiProperty({ type: String, maxLength: 255 })
   msg: string;
 }
+
+export class ReceiverData {
+  @ApiProperty({ type: String, maxLength: 255 })
+  receiverUsername: string;
+
+  @ApiProperty({ type: String })
+  @IsPhoneNumber('KR')
+  to: string;
+}
+
+export class SendMultipleSMSInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  senderUsername: string;
+
+  @ApiProperty({ type: [ReceiverData] })
+  receiverData: ReceiverData[];
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  msg: string;
+}
