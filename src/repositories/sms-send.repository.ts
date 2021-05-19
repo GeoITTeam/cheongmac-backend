@@ -10,7 +10,21 @@ export default class SMSSendRepository {
     private readonly entityRepo: Repository<SMSSendEntity>,
   ) {}
 
+  public async createAsync(entity: SMSSendEntity): Promise<SMSSendEntity> {
+    return await this.entityRepo.save(entity);
+  }
+
   public async getAllAsync(): Promise<SMSSendEntity[]> {
     return await this.entityRepo.find();
+  }
+
+  public async findByDescAsync(skip?: number, take?: number): Promise<[SMSSendEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
   }
 }

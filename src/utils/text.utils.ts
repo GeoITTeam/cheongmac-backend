@@ -1,0 +1,2 @@
+export const encodeBase64 = (value: string): string => Buffer.from(value, 'utf8').toString('base64');
+export const decodeBase64 = (base64Value: string): string => Buffer.from(base64Value, 'base64').toString('ascii');

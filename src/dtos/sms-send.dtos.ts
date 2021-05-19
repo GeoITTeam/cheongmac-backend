@@ -1,3 +1,4 @@
+import { IsPhoneNumber } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class SentSMSPreviewDto {
@@ -21,4 +22,19 @@ export class SentSMSPreviewDto {
 
   @ApiProperty({ type: Date })
   createdAt: Date;
+}
+
+export class SendSMSInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  senderUsername: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  receiverUsername: string;
+
+  @ApiProperty({ type: String })
+  @IsPhoneNumber('KR')
+  to: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  msg: string;
 }

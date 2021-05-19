@@ -1,3 +1,4 @@
+import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 
@@ -65,4 +66,14 @@ export default class SMSSendEntity {
   @ApiProperty({ type: String, maxLength: 3 })
   @Column({ type: 'char', length: 3, default: '01' })
   chkstate: string;
+
+  constructor(senderUsername: string, receiverUsername: string, smsTo: string, smsFrom: string, msg: string) {
+    this.sendUserName = senderUsername;
+    this.revUserName = receiverUsername;
+    this.smsTo = smsTo;
+    this.smsFrom = smsFrom;
+    this.msg = msg;
+    this.reqdate = new Date();
+    this.signdate = DayJS(new Date()).unix();
+  }
 }
