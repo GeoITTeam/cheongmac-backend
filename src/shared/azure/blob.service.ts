@@ -56,7 +56,7 @@ export default class BlobService {
     try {
       const mpBuffer = await file.toBuffer();
       const containerClient = this.blobClient.getContainerClient(containerName);
-      const blockBlobClient = containerClient.getBlockBlobClient(`${DayJS(new Date()).unix()}_${file.filename}`);
+      const blockBlobClient = containerClient.getBlockBlobClient(`${DayJS(new Date()).valueOf()}_${file.filename}`);
 
       const fileBuffer = this.toArrayBuffer(mpBuffer);
 
@@ -83,7 +83,7 @@ export default class BlobService {
       for await (const file of files) {
         const mpBuffer = await file.toBuffer();
         const containerClient = this.blobClient.getContainerClient(containerName);
-        const blockBlobClient = containerClient.getBlockBlobClient(`${DayJS(new Date()).unix()}_${file.filename}`);
+        const blockBlobClient = containerClient.getBlockBlobClient(`${DayJS(new Date()).valueOf()}_${file.filename}`);
 
         const fileBuffer = this.toArrayBuffer(mpBuffer);
 
