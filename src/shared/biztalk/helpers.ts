@@ -1,0 +1,23 @@
+import { AlimTalkButton } from './interfaces';
+
+export const getTemplate01Button = (): AlimTalkButton => ({
+  name: '예약',
+  type: 'AL',
+  /* eslint-disable max-len */
+  scheme_android:
+    'https://map.naver.com/v5/entry/place/13350806?c=14366822.8606949,4185199.3501993,13,0,0,0,dh&placePath=%2Fhome%3Fentry=plt',
+  scheme_ios:
+    'https://map.naver.com/v5/entry/place/13350806?c=14366822.8606949,4185199.3501993,13,0,0,0,dh&placePath=%2Fhome%3Fentry=plt',
+  url_mobile:
+    'https://map.naver.com/v5/entry/place/13350806?c=14366822.8606949,4185199.3501993,13,0,0,0,dh&placePath=%2Fhome%3Fentry=plt',
+  url_pc:
+    'https://map.naver.com/v5/entry/place/13350806?c=14366822.8606949,4185199.3501993,13,0,0,0,dh&placePath=%2Fhome%3Fentry=plt',
+  /* eslint-enable */
+});
+
+export const getTemplate02Button = (): AlimTalkButton => ({
+  name: '예약안내',
+  type: 'WL',
+  url_mobile: 'http://www.yeshazi.com/',
+  url_pc: 'http://www.yeshazi.com/',
+});

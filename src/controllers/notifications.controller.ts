@@ -1,8 +1,16 @@
-import lodash from 'lodash';
+import { AxiosResponse } from 'axios';
+import { catchError, map, switchMap } from 'rxjs/operators';
 import { BadRequestException, Body, Controller, Get, HttpStatus, Post, Query } from '@nestjs/common';
 import { ApiQuery, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { Cafe24SMSService } from '../shared/services';
-import { PaginatedItemsViewModel, SendSMSInput, SendMultipleSMSInput, SentSMSPreviewDto } from '../dtos';
+import { BiztalkService, Cafe24SMSService } from '../shared/services';
+import { BizAlimTalkResponse } from '../shared/biztalk/interfaces';
+import {
+  PaginatedItemsViewModel,
+  SendAlimTalkInput,
+  SendSMSInput,
+  SendMultipleSMSInput,
+  SentSMSPreviewDto,
+} from '../dtos';
 import { SMSSendEntity } from '../entities';
 import { toSentSMSsPreview } from '../extensions';
 import { SMSSendRepository } from '../repositories';
@@ -10,7 +18,11 @@ import { SMSSendRepository } from '../repositories';
 @Controller('Notifications')
 @ApiTags('Notifications')
 export default class NotificationsController {
-  constructor(private readonly smsRepo: SMSSendRepository, private readonly smsSvc: Cafe24SMSService) {}
+  constructor(
+    private readonly smsRepo: SMSSendRepository,
+    private readonly bizSvc: BiztalkService,
+    private readonly smsSvc: Cafe24SMSService,
+  ) {}
 
   @Get('sms')
   @ApiOperation({ summary: '모든 발송된 SMS 데이터 불러오기' })
@@ -33,9 +45,35 @@ export default class NotificationsController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toSentSMSsPreview(data));
   }
 
+  @Post('alimTalk')
+  @ApiOperation({ summary: '비즈톡 카카오톡 알림톡 보내기' })
+  @ApiResponse({ status: HttpStatus.OK })
+  sendAlimTalk(@Body() data: SendAlimTalkInput): string {
+    if (!data) {
+      throw new BadRequestException(
+        'NotificationsController.sendAlimTalkSAsync: 알림톡 전송 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    this.bizSvc.getToken().pipe(
+      switchMap((resToken) => {
+        if (resToken.data.token) {
+          return this.bizSvc.sendKaKaoAlimTalk(resToken.data.token, data.to, data.message, data.templateCode);
+        }
+
+        return resToken.data.responseCode;
+      }),
+      catchError((err) => {
+        throw new Error('NotificationsController.sendAlimTalk: 알 수 없는 오류가 발생했습니다.');
+      }),
+    );
+
+    return 'OK';
+  }
+
   @Post('sms')
   @ApiOperation({ summary: 'Cafe 24 SMS 보내기' })
-  @ApiResponse({ status: HttpStatus.OK })
+  @ApiResponse({ status: HttpStatus.OK, type: Number, description: 'SMS 가 성공적으로 발송되었습니다.' })
   async sendSMSAsync(@Body() data: SendSMSInput): Promise<number> {
     if (!data) {
       throw new BadRequestException('NotificationsController.sendSMSAsync: SMS 전송 데이터를 찾을 수 없습니다.');
@@ -58,7 +96,7 @@ export default class NotificationsController {
 
   @Post('sms/multiple')
   @ApiOperation({ summary: 'Cafe 24 SMS 다중 보내기' })
-  @ApiResponse({ status: HttpStatus.OK })
+  @ApiResponse({ status: HttpStatus.OK, type: Number, description: 'SMS 가 성공적으로 발송되었습니다.' })
   async sendMultipleSMSAsync(@Body() data: SendMultipleSMSInput): Promise<number> {
     if (!data) {
       throw new BadRequestException(

@@ -16,6 +16,24 @@ export class BoardDetailDto {
   @ApiProperty({ type: Number })
   ref: number;
 
+  @ApiProperty({ type: String })
+  atthacmentUrl1?: string;
+
+  @ApiProperty({ type: String })
+  atthacmentName1?: string;
+
+  @ApiProperty({ type: String })
+  atthacmentUrl2?: string;
+
+  @ApiProperty({ type: String })
+  atthacmentName2?: string;
+
+  @ApiProperty({ type: String })
+  atthacmentUrl3?: string;
+
+  @ApiProperty({ type: String })
+  atthacmentName3?: string;
+
   @ApiProperty({ type: Date })
   createdAt: Date;
 
@@ -75,4 +93,9 @@ export class UpdateBoardInput {
 
   @ApiProperty({ type: String })
   contents: string;
+}
+
+export class DeleteBoardInput {
+  @ApiProperty({ type: Number })
+  seq: number;
 }

@@ -24,6 +24,47 @@ export class SentSMSPreviewDto {
   createdAt: Date;
 }
 
+export class SendAlimTalkInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  senderUsername: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  receiverUsername: string;
+
+  @ApiProperty({ type: String })
+  @IsPhoneNumber('KR')
+  to: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  message: string;
+
+  @ApiProperty({ type: String, maxLength: 3 })
+  templateCode: '01' | '02';
+}
+
+export class AlimTalkReceiverData {
+  @ApiProperty({ type: String, maxLength: 255 })
+  receiverUsername: string;
+
+  @ApiProperty({ type: String })
+  @IsPhoneNumber('KR')
+  to: string;
+}
+
+export class SendAlimTalkBatchInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  senderUsername: string;
+
+  @ApiProperty({ type: [AlimTalkReceiverData] })
+  receiverData: AlimTalkReceiverData[];
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  message: string;
+
+  @ApiProperty({ type: String, maxLength: 3 })
+  templateCode: '01' | '02';
+}
+
 export class SendSMSInput {
   @ApiProperty({ type: String, maxLength: 255 })
   senderUsername: string;

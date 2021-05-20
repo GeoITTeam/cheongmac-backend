@@ -8,6 +8,12 @@ export const toBoardDetail = (entity: BoardEntity): BoardDetailDto => ({
   subject: entity.subject,
   contents: entity.contents,
   ref: entity.ref,
+  atthacmentUrl1: `${entity.savedir1}${entity.attfilename1}`,
+  atthacmentName1: entity.userfile1,
+  atthacmentUrl2: `${entity.savedir2}${entity.attfilename2}`,
+  atthacmentName2: entity.userfile2,
+  atthacmentUrl3: `${entity.savedir3}${entity.attfilename3}`,
+  atthacmentName3: entity.userfile3,
   createdAt: DayJS.unix(entity.signdate).toDate(),
   updatedAt: DayJS.unix(entity.uptodate).toDate(),
 });

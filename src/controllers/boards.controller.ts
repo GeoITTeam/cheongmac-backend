@@ -2,6 +2,8 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Delete,
+  ForbiddenException,
   Get,
   HttpStatus,
   NotFoundException,
@@ -10,15 +12,23 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CreateBoardInput, BoardDetailDto, BoardPreviewDto, PaginatedItemsViewModel, UpdateBoardInput } from '../dtos';
+import {
+  BoardDetailDto,
+  BoardPreviewDto,
+  CreateBoardInput,
+  DeleteBoardInput,
+  PaginatedItemsViewModel,
+  UpdateBoardInput,
+} from '../dtos';
 import { BoardEntity } from '../entities';
 import { toBoardDetail, toBoardsPreview } from '../extensions';
 import { BoardRepository } from '../repositories';
+import { BlobService } from '../shared/services';
 
 @Controller('Boards')
 @ApiTags('Boards')
 export default class BoardsController {
-  constructor(private readonly boardRepo: BoardRepository) {}
+  constructor(private readonly boardRepo: BoardRepository, private readonly blobSvc: BlobService) {}
 
   @Get('')
   @ApiOperation({ summary: '모든 게시판 데이터 불러오기' })
@@ -124,5 +134,36 @@ export default class BoardsController {
     await this.boardRepo.updateAsync(board);
 
     return toBoardDetail(board);
+  }
+
+  @Delete('')
+  @ApiOperation({ summary: '게시글 삭제' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 게시글이 삭제되었습니다.' })
+  async deleteBoardAsync(@Body() data: DeleteBoardInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException('BoardsController.deleteBoardAsync: 게시글생성 데이터를 찾을 수 없습니다.');
+    }
+    if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
+      throw new ForbiddenException('BoardsController.deleteBoardAsync: blob container name not found');
+    }
+
+    const board = await this.boardRepo.findBySeqAsync(data.seq);
+    if (!board) {
+      throw new NotFoundException('BoardsController.deleteBoardAsync: 해당 게시글을 찾을 수 없습니다.');
+    }
+
+    if (board.attfilename1) {
+      await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, board.attfilename1);
+    }
+    if (board.attfilename2) {
+      await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, board.attfilename2);
+    }
+    if (board.attfilename3) {
+      await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, board.attfilename3);
+    }
+
+    await this.boardRepo.deleteByEntityAsync(board);
+
+    return true;
   }
 }

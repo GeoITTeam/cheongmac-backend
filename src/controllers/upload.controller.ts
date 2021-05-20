@@ -1,43 +1,118 @@
-import { Controller, Body, Delete, NotAcceptableException, Post, Req, ForbiddenException } from '@nestjs/common';
+import {
+  Controller,
+  Body,
+  Delete,
+  NotAcceptableException,
+  Post,
+  Req,
+  ForbiddenException,
+  NotFoundException,
+} from '@nestjs/common';
 import { ApiConsumes, ApiTags, ApiOperation } from '@nestjs/swagger';
 import { FastifyRequest } from 'fastify';
 import { ApiFile, ApiFiles } from '../infrastructure/decorators';
 import { BlobService } from '../shared/services';
-import { DeleteEditorImageInput, DeleteEditorImagesInput } from '../dtos';
+import {
+  DeleteAttachmentInput,
+  DeleteAttachmentByBoardInput,
+  DeleteEditorImageInput,
+  DeleteEditorImagesInput,
+} from '../dtos';
+import { BoardRepository } from '../repositories';
+import { getKeyByValue } from '../utils';
 
 @ApiTags('Upload')
 @Controller('upload')
 export default class UploadController {
-  constructor(private readonly blobSvc: BlobService) {}
+  constructor(private readonly boardRepo: BoardRepository, private readonly blobSvc: BlobService) {}
+
+  @Delete('attachment')
+  @ApiOperation({ summary: 'Blob 에서 게시글 첨부파일 삭제 (Single)' })
+  async deleteAttachment(@Body() data: DeleteAttachmentInput): Promise<boolean> {
+    if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
+      throw new ForbiddenException('UploadController.deleteAttachment: blob container name not found');
+    }
+
+    await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, data.fileName);
+
+    return true;
+  }
+
+  @Delete('attachment/by/board')
+  @ApiOperation({ summary: '게시글 첨부파일 삭제 by Board seq (Single)' })
+  async deleteAttachmentByBoardSeq(@Body() data: DeleteAttachmentByBoardInput): Promise<boolean> {
+    if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
+      throw new ForbiddenException('UploadController.deleteAttachment: blob container name not found');
+    }
+
+    await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, data.fileName);
+
+    const board = await this.boardRepo.findBySeqAsync(data.boardSeq);
+    if (!board) {
+      throw new NotFoundException('UploadController.deleteAttachment: Board not found');
+    }
+
+    const tableName = getKeyByValue(board, data.fileName);
+    if (tableName === 'attfilename1') {
+      board.updateAttachment1('', '', '');
+    }
+    if (tableName === 'attfilename2') {
+      board.updateAttachment2('', '', '');
+    }
+    if (tableName === 'attfilename3') {
+      board.updateAttachment3('', '', '');
+    }
+    await this.boardRepo.updateAsync(board);
+
+    return true;
+  }
 
   @Delete('editor/image')
   @ApiOperation({ summary: 'Blob 에서 에디터 내부의 이미지 삭제 (Single)' })
-  async deleteImage(@Body() req: DeleteEditorImageInput): Promise<boolean> {
+  async deleteImage(@Body() data: DeleteEditorImageInput): Promise<boolean> {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
       throw new ForbiddenException('UploadController.deleteImage: blob container name not found');
     }
 
-    await this.blobSvc.deleteBlobAsync(process.env.BLOB_EDITOR_CONTAINER, req.fileName);
+    await this.blobSvc.deleteBlobAsync(process.env.BLOB_EDITOR_CONTAINER, data.fileName);
 
     return true;
   }
 
   @Delete('editor/images')
   @ApiOperation({ summary: 'Blob 에서 에디터 내부의 이미지 삭제 (Multiple)' })
-  async deleteImages(@Body() req: DeleteEditorImagesInput): Promise<boolean> {
+  async deleteImages(@Body() data: DeleteEditorImagesInput): Promise<boolean> {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
       throw new ForbiddenException('UploadController.deleteImage: blob container name not found');
     }
 
-    await this.blobSvc.deleteBlobsAsync(process.env.BLOB_EDITOR_CONTAINER, req.fileNames);
+    await this.blobSvc.deleteBlobsAsync(process.env.BLOB_EDITOR_CONTAINER, data.fileNames);
 
     return true;
+  }
+
+  @Post('attachment')
+  @ApiConsumes('multipart/form-data')
+  @ApiFile('image')
+  @ApiOperation({ summary: 'Blob 에 게시판 첨부파일 업로드 (Single)' })
+  async uploadAttachment(@Req() req: FastifyRequest): Promise<string> {
+    if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
+      throw new ForbiddenException('UploadController.uploadAttachment: blob container name not found');
+    }
+
+    const uploadeFile = await req.file();
+    const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, uploadeFile);
+    if (!result) {
+      throw new NotAcceptableException('UploadController.uploadAttachment: Uploading file was failed');
+    }
+
+    return result;
   }
 
   @Post('editor/image')
   @ApiConsumes('multipart/form-data')
   @ApiFile('image')
-  @ApiOperation({ summary: 'Blob 에에디터 내부의 이미지 업로드 (Single)' })
+  @ApiOperation({ summary: 'Blob 에 에디터 내부의 이미지 업로드 (Single)' })
   async uploadImage(@Req() req: FastifyRequest): Promise<string> {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
       throw new ForbiddenException('UploadController.uploadImage: blob container name not found');

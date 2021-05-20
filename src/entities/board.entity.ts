@@ -202,4 +202,25 @@ export default class BoardEntity {
     this.contents = contents;
     this.uptodate = DayJS(new Date()).unix();
   }
+
+  updateAttachment1(savedir1: string, userfile1: string, attfilename1: string): void {
+    this.savedir1 = savedir1;
+    this.userfile1 = userfile1;
+    this.attfilename1 = attfilename1;
+    this.uptodate = DayJS(new Date()).unix();
+  }
+
+  updateAttachment2(savedir2: string, userfile2: string, attfilename2: string): void {
+    this.savedir2 = savedir2;
+    this.userfile2 = userfile2;
+    this.attfilename2 = attfilename2;
+    this.uptodate = DayJS(new Date()).unix();
+  }
+
+  updateAttachment3(savedir3: string, userfile3: string, attfilename3: string): void {
+    this.savedir3 = savedir3;
+    this.userfile3 = userfile3;
+    this.attfilename3 = attfilename3;
+    this.uptodate = DayJS(new Date()).unix();
+  }
 }
