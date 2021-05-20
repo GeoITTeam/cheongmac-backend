@@ -59,8 +59,8 @@ export default class MembersController {
 
   @Post('signIn')
   @ApiOperation({ summary: '로그인' })
-  @ApiResponse({ status: HttpStatus.OK, type: MemberPreviewDto, description: '로그인이 완료되었습니다.' })
-  async signInAsync(@Body() data: SignInInput): Promise<MemberPreviewDto> {
+  @ApiResponse({ status: HttpStatus.OK, type: MemberDetailDto, description: '로그인이 완료되었습니다.' })
+  async signInAsync(@Body() data: SignInInput): Promise<MemberDetailDto> {
     if (!data) {
       throw new BadRequestException('MembersController.signInAsync: 로그인 데이터를 찾을 수 없습니다.');
     }
@@ -78,7 +78,7 @@ export default class MembersController {
 
   @Post('signUp')
   @ApiOperation({ summary: '회원가입' })
-  @ApiResponse({ status: HttpStatus.OK, type: MemberPreviewDto, description: '회원가입이 완료되었습니다.' })
+  @ApiResponse({ status: HttpStatus.OK, type: MemberDetailDto, description: '회원가입이 완료되었습니다.' })
   async signUpAsync(@Body() data: SignUpInput): Promise<MemberDetailDto> {
     if (!data) {
       throw new BadRequestException('MembersController.signUpAsync: 회원가입에 필요한 데이터를 찾을 수 없습니다.');
