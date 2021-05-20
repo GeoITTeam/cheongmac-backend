@@ -21,6 +21,12 @@ export default class MemberEntity {
   @Column({ name: 'user_code', type: 'varchar', length: 255 })
   userCode: string;
 
+  /**
+   * 1: Admin
+   * 2: Manager
+   * 8: Withdrawal
+   * 9: User
+   */
   @ApiProperty({ type: String, maxLength: 3 })
   @Column({ name: 'user_type', type: 'char', length: 3, default: '9' })
   userType: string;

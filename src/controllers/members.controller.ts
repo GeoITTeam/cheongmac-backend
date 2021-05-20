@@ -6,8 +6,9 @@ import {
   Get,
   HttpStatus,
   NotFoundException,
-  Put,
+  Param,
   Post,
+  Put,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
@@ -27,6 +28,18 @@ import { MemberEntity } from '../entities';
 @ApiTags('Members')
 export default class MembersController {
   constructor(private readonly memberRepo: MemberRepository, private readonly memLoginRepo: MemLoginRepository) {}
+
+  @Get('seq/:seq')
+  @ApiOperation({ summary: '특정 유저 데이터 불러오기 by seq' })
+  @ApiResponse({ status: HttpStatus.OK, type: MemberDetailDto })
+  async getMemberBySeqAsync(@Param('seq') seq: number): Promise<MemberDetailDto> {
+    const member = await this.memberRepo.findBySeqAsync(seq);
+    if (!member) {
+      throw new NotFoundException('MembersController.getMemberBySeqAsync: 해당 유저를 찾을 수 없습니다.');
+    }
+
+    return toMemberDetail(member);
+  }
 
   @Get('')
   @ApiOperation({ summary: '모든 유저 데이터 불러오기' })
