@@ -10,7 +10,6 @@ import {
 } from '@nestjs/common';
 import { ApiQuery, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { BiztalkService, Cafe24SMSService } from '../shared/services';
-import { BizAlimTalkResponse } from '../shared/biztalk/interfaces';
 import {
   PaginatedItemsViewModel,
   SendAlimTalkInput,
