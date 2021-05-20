@@ -1,6 +1,13 @@
-import { AxiosResponse } from 'axios';
-import { catchError, map, switchMap } from 'rxjs/operators';
-import { BadRequestException, Body, Controller, Get, HttpStatus, Post, Query } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  HttpStatus,
+  Post,
+  Query,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { ApiQuery, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { BiztalkService, Cafe24SMSService } from '../shared/services';
 import { BizAlimTalkResponse } from '../shared/biztalk/interfaces';
@@ -32,7 +39,7 @@ export default class NotificationsController {
     return toSentSMSsPreview(smses);
   }
 
-  @Get('pagination')
+  @Get('sms/pagination')
   @ApiOperation({ summary: 'Pagination 형태의 발송된 SMS 데이터 불러오기' })
   @ApiQuery({ name: 'pageIndex', type: Number })
   @ApiQuery({ name: 'pageSize', type: Number })
@@ -48,27 +55,23 @@ export default class NotificationsController {
   @Post('alimTalk')
   @ApiOperation({ summary: '비즈톡 카카오톡 알림톡 보내기' })
   @ApiResponse({ status: HttpStatus.OK })
-  sendAlimTalk(@Body() data: SendAlimTalkInput): string {
+  async sendAlimTalkAsync(@Body() data: SendAlimTalkInput): Promise<string> {
     if (!data) {
       throw new BadRequestException(
-        'NotificationsController.sendAlimTalkSAsync: 알림톡 전송 데이터를 찾을 수 없습니다.',
+        'NotificationsController.sendAlimTalkAsync: 알림톡 전송 데이터를 찾을 수 없습니다.',
       );
     }
 
-    this.bizSvc.getToken().pipe(
-      switchMap((resToken) => {
-        if (resToken.data.token) {
-          return this.bizSvc.sendKaKaoAlimTalk(resToken.data.token, data.to, data.message, data.templateCode);
-        }
+    const resToken = await this.bizSvc.getTokenAsync();
+    if (!resToken.token) {
+      throw new UnauthorizedException(
+        'NotificationsController.sendAlimTalkAsync: 토큰을 생성하던 중 문제가 발생했습니다.',
+      );
+    }
 
-        return resToken.data.responseCode;
-      }),
-      catchError((err) => {
-        throw new Error('NotificationsController.sendAlimTalk: 알 수 없는 오류가 발생했습니다.');
-      }),
-    );
+    const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, data.message, data.templateCode);
 
-    return 'OK';
+    return resAlim.responseCode;
   }
 
   @Post('sms')

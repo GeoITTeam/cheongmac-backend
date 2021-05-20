@@ -1,7 +1,6 @@
-import { AxiosResponse } from 'axios';
+import Axios from 'axios';
 import DayJS from 'dayjs';
-import { Observable } from 'rxjs';
-import { ForbiddenException, HttpService, Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { getTemplate01Button, getTemplate02Button } from './helpers';
 import {
   AlimTalkBatchReqMessage,
@@ -16,31 +15,32 @@ import {
 
 @Injectable()
 export default class BiztalkService {
-  constructor(private readonly httpSvc: HttpService) {}
-
-  getResultAll(token: string): Observable<AxiosResponse<BizResultAllResponse>> {
-    return this.httpSvc.get<BizResultAllResponse>('https://www.biztalk-api.com/v2/kko/getResultAll', {
+  async getResultAllAsync(token: string): Promise<BizResultAllResponse> {
+    const res = await Axios.get<BizResultAllResponse>('https://www.biztalk-api.com/v2/kko/getResultAll', {
       headers: {
         'bt-token': token,
       },
     });
+
+    return res.data;
   }
 
-  getToken(): Observable<AxiosResponse<BizTokenResponse>> {
+  async getTokenAsync(): Promise<BizTokenResponse> {
     if (!process.env.BIZTALK_ID || !process.env.BIZTALK_PASS) {
       throw new NotFoundException('BiztalkService.getToken: Biztalk Keys not found');
     }
 
     const data: BizTokenInput = { bsid: process.env.BIZTALK_ID, passwd: process.env.BIZTALK_PASS };
-    return this.httpSvc.post<BizTokenResponse>('https://www.biztalk-api.com/v2/auth/getToken', data);
+    const res = await Axios.post<BizTokenResponse>('https://www.biztalk-api.com/v2/auth/getToken', data);
+    return res.data;
   }
 
-  sendKaKaoAlimTalk(
+  async sendKaKaoAlimTalkAsync(
     token: string,
     to: string,
     message: string,
     tmpltCode: '01' | '02',
-  ): Observable<AxiosResponse<BizAlimTalkResponse>> {
+  ): Promise<BizAlimTalkResponse> {
     if (!process.env.BIZTALK_SEND_KEY) {
       throw new NotFoundException('BiztalkService.sendKaKaoAlimTalk: Biztalk Send Key not found');
     }
@@ -55,19 +55,21 @@ export default class BiztalkService {
       resMethod: 'PUSH',
       attach: { button: tmpltCode === '01' ? [getTemplate01Button()] : [getTemplate02Button()] },
     };
-    return this.httpSvc.post<BizAlimTalkResponse>('https://www.biztalk-api.com/v2/kko/sendAlimTalk', data, {
+    const res = await Axios.post<BizAlimTalkResponse>('https://www.biztalk-api.com/v2/kko/sendAlimTalk', data, {
       headers: {
         'bt-token': token,
       },
     });
+
+    return res.data;
   }
 
-  sendKaKaoAlimTalkBatch(
+  async sendKaKaoAlimTalkBatchAsync(
     token: string,
     toList: string[],
     message: string,
     tmpltCode: '01' | '02',
-  ): Observable<AxiosResponse<BizAlimTalkBatchResponse>> {
+  ): Promise<BizAlimTalkBatchResponse> {
     if (!process.env.BIZTALK_SEND_KEY) {
       throw new NotFoundException('BiztalkService.sendKaKaoAlimTalkBatch: Biztalk Send Key not found');
     }
@@ -90,10 +92,16 @@ export default class BiztalkService {
           } as AlimTalkBatchReqMessage),
       ),
     };
-    return this.httpSvc.post<BizAlimTalkBatchResponse>('https://www.biztalk-api.com/v2/kko/sendAlimTalkkBatch', data, {
-      headers: {
-        'bt-token': token,
+    const res = await Axios.post<BizAlimTalkBatchResponse>(
+      'https://www.biztalk-api.com/v2/kko/sendAlimTalkkBatch',
+      data,
+      {
+        headers: {
+          'bt-token': token,
+        },
       },
-    });
+    );
+
+    return res.data;
   }
 }
