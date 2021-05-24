@@ -56,6 +56,19 @@ export default class MembersController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
+  @Get('withdrawal')
+  @ApiOperation({ summary: '탈퇴 및 정지당한 유저 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [MemberPreviewDto] })
+  async getAllWithdrawalMembersAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
+    const [members, totalItems] = await this.memberRepo.findWithdrawalAsync(pageIndex, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
+  }
+
   @Get('history')
   @ApiOperation({ summary: '모든 유저 로그인 히스토리 불러오기' })
   @ApiResponse({ status: HttpStatus.OK, type: [MemLoginPreviewDto] })
