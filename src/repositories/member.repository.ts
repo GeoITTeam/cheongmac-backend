@@ -14,6 +14,14 @@ export default class MemberRepository {
     return await this.entityRepo.save(entity);
   }
 
+  public async deleteBySeqAsync(seq: number): Promise<void> {
+    await this.entityRepo.delete({ seq });
+  }
+
+  public async deleteByEntityAsync(entity: MemberEntity): Promise<void> {
+    await this.entityRepo.delete(entity);
+  }
+
   public async findBySeqAsync(seq: number): Promise<MemberEntity | undefined> {
     return await this.entityRepo.findOne({
       where: {

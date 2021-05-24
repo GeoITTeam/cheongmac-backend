@@ -86,6 +86,8 @@ export default class UploadController {
 
     await this.blobSvc.deleteBlobAsync(process.env.BLOB_EDITOR_CONTAINER, data.fileName);
 
+    console.log('Work');
+
     return true;
   }
 

@@ -89,7 +89,20 @@ export class SignUpInput {
   emailDomain?: string;
 }
 
+export class DeleteMemberInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+}
+
+export class UpdateRankInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ enum: ['1', '2', '8', '9'] })
+  userType: string;
+}
+
 export class UpdateVisitInput {
-  @ApiProperty({ type: String, maxLength: 255 })
-  id: string;
+  @ApiProperty({ type: Number })
+  seq: number;
 }

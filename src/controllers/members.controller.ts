@@ -3,6 +3,7 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Delete,
   Get,
   HttpStatus,
   NotFoundException,
@@ -14,6 +15,7 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
+  DeleteMemberInput,
   MemberDetailDto,
   MemberPreviewDto,
   MemLoginPreviewDto,
@@ -90,6 +92,23 @@ export default class MembersController {
     return toMemLoginsPreview(histories);
   }
 
+  @Delete('')
+  @ApiOperation({ summary: '특정 유저의 데이터 삭제' })
+  async deleteMember(@Body() data: DeleteMemberInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException('MembersController.deleteMember: 유저 삭제 데이터를 찾을 수 없습니다.');
+    }
+
+    const member = await this.memberRepo.findBySeqAsync(data.seq);
+    if (!member) {
+      throw new NotFoundException('MembersController.deleteMemberc: 해당 아이디의 유저를 찾을 수 없습니다.');
+    }
+
+    await this.memberRepo.deleteByEntityAsync(member);
+
+    return true;
+  }
+
   @Post('signIn')
   @ApiOperation({ summary: '로그인' })
   @ApiResponse({ status: HttpStatus.OK, type: MemberDetailDto, description: '로그인이 완료되었습니다.' })
@@ -137,12 +156,12 @@ export default class MembersController {
   @ApiResponse({ status: HttpStatus.OK, type: MemberPreviewDto, description: '로그인이 완료되었습니다.' })
   async updateVisitAsync(@Body() data: UpdateVisitInput): Promise<MemberPreviewDto> {
     if (!data) {
-      throw new BadRequestException('MembersController.signInAsync: 로그인 데이터를 찾을 수 없습니다.');
+      throw new BadRequestException('MembersController.updateVisitAsync: 로그인 데이터를 찾을 수 없습니다.');
     }
 
-    const member = await this.memberRepo.findByIdAsync(data.id);
+    const member = await this.memberRepo.findBySeqAsync(data.seq);
     if (!member) {
-      throw new NotFoundException('MembersController.signInAsync: 해당 아이디의 유저를 찾을 수 없습니다.');
+      throw new NotFoundException('MembersController.updateVisitAsync: 해당 아이디의 유저를 찾을 수 없습니다.');
     }
     member.increaseVisit();
 
