@@ -40,6 +40,19 @@ export default class MemberRepository {
     });
   }
 
+  public async findActiveAsync(skip?: number, take?: number): Promise<[MemberEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        userType: ['1', '2', '9'],
+      },
+      order: {
+        userType: 'ASC',
+      },
+      skip,
+      take,
+    });
+  }
+
   public async findAdminAsync(): Promise<MemberEntity[]> {
     return await this.entityRepo.find({
       where: {
