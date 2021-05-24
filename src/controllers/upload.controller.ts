@@ -7,6 +7,7 @@ import {
   Req,
   ForbiddenException,
   NotFoundException,
+  BadRequestException,
 } from '@nestjs/common';
 import { ApiConsumes, ApiTags, ApiOperation } from '@nestjs/swagger';
 import { FastifyRequest } from 'fastify';
@@ -32,6 +33,9 @@ export default class UploadController {
     if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
       throw new ForbiddenException('UploadController.deleteAttachment: blob container name not found');
     }
+    if (data.fileName.startsWith('http')) {
+      throw new BadRequestException('UploadController.deleteAttachment: data must be fileName not url');
+    }
 
     await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, data.fileName);
 
@@ -42,7 +46,10 @@ export default class UploadController {
   @ApiOperation({ summary: '게시글 첨부파일 삭제 by Board seq (Single)' })
   async deleteAttachmentByBoardSeq(@Body() data: DeleteAttachmentByBoardInput): Promise<boolean> {
     if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
-      throw new ForbiddenException('UploadController.deleteAttachment: blob container name not found');
+      throw new ForbiddenException('UploadController.deleteAttachmentByBoardSeq: blob container name not found');
+    }
+    if (data.fileName.startsWith('http')) {
+      throw new BadRequestException('UploadController.deleteAttachmentByBoardSeq: data must be fileName not url');
     }
 
     await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, data.fileName);
@@ -73,6 +80,9 @@ export default class UploadController {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
       throw new ForbiddenException('UploadController.deleteImage: blob container name not found');
     }
+    if (data.fileName.startsWith('http')) {
+      throw new BadRequestException('UploadController.deleteImage: data must be fileName not url');
+    }
 
     await this.blobSvc.deleteBlobAsync(process.env.BLOB_EDITOR_CONTAINER, data.fileName);
 
@@ -83,10 +93,28 @@ export default class UploadController {
   @ApiOperation({ summary: 'Blob 에서 에디터 내부의 이미지 삭제 (Multiple)' })
   async deleteImages(@Body() data: DeleteEditorImagesInput): Promise<boolean> {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
-      throw new ForbiddenException('UploadController.deleteImage: blob container name not found');
+      throw new ForbiddenException('UploadController.deleteImages: blob container name not found');
+    }
+    if (data.fileNames.filter((name) => name.startsWith('http')).length > 0) {
+      throw new BadRequestException('UploadController.deleteImages: data must be fileName not url');
     }
 
     await this.blobSvc.deleteBlobsAsync(process.env.BLOB_EDITOR_CONTAINER, data.fileNames);
+
+    return true;
+  }
+
+  @Delete('popup')
+  @ApiOperation({ summary: 'Blob 에서 팝업 이미지 삭제 (Single)' })
+  async deletePopup(@Body() data: DeleteEditorImageInput): Promise<boolean> {
+    if (!process.env.BLOB_POPUP_CONTAINER) {
+      throw new ForbiddenException('UploadController.deletePopup: blob container name not found');
+    }
+    if (data.fileName.startsWith('http')) {
+      throw new BadRequestException('UploadController.deletePopup: data must be fileName not url');
+    }
+
+    await this.blobSvc.deleteBlobAsync(process.env.BLOB_POPUP_CONTAINER, data.fileName);
 
     return true;
   }
@@ -144,5 +172,23 @@ export default class UploadController {
     }
 
     return results;
+  }
+
+  @Post('popup')
+  @ApiConsumes('multipart/form-data')
+  @ApiFile('image')
+  @ApiOperation({ summary: 'Blob 에 에디터 내부의 이미지 업로드 (Single)' })
+  async uploadPopup(@Req() req: FastifyRequest): Promise<string> {
+    if (!process.env.BLOB_POPUP_CONTAINER) {
+      throw new ForbiddenException('UploadController.uploadPopup: blob container name not found');
+    }
+
+    const uploadedImage = await req.file();
+    const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_POPUP_CONTAINER, uploadedImage);
+    if (!result) {
+      throw new NotAcceptableException('UploadController.uploadPopup: Uploading file was failed');
+    }
+
+    return result;
   }
 }
