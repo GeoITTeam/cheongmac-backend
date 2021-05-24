@@ -9,13 +9,15 @@ import {
   Param,
   Post,
   Put,
+  Query,
   UnauthorizedException,
 } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   MemberDetailDto,
   MemberPreviewDto,
   MemLoginPreviewDto,
+  PaginatedItemsViewModel,
   SignInInput,
   SignUpInput,
   UpdateVisitInput,
@@ -43,10 +45,15 @@ export default class MembersController {
 
   @Get('')
   @ApiOperation({ summary: '모든 유저 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
   @ApiResponse({ status: HttpStatus.OK, type: [MemberPreviewDto] })
-  async getAllMembersAsync(): Promise<MemberPreviewDto[]> {
-    const members = await this.memberRepo.findAllAsync();
-    return toMembersPreview(members);
+  async getAllMembersAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
+    const [members, totalItems] = await this.memberRepo.findAllAsync(pageIndex, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
   @Get('history')

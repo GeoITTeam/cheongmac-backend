@@ -30,11 +30,13 @@ export default class MemberRepository {
     });
   }
 
-  public async findAllAsync(): Promise<MemberEntity[]> {
-    return await this.entityRepo.find({
+  public async findAllAsync(skip?: number, take?: number): Promise<[MemberEntity[], number]> {
+    return await this.entityRepo.findAndCount({
       order: {
         userType: 'ASC',
       },
+      skip,
+      take,
     });
   }
 
@@ -46,11 +48,13 @@ export default class MemberRepository {
     });
   }
 
-  public async findWithdrawalAsync(): Promise<MemberEntity[]> {
-    return await this.entityRepo.find({
+  public async findWithdrawalAsync(skip?: number, take?: number): Promise<[MemberEntity[], number]> {
+    return await this.entityRepo.findAndCount({
       where: {
         userType: '8',
       },
+      skip,
+      take,
     });
   }
 
