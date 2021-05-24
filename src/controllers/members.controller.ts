@@ -22,6 +22,7 @@ import {
   PaginatedItemsViewModel,
   SignInInput,
   SignUpInput,
+  UpdateRankInput,
   UpdateVisitInput,
 } from '../dtos';
 import { toMemberDetail, toMemberPreview, toMembersPreview, toMemLoginsPreview } from '../extensions';
@@ -151,12 +152,31 @@ export default class MembersController {
     return toMemberDetail(newMember);
   }
 
+  @Put('rank')
+  @ApiOperation({ summary: '특정 유저의 랭크타입 변경' })
+  @ApiResponse({ status: HttpStatus.OK, type: MemberPreviewDto, description: '랭크 타입이 변경되었습니다.' })
+  async updateRankAsync(@Body() data: UpdateRankInput): Promise<MemberPreviewDto> {
+    if (!data) {
+      throw new BadRequestException('MembersController.updateRankAsync: 렝크변경 데이터를 찾을 수 없습니다.');
+    }
+
+    const member = await this.memberRepo.findBySeqAsync(data.seq);
+    if (!member) {
+      throw new NotFoundException('MembersController.updateRankAsync: 해당 아이디의 유저를 찾을 수 없습니다.');
+    }
+    member.increaseVisit();
+
+    await this.memberRepo.updateAsync(member);
+
+    return toMemberPreview(member);
+  }
+
   @Put('visit')
   @ApiOperation({ summary: '특정 유저의 방문 카운트 증가' })
-  @ApiResponse({ status: HttpStatus.OK, type: MemberPreviewDto, description: '로그인이 완료되었습니다.' })
+  @ApiResponse({ status: HttpStatus.OK, type: MemberPreviewDto, description: '카운트가 증가해했습니다.' })
   async updateVisitAsync(@Body() data: UpdateVisitInput): Promise<MemberPreviewDto> {
     if (!data) {
-      throw new BadRequestException('MembersController.updateVisitAsync: 로그인 데이터를 찾을 수 없습니다.');
+      throw new BadRequestException('MembersController.updateVisitAsync:  데이터를 찾을 수 없습니다.');
     }
 
     const member = await this.memberRepo.findBySeqAsync(data.seq);
