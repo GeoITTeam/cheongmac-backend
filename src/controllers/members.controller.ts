@@ -155,7 +155,7 @@ export default class MembersController {
   @Put('rank')
   @ApiOperation({ summary: '특정 유저의 랭크타입 변경' })
   @ApiResponse({ status: HttpStatus.OK, type: MemberPreviewDto, description: '랭크 타입이 변경되었습니다.' })
-  async updateRankAsync(@Body() data: UpdateRankInput): Promise<MemberPreviewDto> {
+  async updateRankAsync(@Body() data: UpdateRankInput): Promise<MemberDetailDto> {
     if (!data) {
       throw new BadRequestException('MembersController.updateRankAsync: 렝크변경 데이터를 찾을 수 없습니다.');
     }
@@ -164,11 +164,11 @@ export default class MembersController {
     if (!member) {
       throw new NotFoundException('MembersController.updateRankAsync: 해당 아이디의 유저를 찾을 수 없습니다.');
     }
-    member.increaseVisit();
+    member.setUserRank(data.userType);
 
     await this.memberRepo.updateAsync(member);
 
-    return toMemberPreview(member);
+    return toMemberDetail(member);
   }
 
   @Put('visit')

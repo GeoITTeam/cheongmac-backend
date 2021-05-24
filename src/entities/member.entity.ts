@@ -222,4 +222,8 @@ export default class MemberEntity {
     this.visit += 1;
     this.lastlogindate = DayJS(new Date()).unix();
   }
+
+  setUserRank(userType: string): void {
+    this.userType = userType;
+  }
 }
