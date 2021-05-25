@@ -33,7 +33,7 @@ export default class UploadController {
     if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
       throw new ForbiddenException('UploadController.deleteAttachment: blob container name not found');
     }
-    if (data.fileName.startsWith('http')) {
+    if (!data || data.fileName.startsWith('http')) {
       throw new BadRequestException('UploadController.deleteAttachment: data must be fileName not url');
     }
 
@@ -48,7 +48,7 @@ export default class UploadController {
     if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
       throw new ForbiddenException('UploadController.deleteAttachmentByBoardSeq: blob container name not found');
     }
-    if (data.fileName.startsWith('http')) {
+    if (!data || data.fileName.startsWith('http')) {
       throw new BadRequestException('UploadController.deleteAttachmentByBoardSeq: data must be fileName not url');
     }
 
@@ -80,7 +80,7 @@ export default class UploadController {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
       throw new ForbiddenException('UploadController.deleteImage: blob container name not found');
     }
-    if (data.fileName.startsWith('http')) {
+    if (!data || data.fileName.startsWith('http')) {
       throw new BadRequestException('UploadController.deleteImage: data must be fileName not url');
     }
 
@@ -110,7 +110,7 @@ export default class UploadController {
     if (!process.env.BLOB_POPUP_CONTAINER) {
       throw new ForbiddenException('UploadController.deletePopup: blob container name not found');
     }
-    if (data.fileName.startsWith('http')) {
+    if (!data || data.fileName.startsWith('http')) {
       throw new BadRequestException('UploadController.deletePopup: data must be fileName not url');
     }
 
