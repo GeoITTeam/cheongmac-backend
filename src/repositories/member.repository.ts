@@ -1,4 +1,4 @@
-import { Repository } from 'typeorm/index';
+import { In, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { MemberEntity } from '../entities';
@@ -51,7 +51,10 @@ export default class MemberRepository {
   public async findActiveAsync(skip?: number, take?: number): Promise<[MemberEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
-        userType: ['1', '2', '9'],
+        userType: In(['1', '2', '9']),
+      },
+      order: {
+        userType: 'ASC',
       },
       skip,
       take,
