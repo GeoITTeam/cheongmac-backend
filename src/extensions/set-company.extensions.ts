@@ -1,7 +1,7 @@
-import { CompanyPreviewDto } from '../dtos';
+import { CompanyDetailDto } from '../dtos';
 import { SetCompnayEntity } from '../entities';
 
-export const toCompanyPreview = (entity: SetCompnayEntity): CompanyPreviewDto => ({
+export const toCompanyDetail = (entity: SetCompnayEntity): CompanyDetailDto => ({
   companyNo: entity.companyNo,
   company: entity.company,
   president: entity.president,
@@ -14,6 +14,3 @@ export const toCompanyPreview = (entity: SetCompnayEntity): CompanyPreviewDto =>
   charge: entity.charge,
   chargeTel: entity.chargeTel,
 });
-
-export const toCompaniesPreview = (entities: SetCompnayEntity[]): CompanyPreviewDto[] =>
-  entities.map((e) => toCompanyPreview(e));

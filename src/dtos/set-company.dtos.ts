@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 
-export class CompanyPreviewDto {
+export class CompanyDetailDto {
   @ApiProperty({ type: String, maxLength: 255 })
   companyNo: string;
 
