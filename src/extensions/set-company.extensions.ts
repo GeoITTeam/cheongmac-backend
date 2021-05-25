@@ -6,7 +6,6 @@ export const toCompanyDetail = (entity: SetCompnayEntity): CompanyDetailDto => (
   company: entity.company,
   president: entity.president,
   tel1: entity.tel1,
-  tel2: entity.tel2,
   fax: entity.fax,
   zipcode: entity.zipcode,
   addr1: entity.addr1,

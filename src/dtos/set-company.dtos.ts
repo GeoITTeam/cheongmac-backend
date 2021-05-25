@@ -14,9 +14,6 @@ export class CompanyDetailDto {
   tel1: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  tel2: string;
-
-  @ApiProperty({ type: String, maxLength: 255 })
   fax: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
