@@ -2,6 +2,7 @@ import { CompanyDetailDto } from '../dtos';
 import { SetCompnayEntity } from '../entities';
 
 export const toCompanyDetail = (entity: SetCompnayEntity): CompanyDetailDto => ({
+  seq: entity.seq,
   companyNo: entity.companyNo,
   company: entity.company,
   president: entity.president,

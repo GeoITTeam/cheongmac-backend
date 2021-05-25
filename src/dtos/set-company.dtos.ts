@@ -2,6 +2,9 @@ import { IsPhoneNumber } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CompanyDetailDto {
+  @ApiProperty({ type: Number })
+  seq: number;
+
   @ApiProperty({ type: String, maxLength: 255 })
   companyNo: string;
 
