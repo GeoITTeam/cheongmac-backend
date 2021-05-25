@@ -32,7 +32,11 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe());
   app.useGlobalFilters(new AllExceptionsFilter());
 
-  app.enableCors();
+  /*
+  app.enableCors({
+    origin: '*',
+  });
+  */
 
   const options = new DocumentBuilder()
     .setTitle('Api v1')

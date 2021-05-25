@@ -1,4 +1,4 @@
-import { Repository } from 'typeorm/index';
+import { Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { BoardEntity } from '../entities';
