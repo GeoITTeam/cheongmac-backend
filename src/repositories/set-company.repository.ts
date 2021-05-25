@@ -10,11 +10,23 @@ export default class SetCompnayRepository {
     private readonly entityRepo: Repository<SetCompnayEntity>,
   ) {}
 
-  public async getFirstAsync(): Promise<SetCompnayEntity | undefined> {
+  public async findBySeqAsync(seq: number): Promise<SetCompnayEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        seq,
+      },
+    });
+  }
+
+  public async findFirstAsync(): Promise<SetCompnayEntity | undefined> {
     return await this.entityRepo.findOne();
   }
 
-  public async getAllAsync(): Promise<SetCompnayEntity[]> {
+  public async findAllAsync(): Promise<SetCompnayEntity[]> {
     return await this.entityRepo.find();
+  }
+
+  public async updateAsync(entity: SetCompnayEntity): Promise<SetCompnayEntity> {
+    return await this.entityRepo.save(entity);
   }
 }

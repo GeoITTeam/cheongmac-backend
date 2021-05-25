@@ -1,3 +1,4 @@
+import { IsPhoneNumber } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CompanyDetailDto {
@@ -11,9 +12,11 @@ export class CompanyDetailDto {
   president: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
+  @IsPhoneNumber('KR')
   tel1: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
+  @IsPhoneNumber('KR')
   fax: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
@@ -29,5 +32,44 @@ export class CompanyDetailDto {
   charge: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
+  @IsPhoneNumber('KR')
+  chargeTel: string;
+}
+
+export class UpdateCompanyDto {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  companyNo: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  company: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  president: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @IsPhoneNumber('KR')
+  tel1: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @IsPhoneNumber('KR')
+  fax: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  zipcode: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  addr1: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  addr2: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  charge: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @IsPhoneNumber('KR')
   chargeTel: string;
 }

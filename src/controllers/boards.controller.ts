@@ -122,7 +122,7 @@ export default class BoardsController {
   @ApiResponse({ status: HttpStatus.OK, type: BoardDetailDto, description: '해당 게시글이 수정되었습니다.' })
   async updateBoardAsync(@Body() data: UpdateBoardInput): Promise<BoardDetailDto> {
     if (!data) {
-      throw new BadRequestException('BoardsController.updateBoardAsync: 게시글생성 데이터를 찾을 수 없습니다.');
+      throw new BadRequestException('BoardsController.updateBoardAsync: 게시글 수정 데이터를 찾을 수 없습니다.');
     }
 
     const board = await this.boardRepo.findBySeqAsync(data.seq);

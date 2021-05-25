@@ -90,4 +90,28 @@ export default class SetCompnayEntity {
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
   opendate: string;
+
+  updateSettings(
+    company: string,
+    companyNo: string,
+    president: string,
+    tel1: string,
+    fax: string,
+    zipcode: string,
+    addr1: string,
+    addr2: string,
+    charge: string,
+    chargeTel: string,
+  ): void {
+    this.company = company;
+    this.companyNo = companyNo;
+    this.president = president;
+    this.tel1 = tel1;
+    this.fax = fax;
+    this.zipcode = zipcode;
+    this.addr1 = addr1;
+    this.addr2 = addr2;
+    this.charge = charge;
+    this.chargeTel = chargeTel;
+  }
 }
