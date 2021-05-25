@@ -1,4 +1,5 @@
 import FastifyCompress from 'fastify-compress';
+import FastifyCors from 'fastify-cors';
 import FastifyHelmet from 'fastify-helmet';
 import FastifyMultipart from 'fastify-multipart';
 import FastifyRateLimiter from 'fastify-rate-limit';
@@ -26,15 +27,16 @@ async function bootstrap() {
       },
     },
   });
+  fAdapt.register(FastifyCors, {
+    origin: true,
+    allowedHeaders: ['Origin', 'X-Requested-With', 'Accept', 'Content-Type', 'Authorization'],
+    methods: ['GET', 'PUT', 'OPTIONS', 'POST', 'DELETE'],
+  });
   fAdapt.register(FastifyMultipart);
 
   const app = await NestFactory.create<NestFastifyApplication>(AppModule, fAdapt);
   app.useGlobalPipes(new ValidationPipe());
   app.useGlobalFilters(new AllExceptionsFilter());
-
-  app.enableCors({
-    origin: '*',
-  });
 
   const options = new DocumentBuilder()
     .setTitle('Api v1')

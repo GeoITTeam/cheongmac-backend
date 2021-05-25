@@ -127,6 +127,9 @@ export default class UploadController {
     if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
       throw new ForbiddenException('UploadController.uploadAttachment: blob container name not found');
     }
+    if (!req.isMultipart) {
+      throw new BadRequestException('UploadController.uploadAttachment: Reqeust is not multipart');
+    }
 
     const uploadeFile = await req.file();
     const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, uploadeFile);
@@ -144,6 +147,9 @@ export default class UploadController {
   async uploadImage(@Req() req: FastifyRequest): Promise<string> {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
       throw new ForbiddenException('UploadController.uploadImage: blob container name not found');
+    }
+    if (!req.isMultipart) {
+      throw new BadRequestException('UploadController.uploadImage: Reqeust is not multipart');
     }
 
     const uploadedImage = await req.file();
@@ -163,6 +169,9 @@ export default class UploadController {
     if (!process.env.BLOB_EDITOR_CONTAINER) {
       throw new ForbiddenException('UploadController.uploadImages: blob container name not found');
     }
+    if (!req.isMultipart) {
+      throw new BadRequestException('UploadController.uploadImages: Reqeust is not multipart');
+    }
 
     // NOTE: This is not error. this is in official docs with `fasitfy-multipart`
     const uploadedImages = await req.files();
@@ -181,6 +190,9 @@ export default class UploadController {
   async uploadPopup(@Req() req: FastifyRequest): Promise<string> {
     if (!process.env.BLOB_POPUP_CONTAINER) {
       throw new ForbiddenException('UploadController.uploadPopup: blob container name not found');
+    }
+    if (!req.isMultipart) {
+      throw new BadRequestException('UploadController.uploadPopup: Reqeust is not multipart');
     }
 
     const uploadedImage = await req.file();

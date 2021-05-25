@@ -60,7 +60,10 @@ export default class BlobService {
 
       const fileBuffer = this.toArrayBuffer(mpBuffer);
 
-      await blockBlobClient.upload(fileBuffer, Buffer.byteLength(fileBuffer));
+      const uploaded = await blockBlobClient.upload(fileBuffer, Buffer.byteLength(fileBuffer));
+      if (uploaded.errorCode) {
+        return undefined;
+      }
 
       return blockBlobClient.url;
     } catch (error) {
@@ -87,7 +90,10 @@ export default class BlobService {
 
         const fileBuffer = this.toArrayBuffer(mpBuffer);
 
-        await blockBlobClient.upload(fileBuffer, Buffer.byteLength(fileBuffer));
+        const uploaded = await blockBlobClient.upload(fileBuffer, Buffer.byteLength(fileBuffer));
+        if (uploaded.errorCode) {
+          return undefined;
+        }
 
         urlList.push(blockBlobClient.url);
       }
