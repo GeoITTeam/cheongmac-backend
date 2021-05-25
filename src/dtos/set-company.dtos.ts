@@ -36,7 +36,7 @@ export class CompanyDetailDto {
   chargeTel: string;
 }
 
-export class UpdateCompanyDto {
+export class UpdateCompanyInput {
   @ApiProperty({ type: Number })
   seq: number;
 

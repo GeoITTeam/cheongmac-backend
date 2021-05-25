@@ -1,6 +1,6 @@
 import { BadRequestException, Body, Controller, Get, HttpStatus, NotFoundException, Put } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CompanyDetailDto, UpdateCompanyDto } from '../dtos';
+import { CompanyDetailDto, UpdateCompanyInput } from '../dtos';
 import { toCompanyDetail } from '../extensions';
 import { SetCompnayRepository } from '../repositories';
 
@@ -24,7 +24,7 @@ export default class CompaniesController {
   @Put('')
   @ApiOperation({ summary: '회사정보 수정' })
   @ApiResponse({ status: HttpStatus.OK, type: CompanyDetailDto, description: '해당 회사정보가 수정되었습니다.' })
-  async updateCompanyAsync(@Body() data: UpdateCompanyDto): Promise<CompanyDetailDto> {
+  async updateCompanyAsync(@Body() data: UpdateCompanyInput): Promise<CompanyDetailDto> {
     if (!data) {
       throw new BadRequestException(
         'CompaniesController.updateCompanyAsyncc: 회사정보 변경 데이터를 찾을 수 없습니다.',
