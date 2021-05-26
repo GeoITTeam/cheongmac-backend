@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 
 export class DeleteAttachmentInput {
   @ApiProperty({ type: String })
-  fileName: string;
+  fileUrl: string;
 }
 
 export class DeleteAttachmentByBoardInput {
@@ -10,7 +10,7 @@ export class DeleteAttachmentByBoardInput {
   boardSeq: number;
 
   @ApiProperty({ type: String })
-  fileName: string;
+  fileUrl: string;
 }
 
 export class DeleteEditorImageInput {

@@ -1,4 +1,4 @@
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { BoardEntity } from '../entities';
@@ -90,6 +90,19 @@ export default class BoardRepository {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: 'notice',
+      },
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
+
+  public async findStoryAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        forumId: In(['contribution', 'media', 'news', 'notice']),
       },
       order: {
         signdate: 'DESC',

@@ -20,24 +20,24 @@ import {
   DeleteEditorImagesInput,
 } from '../dtos';
 import { BoardRepository } from '../repositories';
-import { getKeyByValue } from '../utils';
+import { getFileNameFromURL, getKeyByValue } from '../utils';
 
 @ApiTags('Upload')
-@Controller('upload')
+@Controller('Upload')
 export default class UploadController {
   constructor(private readonly boardRepo: BoardRepository, private readonly blobSvc: BlobService) {}
 
   @Delete('attachment')
   @ApiOperation({ summary: 'Blob 에서 게시글 첨부파일 삭제 (Single)' })
   async deleteAttachment(@Body() data: DeleteAttachmentInput): Promise<boolean> {
-    if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
+    if (!process.env.BLOB_ATTACHMENT_CONTAINER || !process.env.BLOB_BASE_URL) {
       throw new ForbiddenException('UploadController.deleteAttachment: blob container name not found');
     }
-    if (!data || data.fileName.startsWith('http')) {
-      throw new BadRequestException('UploadController.deleteAttachment: data must be fileName not url');
+    if (!data || !data.fileUrl.startsWith(process.env.BLOB_BASE_URL)) {
+      throw new BadRequestException('UploadController.deleteAttachment: data must be our own blob');
     }
 
-    await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, data.fileName);
+    await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, getFileNameFromURL(data.fileUrl));
 
     return true;
   }
@@ -45,21 +45,21 @@ export default class UploadController {
   @Delete('attachment/by/board')
   @ApiOperation({ summary: '게시글 첨부파일 삭제 by Board seq (Single)' })
   async deleteAttachmentByBoardSeq(@Body() data: DeleteAttachmentByBoardInput): Promise<boolean> {
-    if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
+    if (!process.env.BLOB_ATTACHMENT_CONTAINER || !process.env.BLOB_BASE_URL) {
       throw new ForbiddenException('UploadController.deleteAttachmentByBoardSeq: blob container name not found');
     }
-    if (!data || data.fileName.startsWith('http')) {
-      throw new BadRequestException('UploadController.deleteAttachmentByBoardSeq: data must be fileName not url');
+    if (!data || !data.fileUrl.startsWith(process.env.BLOB_BASE_URL)) {
+      throw new BadRequestException('UploadController.deleteAttachmentByBoardSeq: data must be our own blob');
     }
 
-    await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, data.fileName);
+    await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, getFileNameFromURL(data.fileUrl));
 
     const board = await this.boardRepo.findBySeqAsync(data.boardSeq);
     if (!board) {
       throw new NotFoundException('UploadController.deleteAttachment: Board not found');
     }
 
-    const tableName = getKeyByValue(board, data.fileName);
+    const tableName = getKeyByValue(board, getFileNameFromURL(data.fileUrl));
     if (tableName === 'attfilename1') {
       board.updateAttachment1('', '', '');
     }
@@ -121,7 +121,7 @@ export default class UploadController {
 
   @Post('attachment')
   @ApiConsumes('multipart/form-data')
-  @ApiFile('image')
+  @ApiFile('file')
   @ApiOperation({ summary: 'Blob 에 게시판 첨부파일 업로드 (Single)' })
   async uploadAttachment(@Req() req: FastifyRequest): Promise<string> {
     if (!process.env.BLOB_ATTACHMENT_CONTAINER) {

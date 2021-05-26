@@ -51,6 +51,19 @@ export default class BoardsController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 
+  @Get('story')
+  @ApiOperation({ summary: '청맥이야기 데이터 불러오기 (공지사항, 착한청맥, 청맥뉴스, 연구학회)' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getStoryAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
+    const [boards, totalItems] = await this.boardRepo.findStoryAsync(pageIndex, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
+  }
+
   @Get('contribution')
   @ApiOperation({ summary: '착한청맥 데이터 불러오기' })
   @ApiQuery({ name: 'pageIndex', type: Number })
