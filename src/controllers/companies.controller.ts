@@ -47,6 +47,7 @@ export default class CompaniesController {
       data.addr2,
       data.charge,
       data.chargeTel,
+      data.receiverTelline.length > 0 ? data.receiverTelline.join() : '',
     );
     await this.companyRepo.updateAsync(company);
 
