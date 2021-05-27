@@ -96,8 +96,11 @@ export default class UploadController {
     if (!process.env.BLOB_EDITOR_CONTAINER || !process.env.BLOB_BASE_URL) {
       throw new ForbiddenException('UploadController.deleteImages: blob container name not found');
     }
-    // @ts-ignore; NOTE: Invalid type error
-    if (data.fileUrls.length === 0 || data.fileUrls.filter((url) => !url.startsWith(process.env.BLOB_BASE_URL))) {
+    if (
+      data.fileUrls.length === 0 ||
+      // @ts-ignore; NOTE: Invalid type error
+      data.fileUrls.filter((url) => !url.startsWith(process.env.BLOB_BASE_URL)).length > 0
+    ) {
       throw new BadRequestException('UploadController.deleteImages: data must be fileName not url');
     }
 
