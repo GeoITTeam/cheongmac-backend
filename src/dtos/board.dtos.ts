@@ -19,22 +19,22 @@ export class BoardDetailDto {
   @ApiProperty({ type: Number })
   ref: number;
 
-  @ApiProperty({ type: String })
+  @ApiProperty({ type: String, nullable: true })
   atthacmentUrl1?: string;
 
-  @ApiProperty({ type: String })
+  @ApiProperty({ type: String, nullable: true })
   atthacmentName1?: string;
 
-  @ApiProperty({ type: String })
+  @ApiProperty({ type: String, nullable: true })
   atthacmentUrl2?: string;
 
-  @ApiProperty({ type: String })
+  @ApiProperty({ type: String, nullable: true })
   atthacmentName2?: string;
 
-  @ApiProperty({ type: String })
+  @ApiProperty({ type: String, nullable: true })
   atthacmentUrl3?: string;
 
-  @ApiProperty({ type: String })
+  @ApiProperty({ type: String, nullable: true })
   atthacmentName3?: string;
 
   @ApiProperty({ type: Date })
@@ -85,6 +85,24 @@ export class CreateBoardInput {
 
   @ApiProperty({ type: String })
   contents: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  atthacmentUrl1?: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  atthacmentName1?: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  atthacmentUrl2?: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  atthacmentName2?: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  atthacmentUrl3?: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  atthacmentName3?: string;
 }
 
 export class UpdateBoardInput {

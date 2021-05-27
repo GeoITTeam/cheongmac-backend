@@ -1,6 +1,7 @@
 import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
+import { getDirectoryFromURL, getFileNameFromURL } from '@/utils';
 
 @Entity('crm_board')
 export default class BoardEntity {
@@ -202,13 +203,40 @@ export default class BoardEntity {
   @Column({ name: 'prev_user_code', type: 'varchar', length: 255, nullable: true })
   prevUserCode: string;
 
-  constructor(forumId: string, cate1: number, subject: string, contents: string) {
+  constructor(
+    forumId: string,
+    cate1: number,
+    subject: string,
+    contents: string,
+    atthacmentUrl1?: string,
+    atthacmentName1?: string,
+    atthacmentUrl2?: string,
+    atthacmentName2?: string,
+    atthacmentUrl3?: string,
+    atthacmentName3?: string,
+  ) {
     this.forumId = forumId;
     this.cate1 = cate1;
     this.subject = subject;
     this.contents = contents;
     this.signdate = DayJS(new Date()).unix();
     this.uptodate = DayJS(new Date()).unix();
+
+    if (atthacmentUrl1 && atthacmentName1) {
+      this.savedir1 = getDirectoryFromURL(atthacmentUrl1);
+      this.attfilename1 = getFileNameFromURL(atthacmentUrl1);
+      this.userfile1 = atthacmentName1;
+    }
+    if (atthacmentUrl2 && atthacmentName2) {
+      this.savedir2 = getDirectoryFromURL(atthacmentUrl2);
+      this.attfilename2 = getFileNameFromURL(atthacmentUrl2);
+      this.userfile2 = atthacmentName2;
+    }
+    if (atthacmentUrl3 && atthacmentName3) {
+      this.savedir3 = getDirectoryFromURL(atthacmentUrl3);
+      this.attfilename3 = getFileNameFromURL(atthacmentUrl3);
+      this.userfile3 = atthacmentName3;
+    }
   }
 
   updateContents(forumId: string, cate1: number, subject: string, contents: string): void {

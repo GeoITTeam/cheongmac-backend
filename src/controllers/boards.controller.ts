@@ -137,7 +137,18 @@ export default class BoardsController {
       throw new BadRequestException('BoardsController.createBoardAsync: 게시글생성 데이터를 찾을 수 없습니다.');
     }
 
-    const newEntity = new BoardEntity(data.forumId, data.cate1, data.subject, data.contents);
+    const newEntity = new BoardEntity(
+      data.forumId,
+      data.cate1,
+      data.subject,
+      data.contents,
+      data.atthacmentUrl1,
+      data.atthacmentName1,
+      data.atthacmentUrl2,
+      data.atthacmentName2,
+      data.atthacmentUrl3,
+      data.atthacmentName3,
+    );
     const newBoard = await this.boardRepo.createAsync(newEntity);
 
     return toBoardDetail(newBoard);
