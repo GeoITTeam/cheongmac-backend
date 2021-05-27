@@ -20,7 +20,7 @@ export class DeleteEditorImageInput {
 
 export class DeleteEditorImagesInput {
   @ApiProperty({ type: [String] })
-  fileNames: string[];
+  fileUrls: string[];
 }
 
 export class DeletePopupImageInput {

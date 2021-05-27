@@ -21,7 +21,7 @@ import {
   DeletePopupImageInput,
 } from '../dtos';
 import { BoardRepository } from '../repositories';
-import { getFileNameFromURL, getKeyByValue } from '../utils';
+import { getFileNameFromURL, getFileNamesFromURLs, getKeyByValue } from '../utils';
 
 @ApiTags('Upload')
 @Controller('Upload')
@@ -93,14 +93,15 @@ export default class UploadController {
   @Delete('editor/images')
   @ApiOperation({ summary: 'Blob 에서 에디터 내부의 이미지 삭제 (Multiple)' })
   async deleteImages(@Body() data: DeleteEditorImagesInput): Promise<boolean> {
-    if (!process.env.BLOB_EDITOR_CONTAINER) {
+    if (!process.env.BLOB_EDITOR_CONTAINER || !process.env.BLOB_BASE_URL) {
       throw new ForbiddenException('UploadController.deleteImages: blob container name not found');
     }
-    if (data.fileNames.filter((name) => name.startsWith('http')).length > 0) {
+    // @ts-ignore; NOTE: Invalid type error
+    if (data.fileUrls.length === 0 || data.fileUrls.filter((url) => !url.startsWith(process.env.BLOB_BASE_URL))) {
       throw new BadRequestException('UploadController.deleteImages: data must be fileName not url');
     }
 
-    await this.blobSvc.deleteBlobsAsync(process.env.BLOB_EDITOR_CONTAINER, data.fileNames);
+    await this.blobSvc.deleteBlobsAsync(process.env.BLOB_EDITOR_CONTAINER, getFileNamesFromURLs(data.fileUrls));
 
     return true;
   }
