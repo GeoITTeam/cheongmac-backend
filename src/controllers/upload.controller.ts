@@ -18,6 +18,7 @@ import {
   DeleteAttachmentByBoardInput,
   DeleteEditorImageInput,
   DeleteEditorImagesInput,
+  DeletePopupImageInput,
 } from '../dtos';
 import { BoardRepository } from '../repositories';
 import { getFileNameFromURL, getKeyByValue } from '../utils';
@@ -106,7 +107,7 @@ export default class UploadController {
 
   @Delete('popup')
   @ApiOperation({ summary: 'Blob 에서 팝업 이미지 삭제 (Single)' })
-  async deletePopup(@Body() data: DeleteEditorImageInput): Promise<boolean> {
+  async deletePopup(@Body() data: DeletePopupImageInput): Promise<boolean> {
     if (!process.env.BLOB_POPUP_CONTAINER || !process.env.BLOB_BASE_URL) {
       throw new ForbiddenException('UploadController.deletePopup: blob container name not found');
     }
