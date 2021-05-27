@@ -14,7 +14,23 @@ export default class PopupRepository {
     return await this.entityRepo.save(entity);
   }
 
-  public async getAllAsync(): Promise<PopupEntity[]> {
+  public async deleteBySeqAsync(seq: number): Promise<void> {
+    await this.entityRepo.delete({ seq });
+  }
+
+  public async deleteByEntityAsync(entity: PopupEntity): Promise<void> {
+    await this.entityRepo.delete(entity);
+  }
+
+  public async findBySeqAsync(seq: number): Promise<PopupEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        seq,
+      },
+    });
+  }
+
+  public async findAllAsync(): Promise<PopupEntity[]> {
     return await this.entityRepo.find();
   }
 
@@ -38,5 +54,9 @@ export default class PopupRepository {
       },
       take: 3,
     });
+  }
+
+  public async updateAsync(entity: PopupEntity): Promise<PopupEntity> {
+    return await this.entityRepo.save(entity);
   }
 }

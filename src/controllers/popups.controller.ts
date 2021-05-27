@@ -1,8 +1,26 @@
-import { BadRequestException, Body, Controller, Get, HttpStatus, Post, Query } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpStatus,
+  NotFoundException,
+  Post,
+  Put,
+  Query,
+} from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags, ApiQuery } from '@nestjs/swagger';
-import { CreatePopupInput, PaginatedItemsViewModel, PopupPreviewDto } from '../dtos';
+import {
+  CreatePopupInput,
+  DeletePopupInput,
+  PaginatedItemsViewModel,
+  PopupDetailDto,
+  PopupPreviewDto,
+  UpdatePopupInput,
+} from '../dtos';
 import { PopupEntity } from '../entities';
-import { toPopupPreview, toPopupsPreview } from '../extensions';
+import { toPopupDetail, toPopupPreview, toPopupsPreview } from '../extensions';
 import { PopupRepository } from '../repositories';
 
 @Controller('Popups')
@@ -14,7 +32,7 @@ export default class PopupsController {
   @ApiOperation({ summary: '모든 팝업 데이터 불러오기' })
   @ApiResponse({ status: HttpStatus.OK, type: [PopupPreviewDto] })
   async getAllPopupsAsync(): Promise<PopupPreviewDto[]> {
-    const popups = await this.popupRepo.getAllAsync();
+    const popups = await this.popupRepo.findAllAsync();
     return toPopupsPreview(popups);
   }
 
@@ -51,5 +69,42 @@ export default class PopupsController {
     const newPopup = await this.popupRepo.createAsync(newEntity);
 
     return toPopupPreview(newPopup);
+  }
+
+  @Put('')
+  @ApiOperation({ summary: '팝업 수정' })
+  @ApiResponse({ status: HttpStatus.OK, type: PopupDetailDto, description: '해당 팝업이 수정되었습니다.' })
+  async updatePopupAsync(@Body() data: UpdatePopupInput): Promise<PopupDetailDto> {
+    if (!data) {
+      throw new BadRequestException('PopupsController.updateBoardAsync: 팝업 수정 데이터를 찾을 수 없습니다.');
+    }
+
+    const popup = await this.popupRepo.findBySeqAsync(data.seq);
+    if (!popup) {
+      throw new NotFoundException('PopupsController.updateBoardAsync: 해당 팝업을 찾을 수 없습니다.');
+    }
+
+    popup.updateInfo(data.title, data.imageUrl, data.attfileLink);
+    await this.popupRepo.updateAsync(popup);
+
+    return toPopupDetail(popup);
+  }
+
+  @Delete('')
+  @ApiOperation({ summary: '게시글 삭제' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 팝업이 삭제되었습니다.' })
+  async deletePopupAsync(@Body() data: DeletePopupInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException('PopupsController.deleteBoardAsync: 팝업삭제 데이터를 찾을 수 없습니다.');
+    }
+
+    const popup = await this.popupRepo.findBySeqAsync(data.seq);
+    if (!popup) {
+      throw new NotFoundException('PopupsController.deletePopupAsync: 해당 팝업을 찾을 수 없습니다.');
+    }
+
+    await this.popupRepo.deleteByEntityAsync(popup);
+
+    return true;
   }
 }

@@ -188,7 +188,7 @@ export default class BoardsController {
   @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 게시글이 삭제되었습니다.' })
   async deleteBoardAsync(@Body() data: DeleteBoardInput): Promise<boolean> {
     if (!data) {
-      throw new BadRequestException('BoardsController.deleteBoardAsync: 게시글생성 데이터를 찾을 수 없습니다.');
+      throw new BadRequestException('BoardsController.deleteBoardAsync: 게시글삭제 데이터를 찾을 수 없습니다.');
     }
     if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
       throw new ForbiddenException('BoardsController.deleteBoardAsync: blob container name not found');

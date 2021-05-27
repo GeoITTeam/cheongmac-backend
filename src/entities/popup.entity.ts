@@ -93,4 +93,11 @@ export default class PopupEntity {
     this.savedir = imageUrl && imageUrl !== '' ? getDirectoryFromURL(imageUrl) : '';
     this.attfileLink = attfileLink;
   }
+
+  updateInfo(title: string, imageUrl: string, attfileLink = ''): void {
+    this.title = title;
+    this.userfile = imageUrl && imageUrl !== '' ? getFileNameFromURL(imageUrl) : '';
+    this.savedir = imageUrl && imageUrl !== '' ? getDirectoryFromURL(imageUrl) : '';
+    this.attfileLink = attfileLink;
+  }
 }

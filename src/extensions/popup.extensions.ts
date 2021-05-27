@@ -1,6 +1,14 @@
 import DayJS from 'dayjs';
-import { PopupPreviewDto } from '../dtos';
+import { PopupDetailDto, PopupPreviewDto } from '../dtos';
 import { PopupEntity } from '../entities';
+
+export const toPopupDetail = (entity: PopupEntity): PopupDetailDto => ({
+  seq: entity.seq,
+  title: entity.title,
+  imageUrl: `${entity.savedir}${entity.userfile}`,
+  attfileLink: entity.attfileLink,
+  isActive: entity.chkdisplay === '1',
+});
 
 export const toPopupPreview = (entity: PopupEntity): PopupPreviewDto => ({
   seq: entity.seq,
