@@ -15,7 +15,7 @@ export class DeleteAttachmentByBoardInput {
 
 export class DeleteEditorImageInput {
   @ApiProperty({ type: String })
-  fileName: string;
+  fileUrl: string;
 }
 
 export class DeleteEditorImagesInput {

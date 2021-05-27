@@ -16,10 +16,24 @@ export default class BoardEntity {
   @Column({ type: 'char', length: 3, nullable: true })
   chknotice?: string;
 
+  /**
+   * contribution: 연구/학회
+   * news: 청맥뉴스
+   * media: 착한청맥
+   * notice: 공지사항
+   * care_postscript: 치료후기
+   */
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'forum_id', type: 'varchar', length: 255, default: '' })
   forumId: string;
 
+  /**
+   * contribution; 1: 연구 / 2: 학회
+   * news; 1: 방송 / 2: 기사
+   * media; 1: 봉사 / 2: 기부
+   * notice; 1: 공지 / 2: 소식
+   * care_postscript: 항상 0
+   */
   @ApiProperty({ type: Number, nullable: true })
   @Column({ type: 'int', nullable: true })
   cate1?: number;

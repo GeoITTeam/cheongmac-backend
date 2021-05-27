@@ -77,14 +77,14 @@ export default class UploadController {
   @Delete('editor/image')
   @ApiOperation({ summary: 'Blob 에서 에디터 내부의 이미지 삭제 (Single)' })
   async deleteImage(@Body() data: DeleteEditorImageInput): Promise<boolean> {
-    if (!process.env.BLOB_EDITOR_CONTAINER) {
+    if (!process.env.BLOB_EDITOR_CONTAINER || !process.env.BLOB_BASE_URL) {
       throw new ForbiddenException('UploadController.deleteImage: blob container name not found');
     }
-    if (!data || data.fileName.startsWith('http')) {
-      throw new BadRequestException('UploadController.deleteImage: data must be fileName not url');
+    if (!data || !data.fileUrl.startsWith(process.env.BLOB_BASE_URL)) {
+      throw new BadRequestException('UploadController.deleteImage: data must be our own blob');
     }
 
-    await this.blobSvc.deleteBlobAsync(process.env.BLOB_EDITOR_CONTAINER, data.fileName);
+    await this.blobSvc.deleteBlobAsync(process.env.BLOB_EDITOR_CONTAINER, getFileNameFromURL(data.fileUrl));
 
     return true;
   }
@@ -107,14 +107,14 @@ export default class UploadController {
   @Delete('popup')
   @ApiOperation({ summary: 'Blob 에서 팝업 이미지 삭제 (Single)' })
   async deletePopup(@Body() data: DeleteEditorImageInput): Promise<boolean> {
-    if (!process.env.BLOB_POPUP_CONTAINER) {
+    if (!process.env.BLOB_POPUP_CONTAINER || !process.env.BLOB_BASE_URL) {
       throw new ForbiddenException('UploadController.deletePopup: blob container name not found');
     }
-    if (!data || data.fileName.startsWith('http')) {
-      throw new BadRequestException('UploadController.deletePopup: data must be fileName not url');
+    if (!data || !data.fileUrl.startsWith(process.env.BLOB_BASE_URL)) {
+      throw new BadRequestException('UploadController.deletePopup: data must be our own blob');
     }
 
-    await this.blobSvc.deleteBlobAsync(process.env.BLOB_POPUP_CONTAINER, data.fileName);
+    await this.blobSvc.deleteBlobAsync(process.env.BLOB_POPUP_CONTAINER, getFileNameFromURL(data.fileUrl));
 
     return true;
   }
