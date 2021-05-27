@@ -34,9 +34,9 @@ export default class BoardEntity {
    * notice; 1: 공지 / 2: 소식
    * care_postscript: 항상 0
    */
-  @ApiProperty({ type: Number, nullable: true })
-  @Column({ type: 'int', nullable: true })
-  cate1?: number;
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ type: 'int', default: 0 })
+  cate1: number;
 
   @ApiProperty({ type: Number, nullable: true })
   @Column({ type: 'int', nullable: true })

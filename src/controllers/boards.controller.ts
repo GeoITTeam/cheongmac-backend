@@ -7,6 +7,7 @@ import {
   Get,
   HttpStatus,
   NotFoundException,
+  Param,
   Post,
   Put,
   Query,
@@ -36,6 +37,18 @@ export default class BoardsController {
   async getAllBoardsAsync(): Promise<BoardPreviewDto[]> {
     const boards = await this.boardRepo.findAllAsync();
     return toBoardsPreview(boards);
+  }
+
+  @Get('seq/:seq')
+  @ApiOperation({ summary: '특정 게시글 데이터 불러오기 by seq' })
+  @ApiResponse({ status: HttpStatus.OK, type: BoardDetailDto })
+  async getBoardBySeqAsync(@Param('seq') seq: number): Promise<BoardDetailDto> {
+    const board = await this.boardRepo.findBySeqAsync(seq);
+    if (!board) {
+      throw new NotFoundException('BoardsController.getBoardBySeqAsync: 해당 게시글을 찾을 수 없습니다.');
+    }
+
+    return toBoardDetail(board);
   }
 
   @Get('careReview')

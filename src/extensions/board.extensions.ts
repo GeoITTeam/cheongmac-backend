@@ -5,6 +5,7 @@ import { BoardEntity } from '../entities';
 export const toBoardDetail = (entity: BoardEntity): BoardDetailDto => ({
   seq: entity.seq,
   forumId: entity.forumId,
+  cate1: entity.cate1,
   subject: entity.subject,
   contents: entity.contents,
   ref: entity.ref,
