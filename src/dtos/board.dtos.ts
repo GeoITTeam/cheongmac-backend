@@ -74,6 +74,9 @@ export class CreateBoardInput {
   @ApiProperty({ enum: ['notice', 'contribution', 'news', 'media', 'care_postscript'] })
   forumId: 'notice' | 'contribution' | 'news' | 'media' | 'care_postscript';
 
+  @ApiProperty({ enum: [1, 2] })
+  cate1: 1 | 2;
+
   @ApiProperty({ type: String, maxLength: 255 })
   subject: string;
 
@@ -87,6 +90,9 @@ export class UpdateBoardInput {
 
   @ApiProperty({ enum: ['notice', 'contribution', 'news', 'media', 'care_postscript'] })
   forumId: 'notice' | 'contribution' | 'news' | 'media' | 'care_postscript';
+
+  @ApiProperty({ enum: [1, 2] })
+  cate1: 1 | 2;
 
   @ApiProperty({ type: String, maxLength: 255 })
   subject: string;

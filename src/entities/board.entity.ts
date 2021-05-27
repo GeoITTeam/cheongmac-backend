@@ -188,16 +188,18 @@ export default class BoardEntity {
   @Column({ name: 'prev_user_code', type: 'varchar', length: 255, nullable: true })
   prevUserCode: string;
 
-  constructor(forumId: string, subject: string, contents: string) {
+  constructor(forumId: string, cate1: number, subject: string, contents: string) {
     this.forumId = forumId;
+    this.cate1 = cate1;
     this.subject = subject;
     this.contents = contents;
     this.signdate = DayJS(new Date()).unix();
     this.uptodate = DayJS(new Date()).unix();
   }
 
-  updateContents(forumId: string, subject: string, contents: string): void {
+  updateContents(forumId: string, cate1: number, subject: string, contents: string): void {
     this.forumId = forumId;
+    this.cate1 = cate1;
     this.subject = subject;
     this.contents = contents;
     this.uptodate = DayJS(new Date()).unix();
