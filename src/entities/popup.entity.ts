@@ -1,5 +1,6 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
+import { getDirectoryFromURL, getFileNameFromURL } from '@/utils';
 
 export type CheckDateType = '0' | '1' | '2';
 export type PopupType = 'window' | 'layer' | 'sum';
@@ -86,10 +87,10 @@ export default class PopupEntity {
   @Column({ type: 'int', default: 0 })
   signdate: number;
 
-  constructor(title: string, userfile: string, savedir: string, attfileLink = '') {
+  constructor(title: string, imageUrl: string, attfileLink = '') {
     this.title = title;
-    this.userfile = userfile;
-    this.savedir = savedir;
+    this.userfile = imageUrl && imageUrl !== '' ? getFileNameFromURL(imageUrl) : '';
+    this.savedir = imageUrl && imageUrl !== '' ? getDirectoryFromURL(imageUrl) : '';
     this.attfileLink = attfileLink;
   }
 }

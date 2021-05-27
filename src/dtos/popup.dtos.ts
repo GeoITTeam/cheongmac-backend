@@ -7,11 +7,8 @@ export class PopupPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   title: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  userfile: string;
-
-  @ApiProperty({ type: String, maxLength: 255 })
-  savedir: string;
+  @ApiProperty({ type: String })
+  imageUrl: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   attfileLink: string;
@@ -27,11 +24,8 @@ export class CreatePopupInput {
   @ApiProperty({ type: String, maxLength: 255 })
   title: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  userfile: string;
-
-  @ApiProperty({ type: String, maxLength: 255 })
-  savedir: string;
+  @ApiProperty({ type: String })
+  imageUrl: string;
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   attfileLink?: string;

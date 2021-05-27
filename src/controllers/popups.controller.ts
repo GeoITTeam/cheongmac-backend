@@ -18,6 +18,14 @@ export default class PopupsController {
     return toPopupsPreview(popups);
   }
 
+  @Get('active')
+  @ApiOperation({ summary: '현재 활성화된 팝업 데이터 불러오기' })
+  @ApiResponse({ status: HttpStatus.OK, type: [PopupPreviewDto] })
+  async getActivePopupsAsync(): Promise<PopupPreviewDto[]> {
+    const popups = await this.popupRepo.findActiveAsync();
+    return toPopupsPreview(popups);
+  }
+
   @Post('')
   @ApiOperation({ summary: '팝업 등록' })
   @ApiResponse({ status: HttpStatus.OK, type: PopupPreviewDto, description: '새로운 팝업이 등록되었습니다.' })
@@ -26,7 +34,7 @@ export default class PopupsController {
       throw new BadRequestException('PopupsController.createPopipAsync: 팝업생성 데이터를 찾을 수 없습니다.');
     }
 
-    const newEntity = new PopupEntity(data.title, data.userfile, data.savedir, data.attfileLink);
+    const newEntity = new PopupEntity(data.title, data.imageUrl, data.attfileLink);
     const newPopup = await this.popupRepo.createAsync(newEntity);
 
     return toPopupPreview(newPopup);

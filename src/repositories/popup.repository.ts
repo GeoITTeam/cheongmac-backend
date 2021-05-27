@@ -17,4 +17,16 @@ export default class PopupRepository {
   public async getAllAsync(): Promise<PopupEntity[]> {
     return await this.entityRepo.find();
   }
+
+  public async findActiveAsync(): Promise<PopupEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        chkdisplay: '1',
+      },
+      order: {
+        signdate: 'DESC',
+      },
+      take: 3,
+    });
+  }
 }

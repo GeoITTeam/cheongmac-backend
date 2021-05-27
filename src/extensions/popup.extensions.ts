@@ -5,8 +5,7 @@ import { PopupEntity } from '../entities';
 export const toPopupPreview = (entity: PopupEntity): PopupPreviewDto => ({
   seq: entity.seq,
   title: entity.title,
-  userfile: entity.userfile,
-  savedir: entity.savedir,
+  imageUrl: `${entity.savedir}${entity.userfile}`,
   attfileLink: entity.attfileLink,
   isActive: entity.chkdisplay === '1',
   updatedAt: DayJS.unix(entity.signdate).toDate(),
