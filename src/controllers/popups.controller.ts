@@ -1,6 +1,6 @@
-import { BadRequestException, Body, Controller, Get, HttpStatus, Post } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CreatePopupInput, PopupPreviewDto } from '../dtos';
+import { BadRequestException, Body, Controller, Get, HttpStatus, Post, Query } from '@nestjs/common';
+import { ApiOperation, ApiResponse, ApiTags, ApiQuery } from '@nestjs/swagger';
+import { CreatePopupInput, PaginatedItemsViewModel, PopupPreviewDto } from '../dtos';
 import { PopupEntity } from '../entities';
 import { toPopupPreview, toPopupsPreview } from '../extensions';
 import { PopupRepository } from '../repositories';
@@ -24,6 +24,19 @@ export default class PopupsController {
   async getActivePopupsAsync(): Promise<PopupPreviewDto[]> {
     const popups = await this.popupRepo.findActiveAsync();
     return toPopupsPreview(popups);
+  }
+
+  @Get('paginated')
+  @ApiOperation({ summary: 'Paginated 된 팝업 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getPaginatedPopupsAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<PopupPreviewDto>> {
+    const [popups, totalItems] = await this.popupRepo.findPaginaedAsync(pageIndex, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toPopupsPreview(popups));
   }
 
   @Post('')

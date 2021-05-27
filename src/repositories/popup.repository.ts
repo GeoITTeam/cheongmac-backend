@@ -18,6 +18,16 @@ export default class PopupRepository {
     return await this.entityRepo.find();
   }
 
+  public async findPaginaedAsync(skip?: number, take?: number): Promise<[PopupEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
+
   public async findActiveAsync(): Promise<PopupEntity[]> {
     return await this.entityRepo.find({
       where: {
