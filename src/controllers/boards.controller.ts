@@ -6,6 +6,7 @@ import {
   ForbiddenException,
   Get,
   HttpStatus,
+  NotAcceptableException,
   NotFoundException,
   Param,
   Post,
@@ -23,13 +24,17 @@ import {
 } from '../dtos';
 import { BoardEntity } from '../entities';
 import { toBoardDetail, toBoardsPreview } from '../extensions';
-import { BoardRepository } from '../repositories';
+import { BoardRepository, MemberRepository } from '../repositories';
 import { BlobService } from '../shared/services';
 
 @Controller('Boards')
 @ApiTags('Boards')
 export default class BoardsController {
-  constructor(private readonly boardRepo: BoardRepository, private readonly blobSvc: BlobService) {}
+  constructor(
+    private readonly boardRepo: BoardRepository,
+    private readonly memberRepo: MemberRepository,
+    private readonly blobSvc: BlobService,
+  ) {}
 
   @Get('')
   @ApiOperation({ summary: '모든 게시판 데이터 불러오기' })
@@ -137,9 +142,14 @@ export default class BoardsController {
       throw new BadRequestException('BoardsController.createBoardAsync: 게시글생성 데이터를 찾을 수 없습니다.');
     }
 
+    const member = await this.memberRepo.findBySeqAsync(data.memberSeq);
+    if (!member) {
+      throw new NotAcceptableException('BoardsController.createBoardAsync: 작성자 데이터를 찾을 수 없습니다.');
+    }
     const newEntity = new BoardEntity(
       data.forumId,
       data.cate1,
+      member.name,
       data.subject,
       data.contents,
       data.atthacmentUrl1,

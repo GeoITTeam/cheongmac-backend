@@ -206,6 +206,7 @@ export default class BoardEntity {
   constructor(
     forumId: string,
     cate1: number,
+    name: string,
     subject: string,
     contents: string,
     atthacmentUrl1?: string,
@@ -217,6 +218,7 @@ export default class BoardEntity {
   ) {
     this.forumId = forumId;
     this.cate1 = cate1;
+    this.name = name;
     this.subject = subject;
     this.contents = contents;
     this.signdate = DayJS(new Date()).unix();

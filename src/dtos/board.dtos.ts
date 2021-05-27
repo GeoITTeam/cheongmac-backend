@@ -74,6 +74,9 @@ export class BoardPreviewDto {
 }
 
 export class CreateBoardInput {
+  @ApiProperty({ type: Number })
+  memberSeq: number;
+
   @ApiProperty({ enum: ['notice', 'contribution', 'news', 'media', 'care_postscript'] })
   forumId: 'notice' | 'contribution' | 'news' | 'media' | 'care_postscript';
 
