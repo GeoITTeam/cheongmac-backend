@@ -99,10 +99,7 @@ export class UpdateMemberInput {
   userType: string;
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  password?: string;
-
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  confirmPassword?: string;
+  newPassword?: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   name: string;

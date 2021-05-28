@@ -24,6 +24,7 @@ import {
   SignUpInput,
   UpdateRankInput,
   UpdateVisitInput,
+  UpdateMemberInput,
 } from '../dtos';
 import { toMemberDetail, toMemberPreview, toMembersPreview, toMemLoginsPreview } from '../extensions';
 import { MemberRepository, MemLoginRepository } from '../repositories';
@@ -150,6 +151,25 @@ export default class MembersController {
     const newMember = await this.memberRepo.createAsync(newEntity);
 
     return toMemberDetail(newMember);
+  }
+
+  @Put('')
+  @ApiOperation({ summary: '특정 유저 데이터 수정' })
+  @ApiResponse({ status: HttpStatus.OK, type: MemberDetailDto, description: '해당 유저의 정보가 수정되었습니다.' })
+  async updateMemberAsync(@Body() data: UpdateMemberInput): Promise<MemberDetailDto> {
+    if (!data) {
+      throw new BadRequestException('MembersController.updateMemberAsync: 유저 수정 데이터를 찾을 수 없습니다.');
+    }
+
+    const member = await this.memberRepo.findBySeqAsync(data.seq);
+    if (!member) {
+      throw new NotFoundException('MembersController.updateMemberAsync: 해당 유저를 찾을 수 없습니다.');
+    }
+
+    member.updateInfo(data.userType, data.name, data.sex, data.email, data.hp, data.newPassword);
+    await this.memberRepo.updateAsync(member);
+
+    return toMemberDetail(member);
   }
 
   @Put('rank')

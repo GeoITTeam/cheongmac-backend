@@ -88,13 +88,16 @@ export default class PopupEntity {
   @Column({ type: 'int', default: 0 })
   signdate: number;
 
-  constructor(title: string, imageUrl: string, attfileLink = '') {
+  constructor(title: string, imageUrl = '', attfileLink = '') {
     this.title = title;
-    this.userfile = imageUrl && imageUrl !== '' ? getFileNameFromURL(imageUrl) : '';
-    this.savedir = imageUrl && imageUrl !== '' ? getDirectoryFromURL(imageUrl) : '';
     this.attfileLink = attfileLink;
     this.chkdisplay = '1';
     this.signdate = DayJS(new Date()).unix();
+
+    if (imageUrl !== '') {
+      this.userfile = getFileNameFromURL(imageUrl);
+      this.savedir = getDirectoryFromURL(imageUrl);
+    }
   }
 
   updateInfo(title: string, imageUrl: string, attfileLink = ''): void {

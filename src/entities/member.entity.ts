@@ -218,6 +218,22 @@ export default class MemberEntity {
     this.lastlogindate = DayJS(new Date()).unix();
   }
 
+  updateInfo(userType: string, name: string, sex: string, email?: string, hp?: string, password?: string): void {
+    this.userType = userType;
+    this.name = name;
+    this.sex = sex;
+    if (email) {
+      this.emailId = email.substring(0, email.lastIndexOf('@'));
+      this.emailDomain = email.substring(email.lastIndexOf('@') + 1);
+    }
+    if (hp) {
+      this.hp = hp;
+    }
+    if (password) {
+      this.passwd = password;
+    }
+  }
+
   increaseVisit(): void {
     this.visit += 1;
     this.lastlogindate = DayJS(new Date()).unix();
