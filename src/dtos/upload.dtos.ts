@@ -1,5 +1,13 @@
 import { ApiProperty } from '@nestjs/swagger';
 
+export class UploadFileDto {
+  @ApiProperty({ type: String })
+  url: string;
+
+  @ApiProperty({ type: String })
+  name: string;
+}
+
 export class DeleteAttachmentInput {
   @ApiProperty({ type: String })
   fileUrl: string;

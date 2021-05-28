@@ -1,3 +1,4 @@
+import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import { getDirectoryFromURL, getFileNameFromURL } from '@/utils';
@@ -92,6 +93,8 @@ export default class PopupEntity {
     this.userfile = imageUrl && imageUrl !== '' ? getFileNameFromURL(imageUrl) : '';
     this.savedir = imageUrl && imageUrl !== '' ? getDirectoryFromURL(imageUrl) : '';
     this.attfileLink = attfileLink;
+    this.chkdisplay = '1';
+    this.signdate = DayJS(new Date()).unix();
   }
 
   updateInfo(title: string, imageUrl: string, attfileLink = ''): void {

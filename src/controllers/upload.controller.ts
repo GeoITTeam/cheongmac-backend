@@ -19,6 +19,7 @@ import {
   DeleteEditorImageInput,
   DeleteEditorImagesInput,
   DeletePopupImageInput,
+  UploadFileDto,
 } from '../dtos';
 import { BoardRepository } from '../repositories';
 import { getFileNameFromURL, getFileNamesFromURLs, getKeyByValue } from '../utils';
@@ -207,5 +208,29 @@ export default class UploadController {
     }
 
     return result;
+  }
+
+  @Post('popup/test')
+  @ApiConsumes('multipart/form-data')
+  @ApiFile('image')
+  @ApiOperation({ summary: 'Blob 에 에디터 내부의 이미지 업로드 (Single)' })
+  async uploadPopupTest(@Req() req: FastifyRequest): Promise<UploadFileDto> {
+    if (!process.env.BLOB_POPUP_CONTAINER) {
+      throw new ForbiddenException('UploadController.uploadPopup: blob container name not found');
+    }
+    if (!req.isMultipart) {
+      throw new BadRequestException('UploadController.uploadPopup: Reqeust is not multipart');
+    }
+
+    const uploadedImage = await req.file();
+    const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_POPUP_CONTAINER, uploadedImage);
+    if (!result) {
+      throw new NotAcceptableException('UploadController.uploadPopup: Uploading file was failed');
+    }
+
+    return {
+      url: result,
+      name: uploadedImage.filename,
+    } as UploadFileDto;
   }
 }
