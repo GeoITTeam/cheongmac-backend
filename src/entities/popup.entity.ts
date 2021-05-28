@@ -100,4 +100,8 @@ export default class PopupEntity {
     this.savedir = imageUrl && imageUrl !== '' ? getDirectoryFromURL(imageUrl) : '';
     this.attfileLink = attfileLink;
   }
+
+  updateActive(isActive: boolean): void {
+    this.chkdisplay = isActive ? '1' : '0';
+  }
 }

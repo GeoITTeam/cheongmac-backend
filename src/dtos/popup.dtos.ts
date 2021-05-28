@@ -66,3 +66,11 @@ export class UpdatePopupInput {
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   attfileLink?: string;
 }
+
+export class UpdatePopupActiveInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: Boolean })
+  isActive: boolean;
+}

@@ -18,6 +18,7 @@ import {
   PopupDetailDto,
   PopupPreviewDto,
   UpdatePopupInput,
+  UpdatePopupActiveInput,
 } from '../dtos';
 import { PopupEntity } from '../entities';
 import { toPopupDetail, toPopupPreview, toPopupsPreview } from '../extensions';
@@ -62,7 +63,7 @@ export default class PopupsController {
   @ApiResponse({ status: HttpStatus.OK, type: PopupPreviewDto, description: '새로운 팝업이 등록되었습니다.' })
   async createPopupAsync(@Body() data: CreatePopupInput): Promise<PopupPreviewDto> {
     if (!data) {
-      throw new BadRequestException('PopupsController.createPopipAsync: 팝업생성 데이터를 찾을 수 없습니다.');
+      throw new BadRequestException('PopupsController.createPopupAsync: 팝업생성 데이터를 찾을 수 없습니다.');
     }
 
     const newEntity = new PopupEntity(data.title, data.imageUrl, data.attfileLink);
@@ -76,15 +77,38 @@ export default class PopupsController {
   @ApiResponse({ status: HttpStatus.OK, type: PopupDetailDto, description: '해당 팝업이 수정되었습니다.' })
   async updatePopupAsync(@Body() data: UpdatePopupInput): Promise<PopupDetailDto> {
     if (!data) {
-      throw new BadRequestException('PopupsController.updateBoardAsync: 팝업 수정 데이터를 찾을 수 없습니다.');
+      throw new BadRequestException('PopupsController.updatePopupAsync: 팝업 수정 데이터를 찾을 수 없습니다.');
     }
 
     const popup = await this.popupRepo.findBySeqAsync(data.seq);
     if (!popup) {
-      throw new NotFoundException('PopupsController.updateBoardAsync: 해당 팝업을 찾을 수 없습니다.');
+      throw new NotFoundException('PopupsController.updatePopupAsync: 해당 팝업을 찾을 수 없습니다.');
     }
 
     popup.updateInfo(data.title, data.imageUrl, data.attfileLink);
+    await this.popupRepo.updateAsync(popup);
+
+    return toPopupDetail(popup);
+  }
+
+  @Put('active')
+  @ApiOperation({ summary: '팝업 활성화 여부 수정' })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    type: PopupDetailDto,
+    description: '해당 팝업의 활성화 여부가 변경되었습니다.',
+  })
+  async updatePopupActiveAsync(@Body() data: UpdatePopupActiveInput): Promise<PopupDetailDto> {
+    if (!data) {
+      throw new BadRequestException('PopupsController.updatePopupActiveAsync: 팝업 수정 데이터를 찾을 수 없습니다.');
+    }
+
+    const popup = await this.popupRepo.findBySeqAsync(data.seq);
+    if (!popup) {
+      throw new NotFoundException('PopupsController.updatePopupActiveAsync: 해당 팝업을 찾을 수 없습니다.');
+    }
+
+    popup.updateActive(data.isActive);
     await this.popupRepo.updateAsync(popup);
 
     return toPopupDetail(popup);
@@ -95,7 +119,7 @@ export default class PopupsController {
   @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 팝업이 삭제되었습니다.' })
   async deletePopupAsync(@Body() data: DeletePopupInput): Promise<boolean> {
     if (!data) {
-      throw new BadRequestException('PopupsController.deleteBoardAsync: 팝업삭제 데이터를 찾을 수 없습니다.');
+      throw new BadRequestException('PopupsController.deletePopupAsync: 팝업삭제 데이터를 찾을 수 없습니다.');
     }
 
     const popup = await this.popupRepo.findBySeqAsync(data.seq);
