@@ -23,8 +23,7 @@ export const toMemberDetail = (entity: MemberEntity): MemberDetailDto => ({
   name: entity.name,
   sex: entity.sex,
   hp: entity.hp,
-  emailId: entity.emailId,
-  emailDomain: entity.emailDomain,
+  email: entity.emailId !== '' ? `${entity.emailId}@${entity.emailDomain}` : '',
   createdAt: DayJS.unix(entity.signdate).toDate(),
   lastlogindate: DayJS.unix(entity.lastlogindate).toDate(),
 });

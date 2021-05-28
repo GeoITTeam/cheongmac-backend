@@ -20,10 +20,7 @@ export class MemberDetailDto {
   hp: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  emailId: string;
-
-  @ApiProperty({ type: String, maxLength: 255 })
-  emailDomain: string;
+  email: string;
 
   @ApiProperty({ type: Date })
   createdAt: Date;
@@ -92,6 +89,32 @@ export class SignUpInput {
 export class DeleteMemberInput {
   @ApiProperty({ type: Number })
   seq: number;
+}
+
+export class UpdateMemberInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 3 })
+  userType: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  password?: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  confirmPassword?: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  name: string;
+
+  @ApiProperty({ type: String, maxLength: 3 })
+  sex: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  hp?: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  email?: string;
 }
 
 export class UpdateRankInput {
