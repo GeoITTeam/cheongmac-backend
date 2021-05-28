@@ -104,8 +104,8 @@ export class UpdateMemberInput {
   @ApiProperty({ type: String, maxLength: 3 })
   sex: '1' | '2';
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  hp?: string;
+  @ApiProperty({ type: String, maxLength: 255 })
+  hp: string;
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   email?: string;
