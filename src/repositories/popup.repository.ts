@@ -52,7 +52,6 @@ export default class PopupRepository {
       order: {
         signdate: 'DESC',
       },
-      take: 3,
     });
   }
 

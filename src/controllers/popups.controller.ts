@@ -3,6 +3,7 @@ import {
   Body,
   Controller,
   Delete,
+  ForbiddenException,
   Get,
   HttpStatus,
   NotFoundException,
@@ -65,6 +66,10 @@ export default class PopupsController {
     if (!data) {
       throw new BadRequestException('PopupsController.createPopupAsync: 팝업생성 데이터를 찾을 수 없습니다.');
     }
+    const currentActives = await this.popupRepo.findActiveAsync();
+    if (currentActives.length > 2) {
+      throw new ForbiddenException('PopupsController.createPopupAsync: 이미 3개의 팝업이 활성화 되어 있습니다.');
+    }
 
     const newEntity = new PopupEntity(data.title, data.imageUrl, data.attfileLink);
     const newPopup = await this.popupRepo.createAsync(newEntity);
@@ -101,6 +106,10 @@ export default class PopupsController {
   async updatePopupActiveAsync(@Body() data: UpdatePopupActiveInput): Promise<PopupDetailDto> {
     if (!data) {
       throw new BadRequestException('PopupsController.updatePopupActiveAsync: 팝업 수정 데이터를 찾을 수 없습니다.');
+    }
+    const currentActives = await this.popupRepo.findActiveAsync();
+    if (currentActives.length > 2) {
+      throw new ForbiddenException('PopupsController.updatePopupActiveAsync: 이미 3개의 팝업이 활성화 되어 있습니다.');
     }
 
     const popup = await this.popupRepo.findBySeqAsync(data.seq);
