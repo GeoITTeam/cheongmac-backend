@@ -80,10 +80,7 @@ export class SignUpInput {
   hp: string;
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  emailId?: string;
-
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  emailDomain?: string;
+  email?: string;
 }
 
 export class DeleteMemberInput {

@@ -196,24 +196,15 @@ export default class MemberEntity {
   @Column({ name: 'mem_target_op', type: 'char', length: 3, default: '0' })
   memTargetOp: string;
 
-  constructor(
-    id: string,
-    password: string,
-    name: string,
-    hp: string,
-    userType = '9',
-    sex = '1',
-    emailId = '',
-    emailDomain = '',
-  ) {
+  constructor(id: string, password: string, name: string, hp: string, userType = '9', sex = '1', email = '') {
     this.id = id;
     this.passwd = CryptoJS.MD5(password).toString();
     this.name = name;
     this.hp = hp;
     this.userType = userType;
     this.sex = sex;
-    this.emailId = emailId;
-    this.emailDomain = emailDomain;
+    this.emailId = email !== '' ? email.substring(0, email.lastIndexOf('@')) : '';
+    this.emailDomain = email !== '' ? email.substring(email.lastIndexOf('@') + 1) : '';
     this.signdate = DayJS(new Date()).unix();
     this.lastlogindate = DayJS(new Date()).unix();
   }
