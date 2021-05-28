@@ -7,6 +7,7 @@ import {
   Get,
   HttpStatus,
   NotFoundException,
+  Param,
   Post,
   Put,
   Query,
@@ -36,6 +37,18 @@ export default class PopupsController {
   async getAllPopupsAsync(): Promise<PopupPreviewDto[]> {
     const popups = await this.popupRepo.findAllAsync();
     return toPopupsPreview(popups);
+  }
+
+  @Get('seq/:seq')
+  @ApiOperation({ summary: '특정 팝업 데이터 불러오기 by seq' })
+  @ApiResponse({ status: HttpStatus.OK, type: PopupDetailDto })
+  async getPopupBySeqAsync(@Param('seq') seq: number): Promise<PopupDetailDto> {
+    const popup = await this.popupRepo.findBySeqAsync(seq);
+    if (!popup) {
+      throw new NotFoundException('PopupsController.getPopupBySeqAsync: 해당 팝업을 찾을 수 없습니다.');
+    }
+
+    return toPopupDetail(popup);
   }
 
   @Get('active')
