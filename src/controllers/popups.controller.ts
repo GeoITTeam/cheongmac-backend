@@ -108,7 +108,7 @@ export default class PopupsController {
       throw new BadRequestException('PopupsController.updatePopupActiveAsync: 팝업 수정 데이터를 찾을 수 없습니다.');
     }
     const currentActives = await this.popupRepo.findActiveAsync();
-    if (currentActives.length > 2) {
+    if (data.isActive && currentActives.length > 2) {
       throw new ForbiddenException('PopupsController.updatePopupActiveAsync: 이미 3개의 팝업이 활성화 되어 있습니다.');
     }
 
