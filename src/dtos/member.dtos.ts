@@ -96,7 +96,7 @@ export class UpdateMemberInput {
   seq: number;
 
   @ApiProperty({ type: String, maxLength: 3 })
-  userType: string;
+  userType: '1' | '2' | '9';
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   newPassword?: string;
@@ -105,7 +105,7 @@ export class UpdateMemberInput {
   name: string;
 
   @ApiProperty({ type: String, maxLength: 3 })
-  sex: string;
+  sex: '1' | '2';
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   hp?: string;

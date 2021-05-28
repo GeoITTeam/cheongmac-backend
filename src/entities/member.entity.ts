@@ -218,19 +218,15 @@ export default class MemberEntity {
     this.lastlogindate = DayJS(new Date()).unix();
   }
 
-  updateInfo(userType: string, name: string, sex: string, email?: string, hp?: string, password?: string): void {
+  updateInfo(userType: string, name: string, sex: string, email = '', hp = '', password?: string): void {
     this.userType = userType;
     this.name = name;
     this.sex = sex;
-    if (email) {
-      this.emailId = email.substring(0, email.lastIndexOf('@'));
-      this.emailDomain = email.substring(email.lastIndexOf('@') + 1);
-    }
-    if (hp) {
-      this.hp = hp;
-    }
+    this.emailId = email !== '' ? email.substring(0, email.lastIndexOf('@')) : '';
+    this.emailDomain = email !== '' ? email.substring(email.lastIndexOf('@') + 1) : '';
+    this.hp = hp !== '' ? hp : '';
     if (password) {
-      this.passwd = password;
+      this.passwd = CryptoJS.MD5(password).toString();
     }
   }
 
