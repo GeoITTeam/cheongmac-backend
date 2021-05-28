@@ -234,6 +234,30 @@ export default class UploadController {
     } as UploadFileDto;
   }
 
+  @Post('editor/video/test')
+  @ApiConsumes('multipart/form-data')
+  @ApiFile('video')
+  @ApiOperation({ summary: 'Blob 에 에디터 내부의 동영상 업로드 (Single)' })
+  async uploadVideoTest(@Req() req: FastifyRequest): Promise<UploadFileDto> {
+    if (!process.env.BLOB_EDITOR_CONTAINER) {
+      throw new ForbiddenException('UploadController.uploadVideo: blob container name not found');
+    }
+    if (!req.isMultipart) {
+      throw new BadRequestException('UploadController.uploadVideo: Reqeust is not multipart');
+    }
+
+    const uploadedVideo = await req.file();
+    const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_EDITOR_CONTAINER, uploadedVideo);
+    if (!result) {
+      throw new NotAcceptableException('UploadController.uploadVideo: Uploading file was failed');
+    }
+
+    return {
+      link: result,
+      name: uploadedVideo.filename,
+    } as UploadFileDto;
+  }
+
   @Post('popup/test')
   @ApiConsumes('multipart/form-data')
   @ApiFile('image')
