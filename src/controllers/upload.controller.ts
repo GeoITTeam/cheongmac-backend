@@ -210,6 +210,30 @@ export default class UploadController {
     return result;
   }
 
+  @Post('editor/image/test')
+  @ApiConsumes('multipart/form-data')
+  @ApiFile('image')
+  @ApiOperation({ summary: 'Blob 에 에디터 내부의 이미지 업로드 (Single)' })
+  async uploadImageTest(@Req() req: FastifyRequest): Promise<UploadFileDto> {
+    if (!process.env.BLOB_EDITOR_CONTAINER) {
+      throw new ForbiddenException('UploadController.uploadImage: blob container name not found');
+    }
+    if (!req.isMultipart) {
+      throw new BadRequestException('UploadController.uploadImage: Reqeust is not multipart');
+    }
+
+    const uploadedImage = await req.file();
+    const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_EDITOR_CONTAINER, uploadedImage);
+    if (!result) {
+      throw new NotAcceptableException('UploadController.uploadImage: Uploading file was failed');
+    }
+
+    return {
+      link: result,
+      name: uploadedImage.filename,
+    } as UploadFileDto;
+  }
+
   @Post('popup/test')
   @ApiConsumes('multipart/form-data')
   @ApiFile('image')
@@ -229,7 +253,7 @@ export default class UploadController {
     }
 
     return {
-      url: result,
+      link: result,
       name: uploadedImage.filename,
     } as UploadFileDto;
   }

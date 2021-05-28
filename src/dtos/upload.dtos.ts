@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 
 export class UploadFileDto {
   @ApiProperty({ type: String })
-  url: string;
+  link: string;
 
   @ApiProperty({ type: String })
   name: string;
