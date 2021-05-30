@@ -5,6 +5,9 @@ export class ReservePreviewDto {
   seq: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
+  uid: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
   subject: string;
 
   @ApiProperty({ type: String, maxLength: 255 })

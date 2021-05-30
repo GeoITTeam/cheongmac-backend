@@ -4,6 +4,7 @@ import { ReserveEntity } from '../entities';
 
 export const toReservePreview = (entity: ReserveEntity): ReservePreviewDto => ({
   seq: entity.seq,
+  uid: entity.uid,
   subject: entity.subject,
   userName: entity.userName,
   userTel: entity.userTel,
