@@ -13,4 +13,14 @@ export default class ReserveRepository {
   public async findAllAsync(): Promise<ReserveEntity[]> {
     return await this.entityRepo.find();
   }
+
+  public async findPaginatedAsync(skip?: number, take?: number): Promise<[ReserveEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
 }

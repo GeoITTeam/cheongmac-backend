@@ -1,0 +1,13 @@
+import DayJS from 'dayjs';
+import { ReserveCounselPreviewDto } from '../dtos';
+import { ReserveCounselEntity } from '../entities';
+
+export const toReserveCounselPreview = (entity: ReserveCounselEntity): ReserveCounselPreviewDto => ({
+  seq: entity.seq,
+  contents: entity.contents,
+  adminName: entity.adminName,
+  createdAt: DayJS.unix(entity.signdate).toDate(),
+});
+
+export const toReserveCounselsPreview = (entities: ReserveCounselEntity[]): ReserveCounselPreviewDto[] =>
+  entities.map((e) => toReserveCounselPreview(e));

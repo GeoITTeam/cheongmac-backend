@@ -10,7 +10,15 @@ export default class ReserveCounselRepository {
     private readonly entityRepo: Repository<ReserveCounselEntity>,
   ) {}
 
-  public async getAllAsync(): Promise<ReserveCounselEntity[]> {
+  public async findAllAsync(): Promise<ReserveCounselEntity[]> {
     return await this.entityRepo.find();
+  }
+
+  public async findMulitpleByUidAsync(uid: string): Promise<ReserveCounselEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        uid,
+      },
+    });
   }
 }
