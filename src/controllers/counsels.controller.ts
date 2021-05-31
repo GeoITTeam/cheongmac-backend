@@ -7,16 +7,22 @@ import {
   HttpStatus,
   NotFoundException,
   Param,
+  Post,
 } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { DeleteReserveCounselInput, ReserveCounselPreviewDto } from '../dtos';
-import { toReserveCounselsPreview } from '../extensions';
-import { ReserveCounselRepository } from '../repositories';
+import { CreateReserveCounselInput, DeleteReserveCounselInput, ReserveCounselPreviewDto } from '../dtos';
+import { ReserveCounselEntity } from '../entities';
+import { toReserveCounselPreview, toReserveCounselsPreview } from '../extensions';
+import { MemberRepository, ReserveCounselRepository, ReserveRepository } from '../repositories';
 
 @Controller('Counsels')
 @ApiTags('Counsels')
 export default class CounselsController {
-  constructor(private readonly counselRepo: ReserveCounselRepository) {}
+  constructor(
+    private readonly counselRepo: ReserveCounselRepository,
+    private readonly memberRepo: MemberRepository,
+    private readonly reserveRepo: ReserveRepository,
+  ) {}
 
   @Get('')
   @ApiOperation({ summary: '모든 온라인 상담 답변 데이터 불러오기' })
@@ -35,17 +41,52 @@ export default class CounselsController {
     return toReserveCounselsPreview(counsels);
   }
 
+  @Post('')
+  @ApiOperation({ summary: '상담 답변 등록' })
+  @ApiResponse({ status: HttpStatus.OK, type: ReserveCounselPreviewDto, description: '새로운 답변이 등록되었습니다.' })
+  async createCounselAsync(@Body() data: CreateReserveCounselInput): Promise<ReserveCounselPreviewDto> {
+    if (!data) {
+      throw new BadRequestException('CounselsController.createCounselAsync: 답변생성 데이터를 찾을 수 없습니다.');
+    }
+
+    const reservation = await this.reserveRepo.findByUidAsync(data.uid);
+    if (!reservation) {
+      throw new NotFoundException('CounselsController.createCounselAsync: 상담 데이터를 찾을 수 없습니다.');
+    }
+    const admin = await this.memberRepo.findBySeqAsync(data.adminSeq);
+    if (!admin) {
+      throw new NotFoundException('CounselsController.createCounselAsync: 답변 작성자 데이터를 찾을 수 없습니다.');
+    }
+    const newEntity = new ReserveCounselEntity(data.uid, data.contents, admin.name);
+    const newCounsel = await this.counselRepo.createAsync(newEntity);
+    if (newCounsel) {
+      reservation.updateCheckState('1');
+      await this.reserveRepo.updateAsync(reservation);
+    }
+
+    return toReserveCounselPreview(newCounsel);
+  }
+
   @Delete('')
   @ApiOperation({ summary: '온라인 상담 답변 삭제' })
   @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 답변이 삭제되었습니다.' })
   async deleteCounselAsync(@Body() data: DeleteReserveCounselInput): Promise<boolean> {
     if (!data) {
-      throw new BadRequestException('PopupsController.deleteReservationAsync: 답변 삭제 데이터를 찾을 수 없습니다.');
+      throw new BadRequestException('CounselsController.deleteReservationAsync: 답변 삭제 데이터를 찾을 수 없습니다.');
     }
 
     const counsel = await this.counselRepo.findBySeqAsync(data.seq);
     if (!counsel) {
-      throw new NotFoundException('PopupsController.deleteCounselAsync: 해당 답변을 찾을 수 없습니다.');
+      throw new NotFoundException('CounselsController.deleteCounselAsync: 해당 답변을 찾을 수 없습니다.');
+    }
+    const currentCounsels = await this.counselRepo.findMulitpleByUidAsync(counsel.uid);
+    if (currentCounsels.length < 2) {
+      const reservation = await this.reserveRepo.findByUidAsync(counsel.uid);
+      if (!reservation) {
+        throw new NotFoundException('CounselsController.createCounselAsync: 상담 데이터를 찾을 수 없습니다.');
+      }
+      reservation.updateCheckState('0');
+      await this.reserveRepo.updateAsync(reservation);
     }
 
     await this.counselRepo.deleteByEntityAsync(counsel);

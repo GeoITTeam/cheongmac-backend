@@ -1,5 +1,31 @@
 import { ApiProperty } from '@nestjs/swagger';
 
+export class ReserveDetailDto {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  uid: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  subject: string;
+
+  @ApiProperty({ type: String })
+  contents: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  userName: string;
+
+  @ApiProperty({ type: Number })
+  hits: number;
+
+  @ApiProperty({ type: Boolean })
+  isPublic: boolean;
+
+  @ApiProperty({ type: Date })
+  updatedAt: Date;
+}
+
 export class ReservePreviewDto {
   @ApiProperty({ type: Number })
   seq: number;
@@ -24,6 +50,23 @@ export class ReservePreviewDto {
 
   @ApiProperty({ type: Date })
   updatedAt: Date;
+}
+
+export class CreateReserveInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  subject: string;
+
+  @ApiProperty({ type: Number })
+  userSeq: number;
+
+  @ApiProperty({ type: String })
+  contents: string;
+
+  @ApiProperty({ type: Boolean })
+  isPublic: boolean;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  password?: string;
 }
 
 export class DeleteReserveInput {

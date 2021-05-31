@@ -14,6 +14,17 @@ export class ReserveCounselPreviewDto {
   createdAt: Date;
 }
 
+export class CreateReserveCounselInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  uid: string;
+
+  @ApiProperty({ type: String })
+  contents: string;
+
+  @ApiProperty({ type: Number })
+  adminSeq: number;
+}
+
 export class DeleteReserveCounselInput {
   @ApiProperty({ type: Number })
   seq: number;

@@ -1,3 +1,4 @@
+import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 
@@ -150,4 +151,19 @@ export default class ReserveEntity {
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'tmp_key', type: 'varchar', length: 255, default: '' })
   tmpKey: string;
+
+  constructor(subject: string, userName: string, contents: string, forumId: string, userTel = '', password = '') {
+    this.uid = DayJS(new Date()).valueOf().toString();
+    this.subject = subject;
+    this.userName = userName;
+    this.contents = contents;
+    this.forumId = forumId;
+    this.userTel = userTel;
+    this.passwd = password;
+    this.signdate = DayJS(new Date()).unix();
+  }
+
+  updateCheckState(chk: '0' | '1'): void {
+    this.chk = chk;
+  }
 }

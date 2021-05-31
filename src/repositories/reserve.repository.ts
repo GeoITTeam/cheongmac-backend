@@ -10,6 +10,10 @@ export default class ReserveRepository {
     private readonly entityRepo: Repository<ReserveEntity>,
   ) {}
 
+  public async createAsync(entity: ReserveEntity): Promise<ReserveEntity> {
+    return await this.entityRepo.save(entity);
+  }
+
   public async deleteBySeqAsync(seq: number): Promise<void> {
     await this.entityRepo.delete({ seq });
   }
@@ -26,6 +30,14 @@ export default class ReserveRepository {
     });
   }
 
+  public async findByUidAsync(uid: string): Promise<ReserveEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        uid,
+      },
+    });
+  }
+
   public async findAllAsync(): Promise<ReserveEntity[]> {
     return await this.entityRepo.find();
   }
@@ -38,5 +50,9 @@ export default class ReserveRepository {
       skip,
       take,
     });
+  }
+
+  public async updateAsync(entity: ReserveEntity): Promise<ReserveEntity> {
+    return await this.entityRepo.save(entity);
   }
 }

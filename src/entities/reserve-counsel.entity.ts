@@ -1,3 +1,4 @@
+import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 
@@ -26,4 +27,12 @@ export default class ReserveCounselEntity {
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
   signdate: number;
+
+  constructor(uid: string, contents: string, adminName: string, ansType = 'ONLINE') {
+    this.uid = uid;
+    this.contents = contents;
+    this.adminName = adminName;
+    this.signdate = DayJS(new Date()).unix();
+    this.ansType = ansType;
+  }
 }

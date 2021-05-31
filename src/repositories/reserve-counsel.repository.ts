@@ -10,6 +10,10 @@ export default class ReserveCounselRepository {
     private readonly entityRepo: Repository<ReserveCounselEntity>,
   ) {}
 
+  public async createAsync(entity: ReserveCounselEntity): Promise<ReserveCounselEntity> {
+    return await this.entityRepo.save(entity);
+  }
+
   public async deleteBySeqAsync(seq: number): Promise<void> {
     await this.entityRepo.delete({ seq });
   }
@@ -36,5 +40,9 @@ export default class ReserveCounselRepository {
         uid,
       },
     });
+  }
+
+  public async updateAsync(entity: ReserveCounselEntity): Promise<ReserveCounselEntity> {
+    return await this.entityRepo.save(entity);
   }
 }
