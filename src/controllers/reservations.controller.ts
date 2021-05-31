@@ -56,7 +56,7 @@ export default class ReservationsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<ReservePreviewDto>> {
-    const [reserves, totalItems] = await this.reserveRepo.findPaginatedAsync(pageIndex, pageSize);
+    const [reserves, totalItems] = await this.reserveRepo.findPaginatedAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toReservesPreview(reserves));
   }
 

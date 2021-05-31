@@ -68,7 +68,7 @@ export default class PopupsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<PopupPreviewDto>> {
-    const [popups, totalItems] = await this.popupRepo.findPaginaedAsync(pageIndex, pageSize);
+    const [popups, totalItems] = await this.popupRepo.findPaginaedAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toPopupsPreview(popups));
   }
 

@@ -65,7 +65,7 @@ export default class BoardsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
-    const [boards, totalItems] = await this.boardRepo.findCareReviewAsync(pageIndex, pageSize);
+    const [boards, totalItems] = await this.boardRepo.findCareReviewAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 
@@ -78,7 +78,7 @@ export default class BoardsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
-    const [boards, totalItems] = await this.boardRepo.findStoryAsync(pageIndex, pageSize);
+    const [boards, totalItems] = await this.boardRepo.findStoryAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 
@@ -91,7 +91,7 @@ export default class BoardsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
-    const [boards, totalItems] = await this.boardRepo.findContributionAsync(pageIndex, pageSize);
+    const [boards, totalItems] = await this.boardRepo.findContributionAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 
@@ -104,7 +104,7 @@ export default class BoardsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
-    const [boards, totalItems] = await this.boardRepo.findMediaAsync(pageIndex, pageSize);
+    const [boards, totalItems] = await this.boardRepo.findMediaAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 
@@ -117,7 +117,7 @@ export default class BoardsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
-    const [boards, totalItems] = await this.boardRepo.findNewsAsync(pageIndex, pageSize);
+    const [boards, totalItems] = await this.boardRepo.findNewsAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 
@@ -130,7 +130,7 @@ export default class BoardsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
-    const [boards, totalItems] = await this.boardRepo.findNoticeAsync(pageIndex, pageSize);
+    const [boards, totalItems] = await this.boardRepo.findNoticeAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 

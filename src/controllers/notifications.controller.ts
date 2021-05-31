@@ -47,7 +47,7 @@ export default class NotificationsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<SentSMSPreviewDto>> {
-    const [data, totalItems] = await this.smsRepo.findByDescAsync(pageIndex, pageSize);
+    const [data, totalItems] = await this.smsRepo.findByDescAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toSentSMSsPreview(data));
   }
 

@@ -56,7 +56,7 @@ export default class MembersController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
-    const [members, totalItems] = await this.memberRepo.findAllAsync(pageIndex, pageSize);
+    const [members, totalItems] = await this.memberRepo.findAllAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
@@ -69,7 +69,7 @@ export default class MembersController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
-    const [members, totalItems] = await this.memberRepo.findActiveAsync(pageIndex, pageSize);
+    const [members, totalItems] = await this.memberRepo.findActiveAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
@@ -82,7 +82,7 @@ export default class MembersController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
-    const [members, totalItems] = await this.memberRepo.findWithdrawalAsync(pageIndex, pageSize);
+    const [members, totalItems] = await this.memberRepo.findWithdrawalAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
