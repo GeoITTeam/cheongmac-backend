@@ -1,6 +1,15 @@
-import { Controller, Get, HttpStatus, Query } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpStatus,
+  NotFoundException,
+  Query,
+} from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { PaginatedItemsViewModel, ReservePreviewDto } from '../dtos';
+import { DeleteReserveInput, PaginatedItemsViewModel, ReservePreviewDto } from '../dtos';
 import { toReservesPreview } from '../extensions';
 import { ReserveRepository } from '../repositories';
 
@@ -28,5 +37,25 @@ export default class ReservationsController {
   ): Promise<PaginatedItemsViewModel<ReservePreviewDto>> {
     const [reserves, totalItems] = await this.reserveRepo.findPaginatedAsync(pageIndex, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toReservesPreview(reserves));
+  }
+
+  @Delete('')
+  @ApiOperation({ summary: '온라인 상담 삭제' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 상담이 삭제되었습니다.' })
+  async deleteReservationAsync(@Body() data: DeleteReserveInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException(
+        'PopupsController.deleteReservationAsync: 온라인상담 삭제 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const reservation = await this.reserveRepo.findBySeqAsync(data.seq);
+    if (!reservation) {
+      throw new NotFoundException('PopupsController.deleteReservationAsync: 해당 상담을 찾을 수 없습니다.');
+    }
+
+    await this.reserveRepo.deleteByEntityAsync(reservation);
+
+    return true;
   }
 }

@@ -25,3 +25,8 @@ export class ReservePreviewDto {
   @ApiProperty({ type: Date })
   updatedAt: Date;
 }
+
+export class DeleteReserveInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+}

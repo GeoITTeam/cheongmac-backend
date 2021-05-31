@@ -10,6 +10,22 @@ export default class ReserveCounselRepository {
     private readonly entityRepo: Repository<ReserveCounselEntity>,
   ) {}
 
+  public async deleteBySeqAsync(seq: number): Promise<void> {
+    await this.entityRepo.delete({ seq });
+  }
+
+  public async deleteByEntityAsync(entity: ReserveCounselEntity): Promise<void> {
+    await this.entityRepo.delete(entity);
+  }
+
+  public async findBySeqAsync(seq: number): Promise<ReserveCounselEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        seq,
+      },
+    });
+  }
+
   public async findAllAsync(): Promise<ReserveCounselEntity[]> {
     return await this.entityRepo.find();
   }

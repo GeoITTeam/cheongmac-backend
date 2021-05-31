@@ -13,3 +13,8 @@ export class ReserveCounselPreviewDto {
   @ApiProperty({ type: Date })
   createdAt: Date;
 }
+
+export class DeleteReserveCounselInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+}
