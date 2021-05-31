@@ -7,6 +7,7 @@ import {
   HttpStatus,
   NotFoundException,
   Query,
+  Param,
   Post,
 } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
@@ -32,6 +33,18 @@ export default class ReservationsController {
   async getAllReservationsAsync(): Promise<ReservePreviewDto[]> {
     const reserves = await this.reserveRepo.findAllAsync();
     return toReservesPreview(reserves);
+  }
+
+  @Get('uid/:uid')
+  @ApiOperation({ summary: '특정 상담 데이터 불러오기 by uid' })
+  @ApiResponse({ status: HttpStatus.OK, type: ReserveDetailDto })
+  async getReservationByUidAsync(@Param('uid') uid: string): Promise<ReserveDetailDto> {
+    const reserve = await this.reserveRepo.findByUidAsync(uid);
+    if (!reserve) {
+      throw new NotFoundException('ReservationsController.getReservationByUidAsync: 해당 상담을 찾을 수 없습니다.');
+    }
+
+    return toReserveDetail(reserve);
   }
 
   @Get('paginated')

@@ -8,9 +8,15 @@ import {
   NotFoundException,
   Param,
   Post,
+  Put,
 } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CreateReserveCounselInput, DeleteReserveCounselInput, ReserveCounselPreviewDto } from '../dtos';
+import {
+  CreateReserveCounselInput,
+  DeleteReserveCounselInput,
+  ReserveCounselPreviewDto,
+  UpdateReserveCounselInput,
+} from '../dtos';
 import { ReserveCounselEntity } from '../entities';
 import { toReserveCounselPreview, toReserveCounselsPreview } from '../extensions';
 import { MemberRepository, ReserveCounselRepository, ReserveRepository } from '../repositories';
@@ -65,6 +71,25 @@ export default class CounselsController {
     }
 
     return toReserveCounselPreview(newCounsel);
+  }
+
+  @Put('')
+  @ApiOperation({ summary: '상담 답변 수정' })
+  @ApiResponse({ status: HttpStatus.OK, type: ReserveCounselPreviewDto, description: '해당 답변이 수정되었습니다.' })
+  async updateCounselAsync(@Body() data: UpdateReserveCounselInput): Promise<ReserveCounselPreviewDto> {
+    if (!data) {
+      throw new BadRequestException('CounselsController.updateCounselAsync: 답변수정 데이터를 찾을 수 없습니다.');
+    }
+
+    const counsel = await this.counselRepo.findBySeqAsync(data.seq);
+    if (!counsel) {
+      throw new NotFoundException('BoardsController.updateCounselAsync: 해당 답변을 찾을 수 없습니다.');
+    }
+
+    counsel.setContents(data.contents);
+    await this.counselRepo.updateAsync(counsel);
+
+    return toReserveCounselPreview(counsel);
   }
 
   @Delete('')

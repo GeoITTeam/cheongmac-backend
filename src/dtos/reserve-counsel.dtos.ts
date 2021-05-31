@@ -25,6 +25,14 @@ export class CreateReserveCounselInput {
   adminSeq: number;
 }
 
+export class UpdateReserveCounselInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String })
+  contents: string;
+}
+
 export class DeleteReserveCounselInput {
   @ApiProperty({ type: Number })
   seq: number;

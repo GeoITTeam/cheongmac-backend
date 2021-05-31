@@ -35,4 +35,9 @@ export default class ReserveCounselEntity {
     this.signdate = DayJS(new Date()).unix();
     this.ansType = ansType;
   }
+
+  setContents(contents: string): void {
+    this.contents = contents;
+    this.signdate = DayJS(new Date()).unix();
+  }
 }
