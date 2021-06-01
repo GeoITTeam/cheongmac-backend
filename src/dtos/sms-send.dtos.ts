@@ -6,16 +6,16 @@ export class SentSMSPreviewDto {
   seq: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  sendUserName: string;
+  fromName: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  revUserName: string;
+  fromHP: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  smsTo: string;
+  toName: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  smsFrom: string;
+  toHP: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   msg: string;

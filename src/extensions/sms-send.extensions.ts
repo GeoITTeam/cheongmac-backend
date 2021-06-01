@@ -4,10 +4,10 @@ import { SMSSendEntity } from '../entities';
 
 export const toSentSMSPreview = (entity: SMSSendEntity): SentSMSPreviewDto => ({
   seq: entity.seq,
-  sendUserName: entity.sendUserName,
-  revUserName: entity.revUserName,
-  smsTo: entity.smsTo,
-  smsFrom: entity.smsFrom,
+  fromName: entity.sendUserName,
+  fromHP: entity.smsFrom,
+  toName: entity.revUserName,
+  toHP: entity.smsTo,
   msg: entity.msg,
   createdAt: DayJS.unix(entity.signdate).toDate(),
 });
