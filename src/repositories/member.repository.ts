@@ -1,4 +1,4 @@
-import { In, Repository } from 'typeorm';
+import { In, Like, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { MemberEntity } from '../entities';
@@ -65,6 +65,14 @@ export default class MemberRepository {
     return await this.entityRepo.find({
       where: {
         userType: ['1', '2'],
+      },
+    });
+  }
+
+  public async findContainsByNameAsync(query: string): Promise<MemberEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        name: Like(`%${query}%`),
       },
     });
   }

@@ -86,6 +86,14 @@ export default class MembersController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
+  @Get('contains/name/:query')
+  @ApiOperation({ summary: 'name 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiResponse({ status: HttpStatus.OK, type: [MemberPreviewDto] })
+  async getMembersContainNameAsync(@Param('query') query: string): Promise<MemberPreviewDto[]> {
+    const members = await this.memberRepo.findContainsByNameAsync(query);
+    return toMembersPreview(members);
+  }
+
   @Get('history')
   @ApiOperation({ summary: '모든 유저 로그인 히스토리 불러오기' })
   @ApiResponse({ status: HttpStatus.OK, type: [MemLoginPreviewDto] })
