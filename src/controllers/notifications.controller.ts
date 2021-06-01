@@ -5,6 +5,7 @@ import {
   Delete,
   Get,
   HttpStatus,
+  NotAcceptableException,
   NotFoundException,
   Post,
   Query,
@@ -110,13 +111,20 @@ export default class NotificationsController {
     }
 
     let totalRemainingCount = -1;
-    for await (const receiver of data.receiverData) {
-      const remainingCount = await this.smsSvc.sendSMSAsync(receiver.to, data.msg);
+    for await (const receiver of data.toData) {
+      const remainingCount = await this.smsSvc.sendSMSAsync(receiver.toHP, data.msg, data.reserveDate);
       if (remainingCount) {
+        if (remainingCount < 1) {
+          throw new NotAcceptableException(
+            // eslint-disable-next-line max-len
+            `NotificationsController.sendMultipleSMSAsync: 잔여량 부족으로 ${receiver.toName}/${receiver.toHP} 에게 SMS 발송할 수 없습니다.`,
+          );
+        }
+
         const newEntity = new SMSSendEntity(
-          data.senderUsername,
-          receiver.receiverUsername,
-          receiver.to,
+          data.fromName,
+          receiver.toName,
+          receiver.toHP,
           process.env.CAFE24_SMS_FROM ?? '',
           data.msg,
         );

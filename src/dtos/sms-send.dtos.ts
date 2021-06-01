@@ -85,22 +85,25 @@ export class SendSMSInput {
 
 export class ReceiverData {
   @ApiProperty({ type: String, maxLength: 255 })
-  receiverUsername: string;
+  toName: string;
 
   @ApiProperty({ type: String })
   @IsPhoneNumber('KR')
-  to: string;
+  toHP: string;
 }
 
 export class SendMultipleSMSInput {
   @ApiProperty({ type: String, maxLength: 255 })
-  senderUsername: string;
+  fromName: string;
 
   @ApiProperty({ type: [ReceiverData] })
-  receiverData: ReceiverData[];
+  toData: ReceiverData[];
 
   @ApiProperty({ type: String, maxLength: 255 })
   msg: string;
+
+  @ApiProperty({ type: Date, nullable: true })
+  reserveDate?: Date;
 }
 
 export class DeleteSentSMSInput {
