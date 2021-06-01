@@ -84,12 +84,12 @@ export default class NotificationsController {
       throw new BadRequestException('NotificationsController.sendSMSAsync: SMS 전송 데이터를 찾을 수 없습니다.');
     }
 
-    const remainingCount = await this.smsSvc.sendSMSAsync(data.to, data.msg);
+    const remainingCount = await this.smsSvc.sendSMSAsync(data.toHP, data.msg, data.reserveDate);
     if (remainingCount) {
       const newEntity = new SMSSendEntity(
-        data.senderUsername,
-        data.receiverUsername,
-        data.to,
+        data.fromName,
+        data.toName,
+        data.toHP,
         process.env.CAFE24_SMS_FROM ?? '',
         data.msg,
       );

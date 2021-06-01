@@ -67,17 +67,20 @@ export class SendAlimTalkBatchInput {
 
 export class SendSMSInput {
   @ApiProperty({ type: String, maxLength: 255 })
-  senderUsername: string;
+  fromName: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  receiverUsername: string;
+  toName: string;
 
   @ApiProperty({ type: String })
   @IsPhoneNumber('KR')
-  to: string;
+  toHP: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   msg: string;
+
+  @ApiProperty({ type: Date, nullable: true })
+  reserveDate?: Date;
 }
 
 export class ReceiverData {

@@ -6,7 +6,7 @@ import { sendAsync } from './request';
 
 @Injectable()
 export default class Cafe24SMSService {
-  async sendSMSAsync(to: string, msg: string, isTest = false): Promise<number> {
+  async sendSMSAsync(to: string, msg: string, reserve?: Date, isTest = false): Promise<number> {
     if (!process.env.CAFE24_USER_ID || !process.env.CAFE24_SECURE_KEY || !process.env.CAFE24_SMS_FROM) {
       throw new NotFoundException('Cafe24SMSService.sendSMSAsync: Caf24 Keys not found');
     }
@@ -14,6 +14,7 @@ export default class Cafe24SMSService {
     const form: MessageForm = {
       to,
       msg,
+      reserve,
       isTest,
     };
     const msgConfig: MessageConfig = {
