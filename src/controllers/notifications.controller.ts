@@ -2,8 +2,10 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Delete,
   Get,
   HttpStatus,
+  NotFoundException,
   Post,
   Query,
   UnauthorizedException,
@@ -11,6 +13,7 @@ import {
 import { ApiQuery, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { BiztalkService, Cafe24SMSService } from '../shared/services';
 import {
+  DeleteSentSMSInput,
   PaginatedItemsViewModel,
   SendAlimTalkInput,
   SendSMSInput,
@@ -34,7 +37,7 @@ export default class NotificationsController {
   @ApiOperation({ summary: '모든 발송된 SMS 데이터 불러오기' })
   @ApiResponse({ status: HttpStatus.OK, type: [SentSMSPreviewDto] })
   async getAllSMSsAsync(): Promise<SentSMSPreviewDto[]> {
-    const smses = await this.smsRepo.getAllAsync();
+    const smses = await this.smsRepo.findAllAsync();
     return toSentSMSsPreview(smses);
   }
 
@@ -124,5 +127,23 @@ export default class NotificationsController {
     }
 
     return totalRemainingCount;
+  }
+
+  @Delete('sms')
+  @ApiOperation({ summary: '발송된 SMS 정보삭제' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 발송정보가 삭제되었습니다.' })
+  async deleteSMSAsync(@Body() data: DeleteSentSMSInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException('NotificationsController.deleteSMSAsync: SMS삭제 데이터를 찾을 수 없습니다.');
+    }
+
+    const sent = await this.smsRepo.findBySeqAsync(data.seq);
+    if (!sent) {
+      throw new NotFoundException('NotificationsController.deleteSMSAsync: 해당 발송정보를 찾을 수 없습니다.');
+    }
+
+    await this.smsRepo.deleteByEntityAsync(sent);
+
+    return true;
   }
 }

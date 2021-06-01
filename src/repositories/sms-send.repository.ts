@@ -14,7 +14,23 @@ export default class SMSSendRepository {
     return await this.entityRepo.save(entity);
   }
 
-  public async getAllAsync(): Promise<SMSSendEntity[]> {
+  public async deleteBySeqAsync(seq: number): Promise<void> {
+    await this.entityRepo.delete({ seq });
+  }
+
+  public async deleteByEntityAsync(entity: SMSSendEntity): Promise<void> {
+    await this.entityRepo.delete(entity);
+  }
+
+  public async findBySeqAsync(seq: number): Promise<SMSSendEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        seq,
+      },
+    });
+  }
+
+  public async findAllAsync(): Promise<SMSSendEntity[]> {
     return await this.entityRepo.find();
   }
 

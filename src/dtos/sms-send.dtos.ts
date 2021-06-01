@@ -99,3 +99,8 @@ export class SendMultipleSMSInput {
   @ApiProperty({ type: String, maxLength: 255 })
   msg: string;
 }
+
+export class DeleteSentSMSInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+}
