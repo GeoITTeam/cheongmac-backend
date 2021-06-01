@@ -66,6 +66,7 @@ export default class BoardsController {
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
     const [boards, totalItems] = await this.boardRepo.findCareReviewAsync(pageIndex * pageSize, pageSize);
+
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 
