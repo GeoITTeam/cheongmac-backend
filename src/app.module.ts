@@ -85,7 +85,7 @@ const allRepositories = [
       username: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
       entities: ['dist/**/*.entity{.ts,.js}'],
-      ssl: process.env.NODE_ENV === 'development',
+      ssl: process.env.NODE_ENV === 'development' ? {} : false,
     }),
     TypeOrmModule.forFeature([...allEntities]),
     SharedModule,
