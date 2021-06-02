@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotAcceptableException, NotFoundException } from '@nestjs/common';
 import errorCodes from './errorCodes';
 import { MessageConfig, MessageForm } from './interfaces';
 import { makeMessageSendData } from './parser';
@@ -30,7 +30,12 @@ export default class Cafe24SMSService {
 
     if (status !== 'success' && status !== 'reserved' && status !== '-2' && status !== '0') {
       const errorMessage = errorCodes[status] || 'unknown';
-      throw new Error(`code: ${status}, ${errorMessage}`);
+
+      if (status === '-105') {
+        throw new NotAcceptableException('Cafe24SMSService.sendSMSAsync: 예약시간 입력이 잘못되었습니다.');
+      } else {
+        throw new Error(`code: ${status}, ${errorMessage}`);
+      }
     }
 
     return parseInt(results[1], 10);

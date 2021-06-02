@@ -78,8 +78,8 @@ export const makeMessageSendData = (
 
     const date =
       `${reserve.getUTCFullYear()}`.padStart(4, '0') +
-      `${reserve.getUTCMonth()}`.padStart(2, '0') +
-      `${reserve.getUTCDay()}`.padStart(2, '0');
+      `${reserve.getUTCMonth() + 1}`.padStart(2, '0') +
+      `${reserve.getUTCDay() - 1}`.padStart(2, '0');
 
     const time =
       `${reserve.getUTCHours()}`.padStart(2, '0') +
