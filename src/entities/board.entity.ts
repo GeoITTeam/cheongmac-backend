@@ -234,6 +234,7 @@ export default class BoardEntity {
     if (imageUrl && imageUrl !== '') {
       this.savedir = getDirectoryFromURL(imageUrl);
       this.attfilename = getFileNameFromURL(imageUrl);
+      this.userfile = getFileNameFromURL(imageUrl);
     }
     if (atthacmentUrl1 && atthacmentName1) {
       this.savedir1 = getDirectoryFromURL(atthacmentUrl1);
@@ -262,6 +263,7 @@ export default class BoardEntity {
     if (imageUrl && imageUrl !== '') {
       this.savedir = getDirectoryFromURL(imageUrl);
       this.attfilename = getFileNameFromURL(imageUrl);
+      this.userfile = getFileNameFromURL(imageUrl);
     }
   }
 
