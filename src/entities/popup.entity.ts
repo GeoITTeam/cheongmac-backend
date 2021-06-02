@@ -1,7 +1,7 @@
 import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
-import { getDirectoryFromURL, getFileNameFromURL } from '@/utils';
+import { getDirectoryFromURL, getFileNameFromURL, stringTransformer } from '@/utils';
 
 export type CheckDateType = '0' | '1' | '2';
 export type PopupType = 'window' | 'layer' | 'sum';
@@ -12,9 +12,9 @@ export default class PopupEntity {
   @PrimaryGeneratedColumn()
   seq: number;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  @Column({ type: 'varchar', length: 255, nullable: true })
-  code?: string;
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  code: string;
 
   @ApiProperty({ enum: ['window', 'layer', 'sum'] })
   @Column({
@@ -25,23 +25,23 @@ export default class PopupEntity {
   ptype: PopupType;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   title: string;
 
   @ApiProperty({ type: String })
-  @Column({ type: 'longtext', nullable: true })
-  contents?: string;
+  @Column({ type: 'longtext', default: '', transformer: stringTransformer })
+  contents: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   userfile: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   savedir: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'attfile_link', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'attfile_link', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   attfileLink: string;
 
   @ApiProperty({ type: Number })
@@ -61,11 +61,11 @@ export default class PopupEntity {
   heightsize: number;
 
   @ApiProperty({ type: String, maxLength: 3 })
-  @Column({ type: 'char', length: 3, default: '0' })
+  @Column({ type: 'char', length: 3, default: '0', transformer: stringTransformer })
   chkscroll: string;
 
   @ApiProperty({ type: String, maxLength: 3 })
-  @Column({ type: 'char', length: 3, default: '0' })
+  @Column({ type: 'char', length: 3, default: '0', transformer: stringTransformer })
   chkdisplay: string;
 
   @ApiProperty({ enum: ['0', '1', '2'] })
@@ -77,11 +77,11 @@ export default class PopupEntity {
   chkdate: CheckDateType;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   startdate: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   enddate: string;
 
   @ApiProperty({ type: Number })

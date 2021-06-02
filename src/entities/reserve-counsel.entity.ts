@@ -1,6 +1,7 @@
 import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
+import { stringTransformer } from '@/utils';
 
 @Entity('crm_reserve_counsel')
 export default class ReserveCounselEntity {
@@ -9,19 +10,19 @@ export default class ReserveCounselEntity {
   seq: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   uid: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'ans_type', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'ans_type', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   ansType: string;
 
   @ApiProperty({ type: String })
-  @Column({ type: 'text', default: '' })
+  @Column({ type: 'text', default: '', transformer: stringTransformer })
   contents: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'admin_name', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'admin_name', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   adminName: string;
 
   @ApiProperty({ type: Number })

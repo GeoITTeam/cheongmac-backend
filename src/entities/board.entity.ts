@@ -1,7 +1,7 @@
 import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
-import { getDirectoryFromURL, getFileNameFromURL } from '@/utils';
+import { getDirectoryFromURL, getFileNameFromURL, stringTransformer } from '@/utils';
 
 @Entity('crm_board')
 export default class BoardEntity {
@@ -9,13 +9,13 @@ export default class BoardEntity {
   @PrimaryGeneratedColumn()
   seq: number;
 
-  @ApiProperty({ type: Number, nullable: true })
-  @Column({ type: 'int', nullable: true })
-  fid?: number;
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ type: 'int', default: 0 })
+  fid: number;
 
-  @ApiProperty({ type: String, maxLength: 3, nullable: true })
-  @Column({ type: 'char', length: 3, nullable: true })
-  chknotice?: string;
+  @ApiProperty({ type: String, maxLength: 3, default: '' })
+  @Column({ type: 'char', length: 3, default: '', transformer: stringTransformer })
+  chknotice: string;
 
   /**
    * contribution: 연구/학회
@@ -25,7 +25,13 @@ export default class BoardEntity {
    * care_postscript: 치료후기
    */
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'forum_id', type: 'varchar', length: 255, default: '' })
+  @Column({
+    name: 'forum_id',
+    type: 'varchar',
+    length: 255,
+    default: '',
+    transformer: stringTransformer,
+  })
   forumId: string;
 
   /**
@@ -39,105 +45,105 @@ export default class BoardEntity {
   @Column({ type: 'int', default: 0 })
   cate1: number;
 
-  @ApiProperty({ type: Number, nullable: true })
-  @Column({ type: 'int', nullable: true })
-  cate2?: number;
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ type: 'int', default: 0 })
+  cate2: number;
 
-  @ApiProperty({ type: Number, nullable: true })
-  @Column({ type: 'int', nullable: true })
-  cate3?: number;
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ type: 'int', default: 0 })
+  cate3: number;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   name: string;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  @Column({ type: 'varchar', length: 255, nullable: true })
-  email?: string;
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  email: string;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  @Column({ type: 'varchar', length: 255, nullable: true })
-  homepage?: string;
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  homepage: string;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  @Column({ type: 'varchar', length: 255, nullable: true })
-  tel?: string;
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  tel: string;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  @Column({ type: 'varchar', length: 255, nullable: true })
-  hp?: string;
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  hp: string;
 
-  @ApiProperty({ type: Number, nullable: true })
-  @Column({ name: 'user_height', type: 'decimal', precision: 10, scale: 2, nullable: true })
-  userHeight?: number;
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ name: 'user_height', type: 'decimal', precision: 10, scale: 2, default: 0 })
+  userHeight: number;
 
-  @ApiProperty({ type: Number, nullable: true })
-  @Column({ name: 'user_weight', type: 'decimal', precision: 10, scale: 2, nullable: true })
-  userWeight?: number;
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ name: 'user_weight', type: 'decimal', precision: 10, scale: 2, default: 0 })
+  userWeight: number;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   subject: string;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  @Column({ name: 'subject_color', type: 'varchar', length: 255, nullable: true })
-  subjectColor?: string;
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'subject_color', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  subjectColor: string;
 
-  @ApiProperty({ type: String })
-  @Column({ type: 'longtext', default: '' })
+  @ApiProperty({ type: String, default: '' })
+  @Column({ type: 'longtext', default: '', transformer: stringTransformer })
   contents: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   savedir: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   userfile: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   attfilename: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   savedir1: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   userfile1: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   attfilename1: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   savedir2: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   userfile2: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   attfilename2: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   savedir3: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   userfile3: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   attfilename3: string;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  @Column({ type: 'varchar', length: 255, nullable: true })
-  passwd?: string;
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  passwd: string;
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
@@ -167,40 +173,40 @@ export default class BoardEntity {
   @Column({ type: 'int', default: 0 })
   down3: number;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  @Column({ type: 'varchar', length: 255, nullable: true })
-  thread?: string;
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  thread: string;
 
-  @ApiProperty({ type: String, maxLength: 3, nullable: true })
-  @Column({ type: 'char', length: 3, nullable: true })
-  chksecert?: string;
+  @ApiProperty({ type: String, maxLength: 3, default: '' })
+  @Column({ type: 'char', length: 3, default: '', transformer: stringTransformer })
+  chksecert: string;
 
-  @ApiProperty({ type: String, maxLength: 3, nullable: true })
-  @Column({ type: 'char', length: 3, nullable: true })
-  chkreplymail?: string;
+  @ApiProperty({ type: String, maxLength: 3, default: '' })
+  @Column({ type: 'char', length: 3, default: '', transformer: stringTransformer })
+  chkreplymail: string;
 
-  @ApiProperty({ type: String, maxLength: 3, nullable: true })
-  @Column({ type: 'char', length: 3, nullable: true })
-  chkdisplay?: string;
+  @ApiProperty({ type: String, maxLength: 3, default: '' })
+  @Column({ type: 'char', length: 3, default: '', transformer: stringTransformer })
+  chkdisplay: string;
 
-  @ApiProperty({ type: Number, nullable: true })
-  @Column({ type: 'int', nullable: true })
-  vote?: number;
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ type: 'int', default: 0 })
+  vote: number;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  @Column({ name: 'user_code', type: 'varchar', length: 255, nullable: true })
-  userCode?: string;
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'user_code', type: 'varchar', length: 255, transformer: stringTransformer })
+  userCode: string;
 
-  @ApiProperty({ type: Number, nullable: true })
-  @Column({ name: 'user_per', type: 'int', nullable: true })
-  userPer?: number;
+  @ApiProperty({ type: Number, default: '' })
+  @Column({ name: 'user_per', type: 'int', transformer: stringTransformer })
+  userPer: number;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'user_ip', type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'user_ip', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   userIp: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'prev_user_code', type: 'varchar', length: 255, nullable: true })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'prev_user_code', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   prevUserCode: string;
 
   constructor(

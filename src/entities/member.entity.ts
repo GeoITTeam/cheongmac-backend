@@ -2,6 +2,7 @@ import CryptoJS from 'crypto-js';
 import DayJS from 'dayjs';
 import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
+import { stringTransformer } from '@/utils';
 
 export type CalendarType = '0' | '1' | '2';
 export type CheckEmailType = '0' | '1' | '2';
@@ -13,12 +14,12 @@ export default class MemberEntity {
   @PrimaryGeneratedColumn()
   seq: number;
 
-  @ApiProperty({ type: Number, nullable: true })
-  @Column({ name: 'user_group', type: 'int', nullable: true })
-  userGroup?: number;
+  @ApiProperty({ type: Number, default: '' })
+  @Column({ name: 'user_group', type: 'int', default: '', transformer: stringTransformer })
+  userGroup: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'user_code', type: 'varchar', length: 255 })
+  @Column({ name: 'user_code', type: 'varchar', length: 255, transformer: stringTransformer })
   userCode: string;
 
   /**
@@ -27,37 +28,37 @@ export default class MemberEntity {
    * 8: Withdrawal
    * 9: User
    */
-  @ApiProperty({ type: String, maxLength: 3 })
-  @Column({ name: 'user_type', type: 'char', length: 3, default: '9' })
+  @ApiProperty({ type: String, maxLength: 3, default: '9' })
+  @Column({ name: 'user_type', type: 'char', length: 3, default: '9', transformer: stringTransformer })
   userType: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255 })
+  @Column({ type: 'varchar', length: 255, transformer: stringTransformer })
   @Index({ unique: true })
   id: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255 })
+  @Column({ type: 'varchar', length: 255, transformer: stringTransformer })
   passwd: string;
 
-  @ApiProperty({ type: Number, nullable: true })
-  @Column({ name: 'pw_question', type: 'int', nullable: true })
-  pwQuestion?: number;
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ name: 'pw_question', type: 'int', default: 0 })
+  pwQuestion: number;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  @Column({ name: 'pw_answer', type: 'varchar', length: 255, nullable: true })
-  pwAnswer?: string;
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'pw_answer', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  pwAnsw: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   name: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   jumin: string;
 
   @ApiProperty({ type: String, maxLength: 3 })
-  @Column({ type: 'char', length: 3, default: '1' })
+  @Column({ type: 'char', length: 3, default: '1', transformer: stringTransformer })
   sex: string;
 
   @ApiProperty({ type: Number })
@@ -65,11 +66,11 @@ export default class MemberEntity {
   age: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   tel: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   hp: string;
 
   @ApiProperty({ enum: ['0', '1', '2'] })
@@ -81,35 +82,35 @@ export default class MemberEntity {
   chksms: CheckSMSType;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   zipcode: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   addr1: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   addr2: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   sido: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   gugun: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   dong: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'email_id', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'email_id', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   emailId: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'email_domain', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'email_domain', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   emailDomain: string;
 
   @ApiProperty({ enum: ['0', '1', '2'] })
@@ -121,7 +122,7 @@ export default class MemberEntity {
   chkemail: CheckEmailType;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   birthday: string;
 
   @ApiProperty({ enum: ['0', '1', '2'] })
@@ -133,19 +134,19 @@ export default class MemberEntity {
   calendar: CalendarType;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   duty: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'join_motive', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'join_motive', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   joinMotive: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'join_motive_etc', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'join_motive_etc', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   joinMotiveEtc: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   interest: string;
 
   @ApiProperty({ type: Number })
@@ -169,31 +170,31 @@ export default class MemberEntity {
   lastlogindate: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   connIP: string;
 
   @ApiProperty({ type: String })
-  @Column({ type: 'text', default: '' })
+  @Column({ type: 'text', default: '', transformer: stringTransformer })
   etc: string;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  @Column({ name: 'LOCALADMIN', type: 'varchar', length: 255, nullable: true })
-  localadmin?: string;
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ name: 'LOCALADMIN', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  localadmin: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'recomm_user_code', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'recomm_user_code', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   recommUserCode: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'recomm_name', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'recomm_name', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   recommName: string;
 
   @ApiProperty({ type: String, maxLength: 3 })
-  @Column({ name: 'mem_target_int', type: 'char', length: 3, default: '0' })
+  @Column({ name: 'mem_target_int', type: 'char', length: 3, default: '0', transformer: stringTransformer })
   memTargetInt: string;
 
   @ApiProperty({ type: String, maxLength: 3 })
-  @Column({ name: 'mem_target_op', type: 'char', length: 3, default: '0' })
+  @Column({ name: 'mem_target_op', type: 'char', length: 3, default: '0', transformer: stringTransformer })
   memTargetOp: string;
 
   constructor(id: string, password: string, name: string, hp: string, userType = '9', sex = '1', email = '') {

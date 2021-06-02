@@ -1,6 +1,7 @@
 import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
+import { stringTransformer } from '@/utils';
 
 export type SentSMSType = '0' | '1' | '2';
 
@@ -11,7 +12,7 @@ export default class SMSSendEntity {
   seq: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   uid: string;
 
   @ApiProperty({ type: Number })
@@ -19,19 +20,19 @@ export default class SMSSendEntity {
   resuid: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'send_user_code', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'send_user_code', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   sendUserCode: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'send_user_name', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'send_user_name', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   sendUserName: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'rev_user_code', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'rev_user_code', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   revUserCode: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'rev_user_name', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'rev_user_name', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   revUserName: string;
 
   @ApiProperty({ enum: ['0', '1', '2'] })
@@ -44,15 +45,15 @@ export default class SMSSendEntity {
   smsType: SentSMSType;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'sms_to', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'sms_to', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   smsTo: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'sms_from', type: 'varchar', length: 255, default: '' })
+  @Column({ name: 'sms_from', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   smsFrom: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   msg: string;
 
   @ApiProperty({ type: Number })
@@ -64,7 +65,7 @@ export default class SMSSendEntity {
   signdate: number;
 
   @ApiProperty({ type: String, maxLength: 3 })
-  @Column({ type: 'char', length: 3, default: '01' })
+  @Column({ type: 'char', length: 3, default: '01', transformer: stringTransformer })
   chkstate: string;
 
   constructor(senderUsername: string, receiverUsername: string, smsTo: string, smsFrom: string, msg: string) {

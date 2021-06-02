@@ -1,5 +1,6 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
+import { stringTransformer } from '@/utils';
 
 @Entity('crm_category')
 export default class CategoryEntity {
@@ -15,11 +16,11 @@ export default class CategoryEntity {
   @Column({ type: 'int', default: 0 })
   level1: number;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   title: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ type: 'varchar', length: 255, default: '' })
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   sTitle: string;
 }
