@@ -210,6 +210,30 @@ export default class UploadController {
     return result;
   }
 
+  @Post('thumbnail/board/test')
+  @ApiConsumes('multipart/form-data')
+  @ApiFile('image')
+  @ApiOperation({ summary: 'Blob 에 게시글 썸네일 이미지 업로드 (Single)' })
+  async uploadThumbnailBoardTest(@Req() req: FastifyRequest): Promise<UploadFileDto> {
+    if (!process.env.BLOB_BOARD_CONTAINER) {
+      throw new ForbiddenException('UploadController.uploadThumbnailBoardTest: blob container name not found');
+    }
+    if (!req.isMultipart) {
+      throw new BadRequestException('UploadController.uploadThumbnailBoardTest: Reqeust is not multipart');
+    }
+
+    const uploadedImage = await req.file();
+    const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_BOARD_CONTAINER, uploadedImage);
+    if (!result) {
+      throw new NotAcceptableException('UploadController.uploadThumbnailBoardTest: Uploading file was failed');
+    }
+
+    return {
+      link: result,
+      name: uploadedImage.filename,
+    } as UploadFileDto;
+  }
+
   @Post('editor/image/test')
   @ApiConsumes('multipart/form-data')
   @ApiFile('image')

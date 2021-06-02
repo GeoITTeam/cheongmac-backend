@@ -1,3 +1,4 @@
+import DayJS from 'dayjs';
 import { ForbiddenException } from '@nestjs/common';
 import { MessageConfig, MessageForm, MessageType, MultipartDataForm, SendDataForm } from './interfaces';
 
@@ -73,17 +74,21 @@ export const makeMessageSendData = (
   }
 
   if (form.reserve) {
-    const { reserve } = form;
+    const reserve = new Date(form.reserve);
 
     const date =
-      `${reserve.getFullYear()}`.padStart(4, '0') +
-      `${reserve.getMonth()}`.padStart(2, '0') +
-      `${reserve.getDate()}`.padStart(2, '0');
+      `${reserve.getUTCFullYear()}`.padStart(4, '0') +
+      `${reserve.getUTCMonth()}`.padStart(2, '0') +
+      `${reserve.getUTCDay()}`.padStart(2, '0');
 
     const time =
-      `${reserve.getHours()}`.padStart(2, '0') +
-      `${reserve.getMinutes()}`.padStart(2, '0') +
-      `${reserve.getSeconds()}`.padStart(2, '0');
+      `${reserve.getUTCHours()}`.padStart(2, '0') +
+      `${reserve.getUTCMinutes()}`.padStart(2, '0') +
+      `${reserve.getUTCSeconds()}`.padStart(2, '0');
+
+    console.log(reserve);
+    console.log(date);
+    console.log(time);
 
     data = {
       ...data,

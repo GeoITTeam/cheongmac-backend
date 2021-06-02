@@ -57,11 +57,8 @@ export class BoardPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   subject: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  savedir: string;
-
-  @ApiProperty({ type: String, maxLength: 255 })
-  userfile: string;
+  @ApiProperty({ type: String })
+  thumbnailUrl: string;
 
   @ApiProperty({ type: Number })
   ref: number;
@@ -88,6 +85,9 @@ export class CreateBoardInput {
 
   @ApiProperty({ type: String })
   contents: string;
+
+  @ApiProperty({ type: String })
+  imageUrl: string;
 
   @ApiProperty({ type: String, nullable: true })
   atthacmentUrl1?: string;

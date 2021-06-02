@@ -215,6 +215,7 @@ export default class BoardEntity {
     name: string,
     subject: string,
     contents: string,
+    imageUrl: string,
     atthacmentUrl1?: string,
     atthacmentName1?: string,
     atthacmentUrl2?: string,
@@ -230,6 +231,10 @@ export default class BoardEntity {
     this.signdate = DayJS(new Date()).unix();
     this.uptodate = DayJS(new Date()).unix();
 
+    if (imageUrl && imageUrl !== '') {
+      this.savedir = getDirectoryFromURL(imageUrl);
+      this.attfilename = getFileNameFromURL(imageUrl);
+    }
     if (atthacmentUrl1 && atthacmentName1) {
       this.savedir1 = getDirectoryFromURL(atthacmentUrl1);
       this.attfilename1 = getFileNameFromURL(atthacmentUrl1);
