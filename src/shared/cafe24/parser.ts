@@ -86,10 +86,6 @@ export const makeMessageSendData = (
       `${reserve.getUTCMinutes()}`.padStart(2, '0') +
       `${reserve.getUTCSeconds()}`.padStart(2, '0');
 
-    console.log(reserve);
-    console.log(date);
-    console.log(time);
-
     data = {
       ...data,
       rdate: date,
