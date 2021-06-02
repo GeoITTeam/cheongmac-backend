@@ -252,12 +252,17 @@ export default class BoardEntity {
     }
   }
 
-  updateContents(forumId: string, cate1: number, subject: string, contents: string): void {
+  updateContents(forumId: string, cate1: number, subject: string, contents: string, imageUrl?: string): void {
     this.forumId = forumId;
     this.cate1 = cate1;
     this.subject = subject;
     this.contents = contents;
     this.uptodate = DayJS(new Date()).unix();
+
+    if (imageUrl && imageUrl !== '') {
+      this.savedir = getDirectoryFromURL(imageUrl);
+      this.attfilename = getFileNameFromURL(imageUrl);
+    }
   }
 
   updateAttachment1(savedir1: string, userfile1: string, attfilename1: string): void {

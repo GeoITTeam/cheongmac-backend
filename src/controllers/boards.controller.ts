@@ -179,7 +179,7 @@ export default class BoardsController {
       throw new NotFoundException('BoardsController.updateBoardAsync: 해당 게시글을 찾을 수 없습니다.');
     }
 
-    board.updateContents(data.forumId, data.cate1, data.subject, data.contents);
+    board.updateContents(data.forumId, data.cate1, data.subject, data.contents, data.thumbnailUrl);
     await this.boardRepo.updateAsync(board);
 
     return toBoardDetail(board);
