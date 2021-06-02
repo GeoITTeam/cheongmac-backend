@@ -8,6 +8,7 @@ export const toBoardDetail = (entity: BoardEntity): BoardDetailDto => ({
   cate1: entity.cate1,
   subject: entity.subject,
   contents: entity.contents,
+  thumbnailUrl: `${entity.savedir}${entity.attfilename}`,
   ref: entity.ref,
   atthacmentUrl1: `${entity.savedir1}${entity.attfilename1}`,
   atthacmentName1: entity.userfile1,

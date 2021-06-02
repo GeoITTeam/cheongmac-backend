@@ -153,7 +153,7 @@ export default class BoardsController {
       member.name,
       data.subject,
       data.contents,
-      data.imageUrl,
+      data.thumbnailUrl,
       data.atthacmentUrl1,
       data.atthacmentName1,
       data.atthacmentUrl2,

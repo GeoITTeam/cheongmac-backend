@@ -16,6 +16,9 @@ export class BoardDetailDto {
   @ApiProperty({ type: String })
   contents: string;
 
+  @ApiProperty({ type: String })
+  thumbnailUrl: string;
+
   @ApiProperty({ type: Number })
   ref: number;
 
@@ -87,7 +90,7 @@ export class CreateBoardInput {
   contents: string;
 
   @ApiProperty({ type: String })
-  imageUrl: string;
+  thumbnailUrl: string;
 
   @ApiProperty({ type: String, nullable: true })
   atthacmentUrl1?: string;
@@ -123,6 +126,9 @@ export class UpdateBoardInput {
 
   @ApiProperty({ type: String })
   contents: string;
+
+  @ApiProperty({ type: String })
+  thumbnailUrl: string;
 }
 
 export class DeleteBoardInput {
