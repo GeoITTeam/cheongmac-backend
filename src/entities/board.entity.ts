@@ -18,9 +18,9 @@ export default class BoardEntity {
   chknotice: string;
 
   /**
-   * contribution: 청맥 뉴스
-   * news: 착한 청맥
-   * media: 연구/학회
+   * contribution: 착한 청맥
+   * news: 연구/학회
+   * media: 청맥뉴스
    * notice: 공지사항
    * care_postscript: 치료후기
    */
@@ -35,9 +35,9 @@ export default class BoardEntity {
   forumId: string;
 
   /**
-   * contribution; 1: 방송 / 2: 기사
-   * news; 1: 봉사 / 2: 기부
-   * media; 1: 연구 / 2: 학회
+   * contribution; 1: 봉사 / 2: 기부
+   * news; 1: 연구 / 2: 학회
+   * media; 1: 방송 / 2: 기사
    * notice; 1: 공지 / 2: 소식
    * care_postscript: 항상 0
    */
