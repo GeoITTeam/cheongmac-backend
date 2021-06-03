@@ -61,11 +61,13 @@ export default class MemberRepository {
     });
   }
 
-  public async findAdminAsync(): Promise<MemberEntity[]> {
-    return await this.entityRepo.find({
+  public async findAdminAsync(skip?: number, take?: number): Promise<[MemberEntity[], number]> {
+    return await this.entityRepo.findAndCount({
       where: {
-        userType: ['1', '2'],
+        userType: In(['1', '2']),
       },
+      skip,
+      take,
     });
   }
 
@@ -74,6 +76,19 @@ export default class MemberRepository {
       where: {
         name: Like(`%${query}%`),
       },
+    });
+  }
+
+  public async findUserAsync(skip?: number, take?: number): Promise<[MemberEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        userType: '9',
+      },
+      order: {
+        userType: 'ASC',
+      },
+      skip,
+      take,
     });
   }
 
