@@ -73,6 +73,19 @@ export default class MembersController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
+  @Get('admin')
+  @ApiOperation({ summary: '관리자 유저 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [MemberPreviewDto] })
+  async getAllAdminMembersAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
+    const [members, totalItems] = await this.memberRepo.findAdminAsync(pageIndex * pageSize, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
+  }
+
   @Get('user')
   @ApiOperation({ summary: '사용중인 일반 유저 데이터 불러오기' })
   @ApiQuery({ name: 'pageIndex', type: Number })
