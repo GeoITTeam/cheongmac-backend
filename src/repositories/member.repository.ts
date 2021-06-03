@@ -1,4 +1,4 @@
-import { In, Like, Repository } from 'typeorm';
+import { FindOperator, In, Like, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { MemberEntity } from '../entities';
@@ -71,30 +71,48 @@ export default class MemberRepository {
     });
   }
 
-  public async findContainsByHPAsync(query: string, skip?: number, take?: number): Promise<[MemberEntity[], number]> {
+  public async findContainsByHPAsync(
+    query: string,
+    userType: 'all' | 'admin' | 'withdrawal' | 'user',
+    skip?: number,
+    take?: number,
+  ): Promise<[MemberEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         hp: Like(`%${query}%`),
+        userType: this.getUserTypeBySearchType(userType),
       },
       skip,
       take,
     });
   }
 
-  public async findContainsByIdAsync(query: string, skip?: number, take?: number): Promise<[MemberEntity[], number]> {
+  public async findContainsByIdAsync(
+    query: string,
+    userType: 'all' | 'admin' | 'withdrawal' | 'user',
+    skip?: number,
+    take?: number,
+  ): Promise<[MemberEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         id: Like(`%${query}%`),
+        userType: this.getUserTypeBySearchType(userType),
       },
       skip,
       take,
     });
   }
 
-  public async findContainsByNameAsync(query: string, skip?: number, take?: number): Promise<[MemberEntity[], number]> {
+  public async findContainsByNameAsync(
+    query: string,
+    userType: 'all' | 'admin' | 'withdrawal' | 'user',
+    skip?: number,
+    take?: number,
+  ): Promise<[MemberEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         name: Like(`%${query}%`),
+        userType: this.getUserTypeBySearchType(userType),
       },
       skip,
       take,
@@ -126,5 +144,19 @@ export default class MemberRepository {
 
   public async updateAsync(entity: MemberEntity): Promise<MemberEntity> {
     return await this.entityRepo.save(entity);
+  }
+
+  private getUserTypeBySearchType(userType: 'all' | 'admin' | 'withdrawal' | 'user'): string | FindOperator<string> {
+    if (userType === 'admin') {
+      return In(['1', '2']);
+    }
+    if (userType === 'withdrawal') {
+      return '8';
+    }
+    if (userType === 'user') {
+      return '9';
+    }
+
+    return In(['1', '2', '8', '9']);
   }
 }
