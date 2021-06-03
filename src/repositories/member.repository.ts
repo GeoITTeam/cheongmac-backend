@@ -71,11 +71,33 @@ export default class MemberRepository {
     });
   }
 
-  public async findContainsByNameAsync(query: string): Promise<MemberEntity[]> {
-    return await this.entityRepo.find({
+  public async findContainsByHPAsync(query: string, skip?: number, take?: number): Promise<[MemberEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        hp: Like(`%${query}%`),
+      },
+      skip,
+      take,
+    });
+  }
+
+  public async findContainsByIdAsync(query: string, skip?: number, take?: number): Promise<[MemberEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        id: Like(`%${query}%`),
+      },
+      skip,
+      take,
+    });
+  }
+
+  public async findContainsByNameAsync(query: string, skip?: number, take?: number): Promise<[MemberEntity[], number]> {
+    return await this.entityRepo.findAndCount({
       where: {
         name: Like(`%${query}%`),
       },
+      skip,
+      take,
     });
   }
 

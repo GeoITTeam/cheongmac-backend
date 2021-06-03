@@ -103,7 +103,7 @@ export default class MembersController {
   @ApiOperation({ summary: '탈퇴 및 정지당한 유저 데이터 불러오기' })
   @ApiQuery({ name: 'pageIndex', type: Number })
   @ApiQuery({ name: 'pageSize', type: Number })
-  @ApiResponse({ status: HttpStatus.OK, type: [MemberPreviewDto] })
+  @ApiResponse({ status: HttpStatus.OK })
   async getAllWithdrawalMembersAsync(
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
@@ -112,12 +112,46 @@ export default class MembersController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
+  @Get('contains/hp/:query')
+  @ApiOperation({ summary: 'hp 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getMembersContainHPAsync(
+    @Param('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
+    const [members, totalItems] = await this.memberRepo.findContainsByHPAsync(query, pageIndex * pageSize, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
+  }
+
+  @Get('contains/id/:query')
+  @ApiOperation({ summary: 'nid 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getMembersContainIdAsync(
+    @Param('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
+    const [members, totalItems] = await this.memberRepo.findContainsByIdAsync(query, pageIndex * pageSize, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
+  }
+
   @Get('contains/name/:query')
   @ApiOperation({ summary: 'name 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
   @ApiResponse({ status: HttpStatus.OK, type: [MemberPreviewDto] })
-  async getMembersContainNameAsync(@Param('query') query: string): Promise<MemberPreviewDto[]> {
-    const members = await this.memberRepo.findContainsByNameAsync(query);
-    return toMembersPreview(members);
+  async getMembersContainNameAsync(
+    @Param('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
+    const [members, totalItems] = await this.memberRepo.findContainsByNameAsync(query, pageIndex * pageSize, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
   @Get('history')
