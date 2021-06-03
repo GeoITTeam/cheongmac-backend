@@ -210,6 +210,30 @@ export default class UploadController {
     return result;
   }
 
+  @Post('attachment/test')
+  @ApiConsumes('multipart/form-data')
+  @ApiFile('file')
+  @ApiOperation({ summary: 'Blob 에 게시판 첨부파일 업로드 (Single)' })
+  async uploadAttachmentTest(@Req() req: FastifyRequest): Promise<UploadFileDto> {
+    if (!process.env.BLOB_ATTACHMENT_CONTAINER) {
+      throw new ForbiddenException('UploadController.uploadAttachmentTest: blob container name not found');
+    }
+    if (!req.isMultipart) {
+      throw new BadRequestException('UploadController.uploadAttachmentTest: Reqeust is not multipart');
+    }
+
+    const uploadeFile = await req.file();
+    const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, uploadeFile);
+    if (!result) {
+      throw new NotAcceptableException('UploadController.uploadAttachmentTest: Uploading file was failed');
+    }
+
+    return {
+      link: result,
+      name: uploadeFile.filename,
+    } as UploadFileDto;
+  }
+
   @Post('thumbnail/board/test')
   @ApiConsumes('multipart/form-data')
   @ApiFile('image')
