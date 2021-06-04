@@ -33,9 +33,12 @@ async function bootstrap() {
   app.useGlobalFilters(new AllExceptionsFilter());
 
   app.enableCors({
+    /*
     origin: '*',
     allowedHeaders: ['Origin', 'X-Requested-With', 'Accept', 'Content-Type', 'Authorization'],
     methods: ['GET', 'PUT', 'PATCH', 'POST', 'DELETE'],
+    */
+    origin: true,
   });
 
   const options = new DocumentBuilder()

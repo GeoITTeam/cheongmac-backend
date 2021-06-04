@@ -1,3 +1,4 @@
+import { IsPhoneNumber } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class ReserveDetailDto {
@@ -56,8 +57,12 @@ export class CreateReserveInput {
   @ApiProperty({ type: String, maxLength: 255 })
   subject: string;
 
-  @ApiProperty({ type: Number })
-  userSeq: number;
+  @ApiProperty({ type: Number, maxLength: 255 })
+  userName: string;
+
+  @ApiProperty({ type: Number, maxLength: 255 })
+  @IsPhoneNumber('KR')
+  userHP: string;
 
   @ApiProperty({ type: String })
   contents: string;

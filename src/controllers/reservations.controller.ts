@@ -70,18 +70,12 @@ export default class ReservationsController {
       );
     }
 
-    const user = await this.memberRepo.findBySeqAsync(data.userSeq);
-    if (!user) {
-      throw new NotFoundException(
-        'ReservationsController.createReservationAsync: 상담 요청자 데이터를 찾을 수 없습니다.',
-      );
-    }
     const newEntity = new ReserveEntity(
       data.subject,
-      user.name,
+      data.userName,
       data.contents,
       data.isPublic ? 'reserve_open' : 'reserve',
-      user.hp,
+      data.userHP,
       data.password,
     );
     const newReserve = await this.reserveRepo.createAsync(newEntity);

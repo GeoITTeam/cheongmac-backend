@@ -1,6 +1,7 @@
 export * from './board.dtos';
 export * from './category.dtos';
 export * from './common';
+export * from './editor.dtos';
 export * from './mem-login.dtos';
 export * from './member.dtos';
 export * from './popup.dtos';
