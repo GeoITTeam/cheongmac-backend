@@ -57,10 +57,10 @@ export class CreateReserveInput {
   @ApiProperty({ type: String, maxLength: 255 })
   subject: string;
 
-  @ApiProperty({ type: Number, maxLength: 255 })
+  @ApiProperty({ type: String, maxLength: 255 })
   userName: string;
 
-  @ApiProperty({ type: Number, maxLength: 255 })
+  @ApiProperty({ type: String, maxLength: 255 })
   @IsPhoneNumber('KR')
   userHP: string;
 

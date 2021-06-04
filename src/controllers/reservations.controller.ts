@@ -1,3 +1,6 @@
+import DayJS from 'dayjs';
+import Timezonelugin from 'dayjs/plugin/timezone';
+import UTCPlugin from 'dayjs/plugin/utc';
 import {
   BadRequestException,
   Body,
@@ -18,14 +21,23 @@ import {
   ReserveDetailDto,
   ReservePreviewDto,
 } from '../dtos';
-import { ReserveEntity } from '../entities';
+import { ReserveEntity, SMSSendEntity } from '../entities';
 import { toReserveDetail, toReservesPreview } from '../extensions';
-import { MemberRepository, ReserveRepository } from '../repositories';
+import { ReserveRepository, SetCompnayRepository, SMSSendRepository } from '../repositories';
+import { Cafe24SMSService } from '../shared/services';
+
+DayJS.extend(Timezonelugin);
+DayJS.extend(UTCPlugin);
 
 @Controller('Reservations')
 @ApiTags('Reservations')
 export default class ReservationsController {
-  constructor(private readonly memberRepo: MemberRepository, private readonly reserveRepo: ReserveRepository) {}
+  constructor(
+    private readonly companyRepo: SetCompnayRepository,
+    private readonly reserveRepo: ReserveRepository,
+    private readonly smsRepo: SMSSendRepository,
+    private readonly smsSvc: Cafe24SMSService,
+  ) {}
 
   @Get('')
   @ApiOperation({ summary: '모든 온라인 상담 데이터 불러오기' })
@@ -80,6 +92,8 @@ export default class ReservationsController {
     );
     const newReserve = await this.reserveRepo.createAsync(newEntity);
 
+    await this.sendReserveAlarmAsync(data.userName);
+
     return toReserveDetail(newReserve);
   }
 
@@ -101,5 +115,37 @@ export default class ReservationsController {
     await this.reserveRepo.deleteByEntityAsync(reservation);
 
     return true;
+  }
+
+  private async sendReserveAlarmAsync(userName: string): Promise<void> {
+    const company = await this.companyRepo.findFirstAsync();
+    if (!company || company.chargeTelline.length === 0) {
+      return;
+    }
+
+    const currentKoreaHour = DayJS().tz('Asia/Seoul').hour();
+    // PM 7 ~ AM 6 일때는 예약문자로 보냄
+    const needReserve = currentKoreaHour > 19 || currentKoreaHour < 7;
+    // 예약일은 보낸시각이 19~23시 일 경우 다음날 8시
+    // 보낸시각이 0~6시 일 경우 같은날 8시
+    const reserveDate =
+      currentKoreaHour > 19
+        ? DayJS()
+            .tz('Asia/Seoul')
+            .add(1, 'days')
+            .set('hours', 8)
+            .set('minutes', 0)
+            .set('seconds', 0)
+            .format('YYYY-MM-DD HH:mm:ss')
+        : DayJS().tz('Asia/Seoul').set('hours', 8).set('minutes', 0).set('seconds', 0).format('YYYY-MM-DD HH:mm:ss');
+
+    for await (const toHP of company.chargeTelline.split(',')) {
+      const msg = `${userName}님께서 온라인상담을 신청하셨습니다.`;
+      const remainingCount = await this.smsSvc.sendSMSAsync(toHP, msg, needReserve ? new Date(reserveDate) : undefined);
+      if (remainingCount) {
+        const newEntity = new SMSSendEntity('온라인상담발송', userName, toHP, process.env.CAFE24_SMS_FROM ?? '', msg);
+        await this.smsRepo.createAsync(newEntity);
+      }
+    }
   }
 }
