@@ -1,5 +1,6 @@
 export * from './board.extensions';
 export * from './category.extensions';
+export * from './draft.extensions';
 export * from './mem-login.extensions';
 export * from './member.extensions';
 export * from './popup.extensions';

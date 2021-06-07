@@ -126,8 +126,8 @@ export default class ReservationsController {
     const currentKoreaHour = DayJS().tz('Asia/Seoul').hour();
     // PM 7 ~ AM 6 일때는 예약문자로 보냄
     const needReserve = currentKoreaHour > 19 || currentKoreaHour < 7;
-    // 예약일은 보낸시각이 19~23시 일 경우 다음날 8시
-    // 보낸시각이 0~6시 일 경우 같은날 8시
+    // 예약일은 보낸시각이 19~23시 일 경우 다음날 8시 00분
+    // 보낸시각이 0~6시 일 경우 같은날 8시 00분
     const reserveDate =
       currentKoreaHour > 19
         ? DayJS()

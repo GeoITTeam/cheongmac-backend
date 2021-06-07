@@ -1,3 +1,4 @@
+export { default as BoardDraftEntity } from './board-draft.entity';
 export { default as BoardEntity } from './board.entity';
 export { default as CategoryEntity } from './category.entity';
 export { default as MemberEntity } from './member.entity';

@@ -2,7 +2,7 @@ export { default as BoardsController } from './boards.controller';
 export { default as CategoriesController } from './categories.controller';
 export { default as CompaniesController } from './companies.controller';
 export { default as CounselsController } from './counsels.controller';
-export { default as EditorController } from './editor.controller';
+export { default as DraftsController } from './drafts.controller';
 export { default as MembersController } from './members.controller';
 export { default as NotificationsController } from './notifications.controller';
 export { default as PopupsController } from './popups.controller';

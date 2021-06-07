@@ -8,7 +8,7 @@ import {
   CategoriesController,
   CompaniesController,
   CounselsController,
-  EditorController,
+  DraftsController,
   MembersController,
   NotificationsController,
   PopupsController,
@@ -16,6 +16,7 @@ import {
   UploadController,
 } from './controllers';
 import {
+  BoardDraftEntity,
   BoardEntity,
   CategoryEntity,
   MemberEntity,
@@ -27,6 +28,7 @@ import {
   SMSSendEntity,
 } from './entities';
 import {
+  BoardDraftRepository,
   BoardRepository,
   CategoryRepository,
   MemberRepository,
@@ -44,7 +46,7 @@ const allControllers = [
   CategoriesController,
   CompaniesController,
   CounselsController,
-  EditorController,
+  DraftsController,
   MembersController,
   NotificationsController,
   PopupsController,
@@ -52,6 +54,7 @@ const allControllers = [
   UploadController,
 ];
 const allEntities = [
+  BoardDraftEntity,
   BoardEntity,
   CategoryEntity,
   MemberEntity,
@@ -63,6 +66,7 @@ const allEntities = [
   SMSSendEntity,
 ];
 const allRepositories = [
+  BoardDraftRepository,
   BoardRepository,
   CategoryRepository,
   MemberRepository,

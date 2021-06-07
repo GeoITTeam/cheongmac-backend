@@ -42,7 +42,7 @@ async function bootstrap() {
   });
 
   const options = new DocumentBuilder()
-    .setTitle('Api v1.01.04')
+    .setTitle('Api v1.01.05')
     .setDescription('청맥병원 API 문서')
     .setVersion('1.01.04')
     .build();
