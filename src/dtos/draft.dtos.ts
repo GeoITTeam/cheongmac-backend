@@ -15,22 +15,11 @@ export class DraftDetailDto {
 }
 
 export class AutoSaveDraftInput {
-  @ApiProperty({ type: Number })
-  memberSeq: number;
-
-  @ApiProperty({ enum: [0, 1] })
-  type: 0 | 1;
-
   @ApiProperty({ type: String })
-  contents: string;
-}
+  memberSeq: string;
 
-export class CreateDraftInput {
-  @ApiProperty({ type: Number })
-  memberSeq: number;
-
-  @ApiProperty({ enum: [0, 1] })
-  type: 0 | 1;
+  @ApiProperty({ enum: ['0', '1'] })
+  type: '0' | '1';
 
   @ApiProperty({ type: String })
   contents: string;

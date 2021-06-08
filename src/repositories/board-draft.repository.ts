@@ -18,6 +18,10 @@ export default class BoardDraftRepository {
     await this.entityRepo.delete({ seq });
   }
 
+  public async deleteByMemberAndTypeAsync(memberSeq: number, type: 0 | 1): Promise<void> {
+    await this.entityRepo.delete({ memberSeq, type });
+  }
+
   public async deleteByEntityAsync(entity: BoardDraftEntity): Promise<void> {
     await this.entityRepo.delete(entity);
   }

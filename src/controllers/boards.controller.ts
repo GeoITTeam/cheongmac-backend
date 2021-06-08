@@ -24,7 +24,7 @@ import {
 } from '../dtos';
 import { BoardEntity } from '../entities';
 import { toBoardDetail, toBoardsPreview } from '../extensions';
-import { BoardRepository, MemberRepository } from '../repositories';
+import { BoardRepository, BoardDraftRepository, MemberRepository } from '../repositories';
 import { BlobService } from '../shared/services';
 
 @Controller('Boards')
@@ -32,6 +32,7 @@ import { BlobService } from '../shared/services';
 export default class BoardsController {
   constructor(
     private readonly boardRepo: BoardRepository,
+    private readonly draftRepo: BoardDraftRepository,
     private readonly memberRepo: MemberRepository,
     private readonly blobSvc: BlobService,
   ) {}
@@ -162,6 +163,12 @@ export default class BoardsController {
       data.atthacmentName3,
     );
     const newBoard = await this.boardRepo.createAsync(newEntity);
+
+    if (data.forumId === 'care_postscript') {
+      await this.draftRepo.deleteByMemberAndTypeAsync(data.memberSeq, 1);
+    } else {
+      await this.draftRepo.deleteByMemberAndTypeAsync(data.memberSeq, 0);
+    }
 
     return toBoardDetail(newBoard);
   }
