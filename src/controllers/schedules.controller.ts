@@ -1,7 +1,16 @@
-import DayJS from 'dayjs';
-import { BadRequestException, Body, Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpStatus,
+  NotFoundException,
+  Param,
+  Post,
+} from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CreateEventInput, EventPreviewDto } from '../dtos';
+import { CreateEventInput, DeleteEventInput, EventPreviewDto } from '../dtos';
 import { ScheduleEventEntity } from '../entities';
 import { toEventPreview, toEventsPreview } from '../extensions';
 import { ScheduleEventRepository } from '../repositories';
@@ -48,5 +57,23 @@ export default class SchedulesController {
     const newEvent = await this.eventRepo.createAsync(newEntity);
 
     return toEventPreview(newEvent);
+  }
+
+  @Delete('event')
+  @ApiOperation({ summary: '이벤트 삭제' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 이벤트 삭제되었습니다.' })
+  async deleteEventAsync(@Body() data: DeleteEventInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException('SchedulesController.deleteEventAsync: 이벤트 삭제 데이터를 찾을 수 없습니다.');
+    }
+
+    const event = await this.eventRepo.findBySeqAsync(data.seq);
+    if (!event) {
+      throw new NotFoundException('SchedulesController.deleteEventAsync: 해당 이벤트를 찾을 수 없습니다.');
+    }
+
+    await this.eventRepo.deleteByEntityAsync(event);
+
+    return true;
   }
 }

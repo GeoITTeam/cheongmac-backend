@@ -48,3 +48,31 @@ export class CreateEventInput {
   @ApiProperty({ type: Boolean, nullable: true })
   allDay?: boolean;
 }
+
+export class DeleteEventInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+}
+
+export class UpdateEventInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: Number })
+  type: number;
+
+  @ApiProperty({ type: Number })
+  category: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  title: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  description?: string;
+
+  @ApiProperty({ type: Date })
+  start: Date;
+
+  @ApiProperty({ type: Date })
+  end: Date;
+}
