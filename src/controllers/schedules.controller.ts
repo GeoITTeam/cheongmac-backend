@@ -1,0 +1,52 @@
+import DayJS from 'dayjs';
+import { BadRequestException, Body, Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { CreateEventInput, EventPreviewDto } from '../dtos';
+import { ScheduleEventEntity } from '../entities';
+import { toEventPreview, toEventsPreview } from '../extensions';
+import { ScheduleEventRepository } from '../repositories';
+
+@Controller('Schedules')
+@ApiTags('Schedules')
+export default class SchedulesController {
+  constructor(private readonly eventRepo: ScheduleEventRepository) {}
+
+  @Get('by/day/:date')
+  @ApiOperation({ summary: '특정 월의 이벤트 데이터 불러오기' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getEventsByDayAsync(@Param('date') date: Date): Promise<EventPreviewDto[]> {
+    const events = await this.eventRepo.findByDayAsync(date);
+    return toEventsPreview(events);
+  }
+
+  @Get('by/month/:date')
+  @ApiOperation({ summary: '특정 월의 이벤트 데이터 불러오기' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getEventsByMonthAsync(@Param('date') date: Date): Promise<EventPreviewDto[]> {
+    const events = await this.eventRepo.findByMonthAsync(date);
+    return toEventsPreview(events);
+  }
+
+  @Post('event')
+  @ApiOperation({ summary: '이벤트 등록' })
+  @ApiResponse({ status: HttpStatus.OK, type: EventPreviewDto, description: '새로운 이벤트가 등록되었습니다.' })
+  async createEventAsync(@Body() data: CreateEventInput): Promise<EventPreviewDto> {
+    if (!data) {
+      throw new BadRequestException('SchedulesController.createEventAsync: 이벤트 생성 데이터를 찾을 수 없습니다.');
+    }
+
+    const newEntity = new ScheduleEventEntity(
+      // @ts-ignore; NOTE: Invalid type error
+      data.type,
+      data.category,
+      data.title,
+      data.start,
+      data.end,
+      data.description,
+      data.allDay,
+    );
+    const newEvent = await this.eventRepo.createAsync(newEntity);
+
+    return toEventPreview(newEvent);
+  }
+}

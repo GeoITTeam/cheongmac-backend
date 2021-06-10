@@ -1,0 +1,59 @@
+import DayJS from 'dayjs';
+import { Between, Repository } from 'typeorm';
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { ScheduleEventEntity } from '../entities';
+
+@Injectable()
+export default class ScheduleEventRepository {
+  constructor(
+    @InjectRepository(ScheduleEventEntity)
+    private readonly entityRepo: Repository<ScheduleEventEntity>,
+  ) {}
+
+  public async createAsync(entity: ScheduleEventEntity): Promise<ScheduleEventEntity> {
+    return await this.entityRepo.save(entity);
+  }
+
+  public async deleteBySeqAsync(seq: number): Promise<void> {
+    await this.entityRepo.delete({ seq });
+  }
+
+  public async deleteByEntityAsync(entity: ScheduleEventEntity): Promise<void> {
+    await this.entityRepo.delete(entity);
+  }
+
+  public async findBySeqAsync(seq: number): Promise<ScheduleEventEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        seq,
+      },
+    });
+  }
+
+  public async findByDayAsync(date: Date): Promise<ScheduleEventEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        start: Between(
+          DayJS(date).startOf('days').format('YYYY-MM-DD HH:mm'),
+          DayJS(date).endOf('days').format('YYYY-MM-DD HH:mm'),
+        ),
+      },
+    });
+  }
+
+  public async findByMonthAsync(date: Date): Promise<ScheduleEventEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        start: Between(
+          DayJS(date).startOf('months').format('YYYY-MM-DD HH:mm'),
+          DayJS(date).endOf('months').format('YYYY-MM-DD HH:mm'),
+        ),
+      },
+    });
+  }
+
+  public async updateAsync(entity: ScheduleEventEntity): Promise<ScheduleEventEntity> {
+    return await this.entityRepo.save(entity);
+  }
+}

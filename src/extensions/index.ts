@@ -6,5 +6,6 @@ export * from './member.extensions';
 export * from './popup.extensions';
 export * from './reserve-counsel.extensions';
 export * from './reserve.extensions';
+export * from './schedule.extensions';
 export * from './set-company.extensions';
 export * from './sms-send.extensions';

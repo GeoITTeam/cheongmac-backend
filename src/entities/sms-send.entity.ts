@@ -56,7 +56,7 @@ export default class SMSSendEntity {
   @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   msg: string;
 
-  @ApiProperty({ type: Number })
+  @ApiProperty({ type: Date })
   @Column({ type: 'datetime', default: '0000-00-00 00:00:00' })
   reqdate: Date;
 

@@ -13,6 +13,7 @@ import {
   NotificationsController,
   PopupsController,
   ReservationsController,
+  SchedulesController,
   UploadController,
 } from './controllers';
 import {
@@ -24,6 +25,7 @@ import {
   PopupEntity,
   ReserveCounselEntity,
   ReserveEntity,
+  ScheduleEventEntity,
   SetCompnayEntity,
   SMSSendEntity,
 } from './entities';
@@ -36,6 +38,7 @@ import {
   PopupRepository,
   ReserveCounselRepository,
   ReserveRepository,
+  ScheduleEventRepository,
   SetCompnayRepository,
   SMSSendRepository,
 } from './repositories';
@@ -51,6 +54,7 @@ const allControllers = [
   NotificationsController,
   PopupsController,
   ReservationsController,
+  SchedulesController,
   UploadController,
 ];
 const allEntities = [
@@ -62,6 +66,7 @@ const allEntities = [
   PopupEntity,
   ReserveCounselEntity,
   ReserveEntity,
+  ScheduleEventEntity,
   SetCompnayEntity,
   SMSSendEntity,
 ];
@@ -74,6 +79,7 @@ const allRepositories = [
   PopupRepository,
   ReserveCounselRepository,
   ReserveRepository,
+  ScheduleEventRepository,
   SetCompnayRepository,
   SMSSendRepository,
 ];

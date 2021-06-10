@@ -1,0 +1,50 @@
+import { ApiProperty } from '@nestjs/swagger';
+
+export class EventPreviewDto {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: Number })
+  type: number;
+
+  @ApiProperty({ type: Number })
+  category: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  title: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  description?: string;
+
+  @ApiProperty({ type: Date })
+  start: Date;
+
+  @ApiProperty({ type: Date })
+  end: Date;
+
+  @ApiProperty({ type: Boolean, nullable: true })
+  allDay?: boolean;
+}
+
+export class CreateEventInput {
+  @ApiProperty({ type: Number })
+  type: number;
+
+  @ApiProperty({ type: Number })
+  category: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  title: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  description?: string;
+
+  @ApiProperty({ type: Date })
+  start: Date;
+
+  @ApiProperty({ type: Date })
+  end: Date;
+
+  @ApiProperty({ type: Boolean, nullable: true })
+  allDay?: boolean;
+}
