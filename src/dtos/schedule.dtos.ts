@@ -76,3 +76,17 @@ export class UpdateEventInput {
   @ApiProperty({ type: Date })
   end: Date;
 }
+
+export class UpdateEventDateInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: Date })
+  start: Date;
+
+  @ApiProperty({ type: Date })
+  end: Date;
+
+  @ApiProperty({ type: Boolean, nullable: true })
+  allDay?: boolean;
+}

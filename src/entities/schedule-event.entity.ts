@@ -96,4 +96,11 @@ export default class ScheduleEventEntity {
     this.description = description || '';
     this.uptodate = DayJS(new Date()).unix();
   }
+
+  updateDate(start: Date, end: Date, isAllDay?: boolean): void {
+    this.start = start;
+    this.end = end;
+    this.isAllDay = isAllDay ? 1 : 0;
+    this.uptodate = DayJS(new Date()).unix();
+  }
 }
