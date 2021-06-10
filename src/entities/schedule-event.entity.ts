@@ -79,4 +79,21 @@ export default class ScheduleEventEntity {
     this.signdate = DayJS(new Date()).unix();
     this.uptodate = DayJS(new Date()).unix();
   }
+
+  updateInfo(
+    type: 0 | 1 | 2,
+    category: 0 | 1 | 2 | 3 | 4 | 5 | 6,
+    title: string,
+    start: Date,
+    end: Date,
+    description?: string,
+  ): void {
+    this.type = type;
+    this.category = category;
+    this.title = title;
+    this.start = start;
+    this.end = end;
+    this.description = description || '';
+    this.uptodate = DayJS(new Date()).unix();
+  }
 }

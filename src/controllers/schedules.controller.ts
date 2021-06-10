@@ -8,9 +8,10 @@ import {
   NotFoundException,
   Param,
   Post,
+  Put,
 } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CreateEventInput, DeleteEventInput, EventPreviewDto } from '../dtos';
+import { CreateEventInput, DeleteEventInput, EventPreviewDto, UpdateEventInput } from '../dtos';
 import { ScheduleEventEntity } from '../entities';
 import { toEventPreview, toEventsPreview } from '../extensions';
 import { ScheduleEventRepository } from '../repositories';
@@ -57,6 +58,26 @@ export default class SchedulesController {
     const newEvent = await this.eventRepo.createAsync(newEntity);
 
     return toEventPreview(newEvent);
+  }
+
+  @Put('event')
+  @ApiOperation({ summary: '이벤트 수정' })
+  @ApiResponse({ status: HttpStatus.OK, type: EventPreviewDto, description: '해당 이벤트가 수정되었습니다.' })
+  async updateEventAsync(@Body() data: UpdateEventInput): Promise<EventPreviewDto> {
+    if (!data) {
+      throw new BadRequestException('SchedulesController.updateEventAsync: 팝업 수정 데이터를 찾을 수 없습니다.');
+    }
+
+    const event = await this.eventRepo.findBySeqAsync(data.seq);
+    if (!event) {
+      throw new NotFoundException('PopupsController.updatePopupAsync: 해당 팝업을 찾을 수 없습니다.');
+    }
+
+    // @ts-ignore; NOTE: Unnecessary type error
+    event.updateInfo(data.type, data.category, data.title, data.start, data.end, data.description);
+    await this.eventRepo.updateAsync(event);
+
+    return toEventPreview(event);
   }
 
   @Delete('event')
