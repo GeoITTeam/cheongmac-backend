@@ -1,3 +1,4 @@
+import CryptoJS from 'crypto-js';
 import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
@@ -174,8 +175,10 @@ export default class ReserveEntity {
     this.contents = contents;
     this.forumId = forumId;
     this.userTel = userTel;
-    this.passwd = password;
     this.signdate = DayJS(new Date()).unix();
+    if (password !== '') {
+      this.passwd = CryptoJS.MD5(password).toString();
+    }
   }
 
   updateCheckState(chk: '0' | '1'): void {
