@@ -25,7 +25,7 @@ import { ReserveEntity, SMSSendEntity } from '../entities';
 import { toReserveDetail, toReservesPreview } from '../extensions';
 import { ReserveRepository, SetCompnayRepository, SMSSendRepository } from '../repositories';
 import { Cafe24SMSService } from '../shared/services';
-import { getDayType, getReserveDateByOnlineReservation } from '../utils';
+import { getDayType, getNeedReserve, getReserveDateByOnlineReservation } from '../utils';
 
 DayJS.extend(Timezonelugin);
 DayJS.extend(UTCPlugin);
@@ -135,8 +135,7 @@ export default class ReservationsController {
     const currentKoreaDay = currentKoreaDate.day();
     const dayType = getDayType(currentKoreaDay);
 
-    // PM 7 ~ AM 7 일때는 예약문자로 보냄
-    const needReserve = currentKoreaHour > 19 || currentKoreaHour < 7;
+    const needReserve = getNeedReserve(currentKoreaHour, dayType);
     const reserveDate = getReserveDateByOnlineReservation(currentKoreaHour, dayType);
 
     for await (const toHP of company.chargeTelline.split(',')) {
