@@ -85,7 +85,9 @@ export default class SchedulesController {
   @ApiResponse({ status: HttpStatus.OK, type: EventPreviewDto, description: '해당 이벤트의 일자가 수정되었습니다.' })
   async updateEventDateAsync(@Body() data: UpdateEventDateInput): Promise<EventPreviewDto> {
     if (!data) {
-      throw new BadRequestException('SchedulesController.updateEventDateAsync: 이벤트 수정 데이터를 찾을 수 없습니다.');
+      throw new BadRequestException(
+        'SchedulesController.updateEventDateAsync: 이벤트 일자 수정 데이터를 찾을 수 없습니다.',
+      );
     }
 
     const event = await this.eventRepo.findBySeqAsync(data.seq);
@@ -93,7 +95,7 @@ export default class SchedulesController {
       throw new NotFoundException('PopupsController.updateEventDateAsync: 해당 이벤트를 찾을 수 없습니다.');
     }
 
-    event.updateDate(data.start, data.end, data.allDay);
+    event.updateDate(data.start, data.end, data.category, data.allDay);
     await this.eventRepo.updateAsync(event);
 
     return toEventPreview(event);

@@ -87,6 +87,9 @@ export class UpdateEventDateInput {
   @ApiProperty({ type: Date })
   end: Date;
 
+  @ApiProperty({ type: Number, nullable: true })
+  category?: number;
+
   @ApiProperty({ type: Boolean, nullable: true })
   allDay?: boolean;
 }

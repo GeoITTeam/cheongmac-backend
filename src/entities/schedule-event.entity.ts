@@ -97,9 +97,12 @@ export default class ScheduleEventEntity {
     this.uptodate = DayJS(new Date()).unix();
   }
 
-  updateDate(start: Date, end: Date, isAllDay?: boolean): void {
+  updateDate(start: Date, end: Date, category?: number, isAllDay?: boolean): void {
     this.start = start;
     this.end = end;
+    if (category) {
+      this.category = category;
+    }
     this.isAllDay = isAllDay ? 1 : 0;
     this.uptodate = DayJS(new Date()).unix();
   }
