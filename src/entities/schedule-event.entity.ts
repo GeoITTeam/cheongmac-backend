@@ -13,6 +13,7 @@ export default class ScheduleEventEntity {
    * 0: 메모
    * 1: 외래
    * 2: 수술
+   * 3: 오프
    */
   @ApiProperty({ type: Number, default: 0 })
   @Column({ type: 'tinyint', default: 0 })
@@ -61,7 +62,7 @@ export default class ScheduleEventEntity {
   uptodate: number;
 
   constructor(
-    type: 0 | 1 | 2,
+    type: 0 | 1 | 2 | 3,
     category: 0 | 1 | 2 | 3 | 4 | 5 | 6,
     title: string,
     start: Date,
@@ -81,7 +82,7 @@ export default class ScheduleEventEntity {
   }
 
   updateInfo(
-    type: 0 | 1 | 2,
+    type: 0 | 1 | 2 | 3,
     category: 0 | 1 | 2 | 3 | 4 | 5 | 6,
     title: string,
     start: Date,
@@ -100,7 +101,7 @@ export default class ScheduleEventEntity {
   updateDate(start: Date, end: Date, category?: number, isAllDay?: boolean): void {
     this.start = start;
     this.end = end;
-    if (category) {
+    if (category || category === 0) {
       this.category = category;
     }
     this.isAllDay = isAllDay ? 1 : 0;
