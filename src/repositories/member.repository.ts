@@ -66,6 +66,9 @@ export default class MemberRepository {
       where: {
         userType: In(['1', '2']),
       },
+      order: {
+        userType: 'ASC',
+      },
       skip,
       take,
     });
