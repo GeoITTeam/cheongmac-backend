@@ -74,17 +74,10 @@ export const makeMessageSendData = (
   }
 
   if (form.reserve) {
-    const reserve = new Date(form.reserve);
-
-    const date =
-      `${reserve.getUTCFullYear()}`.padStart(4, '0') +
-      `${reserve.getUTCMonth() + 1}`.padStart(2, '0') +
-      `${reserve.getUTCDay() - 1}`.padStart(2, '0');
-
-    const time =
-      `${reserve.getUTCHours()}`.padStart(2, '0') +
-      `${reserve.getUTCMinutes()}`.padStart(2, '0') +
-      `${reserve.getUTCSeconds()}`.padStart(2, '0');
+    const reserve = DayJS(form.reserve).format('YYYYMMDD HHmmss');
+    const splitted = reserve.split(' ');
+    const date = splitted[0];
+    const time = splitted[1];
 
     data = {
       ...data,
