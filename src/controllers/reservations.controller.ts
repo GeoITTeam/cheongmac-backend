@@ -64,6 +64,23 @@ export default class ReservationsController {
     return toReserveDetail(reserve);
   }
 
+  @Get('seq/:seq/hashedPass/:password')
+  @ApiOperation({ summary: '특정 상담 데이터 불러오기 by seq' })
+  @ApiResponse({ status: HttpStatus.OK, type: ReserveDetailDto })
+  async getReservationBySeqAndPassAsync(
+    @Param('seq') seq: number,
+    @Param('password') password: string,
+  ): Promise<ReserveDetailDto> {
+    const reserve = await this.reserveRepo.findBySeqWithPasswordAsync(seq, password);
+    if (!reserve) {
+      throw new NotFoundException(
+        'ReservationsController.getReservationBySeqAndPassAsync: 해당 상담을 찾을 수 없습니다.',
+      );
+    }
+
+    return toReserveDetail(reserve);
+  }
+
   @Get('paginated')
   @ApiOperation({ summary: 'Paginated 된 온라인 상담 데이터 불러오기' })
   @ApiQuery({ name: 'pageIndex', type: Number })

@@ -30,6 +30,15 @@ export default class ReserveRepository {
     });
   }
 
+  public async findBySeqWithPasswordAsync(seq: number, password: string): Promise<ReserveEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        seq,
+        passwd: password,
+      },
+    });
+  }
+
   public async findByUidAsync(uid: string): Promise<ReserveEntity | undefined> {
     return await this.entityRepo.findOne({
       where: {
