@@ -53,6 +53,23 @@ export class ReservePreviewDto {
   updatedAt: Date;
 }
 
+export class ReserveTelPreviewDto {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  userName: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  userTel: string;
+
+  @ApiProperty({ type: Boolean })
+  isFinished: boolean;
+
+  @ApiProperty({ type: Date })
+  createdAt: Date;
+}
+
 export class CreateReserveInput {
   @ApiProperty({ type: String, maxLength: 255 })
   subject: string;
@@ -74,7 +91,24 @@ export class CreateReserveInput {
   password?: string;
 }
 
+export class CreateReserveTelInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  userName: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @IsPhoneNumber('KR')
+  userHP: string;
+}
+
 export class DeleteReserveInput {
   @ApiProperty({ type: Number })
   seq: number;
+}
+
+export class UpdateReserveCheckStateInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: Boolean })
+  checkState: boolean;
 }

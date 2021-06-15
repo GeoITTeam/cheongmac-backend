@@ -152,6 +152,11 @@ export default class ReserveEntity {
   @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   passwd: string;
 
+  /**
+   * reserve: 비공개 상담
+   * reserve_open: 공개 상담
+   * reserve_tel: 전화 상담
+   */
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'forum_id', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   forumId: string;

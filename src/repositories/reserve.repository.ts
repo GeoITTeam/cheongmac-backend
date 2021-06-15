@@ -1,4 +1,4 @@
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { ReserveEntity } from '../entities';
@@ -42,8 +42,24 @@ export default class ReserveRepository {
     return await this.entityRepo.find();
   }
 
-  public async findPaginatedAsync(skip?: number, take?: number): Promise<[ReserveEntity[], number]> {
+  public async findOnlineAsync(skip?: number, take?: number): Promise<[ReserveEntity[], number]> {
     return await this.entityRepo.findAndCount({
+      where: {
+        forumId: In(['reserve', 'reserve_open']),
+      },
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
+
+  public async findTelAsync(skip?: number, take?: number): Promise<[ReserveEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        forumId: 'reserve_tel',
+      },
       order: {
         signdate: 'DESC',
       },

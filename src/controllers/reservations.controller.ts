@@ -12,17 +12,21 @@ import {
   Query,
   Param,
   Post,
+  Put,
 } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   CreateReserveInput,
+  CreateReserveTelInput,
   DeleteReserveInput,
   PaginatedItemsViewModel,
   ReserveDetailDto,
   ReservePreviewDto,
+  ReserveTelPreviewDto,
+  UpdateReserveCheckStateInput,
 } from '../dtos';
 import { ReserveEntity, SMSSendEntity } from '../entities';
-import { toReserveDetail, toReservesPreview } from '../extensions';
+import { toReserveDetail, toReservesPreview, toReservesTelPreview } from '../extensions';
 import { ReserveRepository, SetCompnayRepository, SMSSendRepository } from '../repositories';
 import { Cafe24SMSService } from '../shared/services';
 import { getDayType, getNeedReserve, getReserveDateByOnlineReservation } from '../utils';
@@ -69,8 +73,21 @@ export default class ReservationsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<ReservePreviewDto>> {
-    const [reserves, totalItems] = await this.reserveRepo.findPaginatedAsync(pageIndex * pageSize, pageSize);
+    const [reserves, totalItems] = await this.reserveRepo.findOnlineAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toReservesPreview(reserves));
+  }
+
+  @Get('paginated/tel')
+  @ApiOperation({ summary: 'Paginated 된 전화 상담 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getPaginatedReservationsTelAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<ReserveTelPreviewDto>> {
+    const [reserves, totalItems] = await this.reserveRepo.findTelAsync(pageIndex * pageSize, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toReservesTelPreview(reserves));
   }
 
   @Post('')
@@ -98,6 +115,33 @@ export default class ReservationsController {
     return toReserveDetail(newReserve);
   }
 
+  @Post('tel')
+  @ApiOperation({ summary: '전화상담 등록' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '새로운 전화상담이 등록되었습니다.' })
+  async createReservationTelAsync(@Body() data: CreateReserveTelInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException(
+        'ReservationsController.createReservationTelAsync: 상담생성 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const newEntity = new ReserveEntity(
+      '새로운 전화상담이 등록되었습니다.',
+      data.userName,
+      '',
+      'reserve_tel',
+      data.userHP,
+    );
+    const newReserve = await this.reserveRepo.createAsync(newEntity);
+    if (!newReserve) {
+      return false;
+    }
+
+    await this.sendConfirmMessageAsync(data.userName, data.userHP);
+
+    return true;
+  }
+
   @Delete('')
   @ApiOperation({ summary: '온라인 상담 삭제' })
   @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 상담이 삭제되었습니다.' })
@@ -114,6 +158,31 @@ export default class ReservationsController {
     }
 
     await this.reserveRepo.deleteByEntityAsync(reservation);
+
+    return true;
+  }
+
+  @Put('checkState')
+  @ApiOperation({ summary: '확인 완료여부 수정' })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    type: Boolean,
+    description: '해당 확인여부가 수정되었습니다.',
+  })
+  async updateCheckStateAsync(@Body() data: UpdateReserveCheckStateInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException(
+        'ReservationsController.updateCheckStateAsync: 확인여부 변경 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const reservation = await this.reserveRepo.findBySeqAsync(data.seq);
+    if (!reservation) {
+      throw new NotFoundException('ReservationsController.updateCheckStateAsync: 해당 상담을 찾을 수 없습니다.');
+    }
+
+    reservation.updateCheckState(data.checkState ? '1' : '0');
+    await this.reserveRepo.updateAsync(reservation);
 
     return true;
   }
@@ -145,6 +214,15 @@ export default class ReservationsController {
         const newEntity = new SMSSendEntity('온라인상담발송', userName, toHP, process.env.CAFE24_SMS_FROM ?? '', msg);
         await this.smsRepo.createAsync(newEntity);
       }
+    }
+  }
+
+  private async sendConfirmMessageAsync(userName: string, userHP: string): Promise<void> {
+    const msg = `${userName}님의 전화상담이 신청되었습니다. 빠른 연락 드리도록 하겠습니다. 감사합니다`;
+    const remainingCount = await this.smsSvc.sendSMSAsync(userHP, msg);
+    if (remainingCount) {
+      const newEntity = new SMSSendEntity('전화상담발송', userName, userHP, process.env.CAFE24_SMS_FROM ?? '', msg);
+      await this.smsRepo.createAsync(newEntity);
     }
   }
 }

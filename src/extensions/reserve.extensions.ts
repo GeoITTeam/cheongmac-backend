@@ -1,5 +1,5 @@
 import DayJS from 'dayjs';
-import { ReserveDetailDto, ReservePreviewDto } from '../dtos';
+import { ReserveDetailDto, ReservePreviewDto, ReserveTelPreviewDto } from '../dtos';
 import { ReserveEntity } from '../entities';
 
 export const toReserveDetail = (entity: ReserveEntity): ReserveDetailDto => ({
@@ -24,5 +24,16 @@ export const toReservePreview = (entity: ReserveEntity): ReservePreviewDto => ({
   updatedAt: DayJS.unix(entity.signdate).toDate(),
 });
 
+export const toReserveTelPreview = (entity: ReserveEntity): ReserveTelPreviewDto => ({
+  seq: entity.seq,
+  userName: entity.userName,
+  userTel: entity.userTel,
+  isFinished: entity.chk === '1',
+  createdAt: DayJS.unix(entity.signdate).toDate(),
+});
+
 export const toReservesPreview = (entities: ReserveEntity[]): ReservePreviewDto[] =>
   entities.map((e) => toReservePreview(e));
+
+export const toReservesTelPreview = (entities: ReserveEntity[]): ReserveTelPreviewDto[] =>
+  entities.map((e) => toReserveTelPreview(e));
