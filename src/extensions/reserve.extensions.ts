@@ -8,7 +8,7 @@ export const toReserveDetail = (entity: ReserveEntity): ReserveDetailDto => ({
   subject: entity.subject,
   contents: entity.contents,
   userName: entity.userName,
-  hits: entity.seq,
+  hits: entity.ref,
   isPublic: entity.forumId === 'reserve_open',
   updatedAt: DayJS.unix(entity.signdate).toDate(),
 });
