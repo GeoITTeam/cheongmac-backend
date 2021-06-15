@@ -120,6 +120,11 @@ export default class ReserveEntity {
   @Column({ type: 'int', default: 0 })
   signdate: number;
 
+  /**
+   * 답글이 달렸는지 or 전화상담이 완료되었는지 확인
+   * 0: 확인 전
+   * 1: 확인 완료
+   */
   @ApiProperty({ type: String, maxLength: 3 })
   @Column({ type: 'char', length: 3, default: '0', transformer: stringTransformer })
   chk: string;
