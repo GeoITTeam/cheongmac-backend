@@ -53,6 +53,18 @@ export default class ScheduleEventRepository {
     });
   }
 
+  public async findByMonthAndTypeAsync(date: Date, type: 0 | 1 | 2 | 3): Promise<ScheduleEventEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        type,
+        start: Between(
+          DayJS(date).startOf('months').format('YYYY-MM-DD HH:mm'),
+          DayJS(date).endOf('months').format('YYYY-MM-DD HH:mm'),
+        ),
+      },
+    });
+  }
+
   public async updateAsync(entity: ScheduleEventEntity): Promise<ScheduleEventEntity> {
     return await this.entityRepo.save(entity);
   }

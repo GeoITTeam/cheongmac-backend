@@ -10,7 +10,7 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateEventInput, DeleteEventInput, EventPreviewDto, UpdateEventDateInput, UpdateEventInput } from '../dtos';
 import { ScheduleEventEntity } from '../entities';
 import { toEventPreview, toEventsPreview } from '../extensions';
@@ -34,6 +34,18 @@ export default class SchedulesController {
   @ApiResponse({ status: HttpStatus.OK })
   async getEventsByMonthAsync(@Param('date') date: Date): Promise<EventPreviewDto[]> {
     const events = await this.eventRepo.findByMonthAsync(date);
+    return toEventsPreview(events);
+  }
+
+  @Get('events/by/month/:date/type/:type')
+  @ApiOperation({ summary: '특정 월과 Type의 이벤트 데이터 불러오기' })
+  @ApiParam({ name: 'type', enum: [0, 1, 2, 3] })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getEventsByMonthAndTypeAsync(
+    @Param('date') date: Date,
+    @Param('type') type: 0 | 1 | 2 | 3,
+  ): Promise<EventPreviewDto[]> {
+    const events = await this.eventRepo.findByMonthAndTypeAsync(date, type);
     return toEventsPreview(events);
   }
 
