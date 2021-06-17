@@ -11,9 +11,16 @@ import {
   Put,
 } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CreateEventInput, DeleteEventInput, EventPreviewDto, UpdateEventDateInput, UpdateEventInput } from '../dtos';
+import {
+  CreateEventInput,
+  DeleteEventInput,
+  EventPreviewDto,
+  EventsViewModel,
+  UpdateEventDateInput,
+  UpdateEventInput,
+} from '../dtos';
 import { ScheduleEventEntity } from '../entities';
-import { toEventPreview, toEventsPreview } from '../extensions';
+import { toEventPreview, toViewModel } from '../extensions';
 import { ScheduleEventRepository } from '../repositories';
 
 @Controller('Schedules')
@@ -22,19 +29,19 @@ export default class SchedulesController {
   constructor(private readonly eventRepo: ScheduleEventRepository) {}
 
   @Get('events/by/day/:date')
-  @ApiOperation({ summary: '특정 월의 이벤트 데이터 불러오기' })
+  @ApiOperation({ summary: '특정 일의 이벤트 데이터 불러오기' })
   @ApiResponse({ status: HttpStatus.OK })
-  async getEventsByDayAsync(@Param('date') date: Date): Promise<EventPreviewDto[]> {
+  async getEventsByDayAsync(@Param('date') date: Date): Promise<EventsViewModel<EventPreviewDto>> {
     const events = await this.eventRepo.findByDayAsync(date);
-    return toEventsPreview(events);
+    return toViewModel(events, events);
   }
 
   @Get('events/by/month/:date')
   @ApiOperation({ summary: '특정 월의 이벤트 데이터 불러오기' })
   @ApiResponse({ status: HttpStatus.OK })
-  async getEventsByMonthAsync(@Param('date') date: Date): Promise<EventPreviewDto[]> {
+  async getEventsByMonthAsync(@Param('date') date: Date): Promise<EventsViewModel<EventPreviewDto>> {
     const events = await this.eventRepo.findByMonthAsync(date);
-    return toEventsPreview(events);
+    return toViewModel(events, events);
   }
 
   @Get('events/by/month/:date/type/:type')
@@ -44,9 +51,10 @@ export default class SchedulesController {
   async getEventsByMonthAndTypeAsync(
     @Param('date') date: Date,
     @Param('type') type: 0 | 1 | 2 | 3,
-  ): Promise<EventPreviewDto[]> {
+  ): Promise<EventsViewModel<EventPreviewDto>> {
+    const eventsMonth = await this.eventRepo.findByMonthAsync(date);
     const events = await this.eventRepo.findByMonthAndTypeAsync(date, type);
-    return toEventsPreview(events);
+    return toViewModel(eventsMonth, events);
   }
 
   @Post('event')

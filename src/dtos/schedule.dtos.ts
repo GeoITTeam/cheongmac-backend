@@ -1,3 +1,4 @@
+import { IsNotEmpty } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class EventPreviewDto {
@@ -92,4 +93,40 @@ export class UpdateEventDateInput {
 
   @ApiProperty({ type: Boolean, nullable: true })
   allDay?: boolean;
+}
+
+export class EventsViewModel<T> {
+  @ApiProperty({ type: Number })
+  @IsNotEmpty()
+  totalMemoCount: number;
+
+  @ApiProperty({ type: Number })
+  @IsNotEmpty()
+  diagnosisMemoCount: number;
+
+  @ApiProperty({ type: Number })
+  @IsNotEmpty()
+  surgeryMemoCount: number;
+
+  @ApiProperty({ type: Number })
+  @IsNotEmpty()
+  breakMemoCount: number;
+
+  @ApiProperty({ type: Number })
+  @IsNotEmpty()
+  data: T[];
+
+  constructor(
+    totalMemoCount: number,
+    diagnosisMemoCount: number,
+    surgeryMemoCount: number,
+    breakMemoCount: number,
+    data: T[],
+  ) {
+    this.totalMemoCount = totalMemoCount;
+    this.diagnosisMemoCount = diagnosisMemoCount;
+    this.surgeryMemoCount = surgeryMemoCount;
+    this.breakMemoCount = breakMemoCount;
+    this.data = data;
+  }
 }
