@@ -13,7 +13,7 @@ import {
   Put,
   Query,
 } from '@nestjs/common';
-import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   BoardDetailDto,
   BoardPreviewDto,
@@ -133,6 +133,48 @@ export default class BoardsController {
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
     const [boards, totalItems] = await this.boardRepo.findNoticeAsync(pageIndex * pageSize, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
+  }
+
+  @Get('contains/subject/:query/type/:searchType')
+  @ApiOperation({ summary: 'subject 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiParam({ name: 'searchType', enum: ['story', 'review'] })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [BoardPreviewDto] })
+  async getBoardsContainSubjectAsync(
+    @Param('query') query: string,
+    @Param('searchType') searchType: 'story' | 'review',
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
+    const [boards, totalItems] = await this.boardRepo.findContainsBySubjectAsync(
+      query,
+      searchType,
+      pageIndex * pageSize,
+      pageSize,
+    );
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
+  }
+
+  @Get('contains/contents/:query/type/:searchType')
+  @ApiOperation({ summary: 'subject 컬럼 or contents 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiParam({ name: 'searchType', enum: ['story', 'review'] })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [BoardPreviewDto] })
+  async getBoardsContainContentsAsync(
+    @Param('query') query: string,
+    @Param('searchType') searchType: 'story' | 'review',
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
+    const [boards, totalItems] = await this.boardRepo.findContainsBySubjectAndContentsAsync(
+      query,
+      searchType,
+      pageIndex * pageSize,
+      pageSize,
+    );
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 

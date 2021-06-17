@@ -1,4 +1,4 @@
-import { In, Repository } from 'typeorm';
+import { FindOperator, In, Like, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { BoardEntity } from '../entities';
@@ -112,7 +112,47 @@ export default class BoardRepository {
     });
   }
 
+  public async findContainsBySubjectAsync(
+    query: string,
+    searchType: 'story' | 'review',
+    skip?: number,
+    take?: number,
+  ): Promise<[BoardEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        subject: Like(`%${query}%`),
+        forumId: this.getForumIdBySearchType(searchType),
+      },
+      skip,
+      take,
+    });
+  }
+
+  public async findContainsBySubjectAndContentsAsync(
+    query: string,
+    searchType: 'story' | 'review',
+    skip?: number,
+    take?: number,
+  ): Promise<[BoardEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: [
+        { subject: Like(`%${query}%`), forumId: this.getForumIdBySearchType(searchType) },
+        { contents: Like(`%${query}%`), forumId: this.getForumIdBySearchType(searchType) },
+      ],
+      skip,
+      take,
+    });
+  }
+
   public async updateAsync(entity: BoardEntity): Promise<BoardEntity> {
     return await this.entityRepo.save(entity);
+  }
+
+  private getForumIdBySearchType(searchType: 'story' | 'review'): string | FindOperator<string> {
+    if (searchType === 'review') {
+      return 'care_postscript';
+    }
+
+    return In(['contribution', 'media', 'news', 'notice']);
   }
 }
