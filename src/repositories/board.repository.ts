@@ -123,6 +123,9 @@ export default class BoardRepository {
         subject: Like(`%${query}%`),
         forumId: this.getForumIdBySearchType(searchType),
       },
+      order: {
+        signdate: 'DESC',
+      },
       skip,
       take,
     });
@@ -139,6 +142,9 @@ export default class BoardRepository {
         { subject: Like(`%${query}%`), forumId: this.getForumIdBySearchType(searchType) },
         { contents: Like(`%${query}%`), forumId: this.getForumIdBySearchType(searchType) },
       ],
+      order: {
+        signdate: 'DESC',
+      },
       skip,
       take,
     });
