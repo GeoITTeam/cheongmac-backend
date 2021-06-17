@@ -24,10 +24,16 @@ export default class PopupEntity {
   })
   ptype: PopupType;
 
+  /**
+   * summary: 팝업의 `내용` 이 들어가는 컬럼
+   */
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   title: string;
 
+  /**
+   * summary: 팝업의 `말머리` 가 들어가는 컬럼
+   */
   @ApiProperty({ type: String })
   @Column({ type: 'longtext', default: '', transformer: stringTransformer })
   contents: string;
@@ -88,8 +94,9 @@ export default class PopupEntity {
   @Column({ type: 'int', default: 0 })
   signdate: number;
 
-  constructor(title: string, imageUrl = '', attfileLink = '') {
+  constructor(title: string, imageUrl = '', attfileLink = '', subject = '') {
     this.title = title;
+    this.contents = subject;
     this.attfileLink = attfileLink;
     this.chkdisplay = '1';
     this.signdate = DayJS(new Date()).unix();
@@ -100,8 +107,9 @@ export default class PopupEntity {
     }
   }
 
-  updateInfo(title: string, imageUrl: string, attfileLink = ''): void {
+  updateInfo(title: string, imageUrl: string, attfileLink = '', subject = ''): void {
     this.title = title;
+    this.contents = subject;
     this.userfile = imageUrl && imageUrl !== '' ? getFileNameFromURL(imageUrl) : '';
     this.savedir = imageUrl && imageUrl !== '' ? getDirectoryFromURL(imageUrl) : '';
     this.attfileLink = attfileLink;

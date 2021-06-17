@@ -7,6 +7,9 @@ export class PopupDetailDto {
   @ApiProperty({ type: String, maxLength: 255 })
   title: string;
 
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  subject?: string;
+
   @ApiProperty({ type: String })
   imageUrl: string;
 
@@ -24,6 +27,9 @@ export class PopupPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   title: string;
 
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  subject?: string;
+
   @ApiProperty({ type: String })
   imageUrl: string;
 
@@ -40,6 +46,9 @@ export class PopupPreviewDto {
 export class CreatePopupInput {
   @ApiProperty({ type: String, maxLength: 255 })
   title: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  subject?: string;
 
   @ApiProperty({ type: String })
   imageUrl: string;
@@ -59,6 +68,9 @@ export class UpdatePopupInput {
 
   @ApiProperty({ type: String, maxLength: 255 })
   title: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  subject?: string;
 
   @ApiProperty({ type: String })
   imageUrl: string;

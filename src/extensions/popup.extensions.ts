@@ -5,6 +5,7 @@ import { PopupEntity } from '../entities';
 export const toPopupDetail = (entity: PopupEntity): PopupDetailDto => ({
   seq: entity.seq,
   title: entity.title,
+  subject: entity.contents !== '' ? entity.contents : undefined,
   imageUrl: `${entity.savedir}${entity.userfile}`,
   attfileLink: entity.attfileLink,
   isActive: entity.chkdisplay === '1',
@@ -13,6 +14,7 @@ export const toPopupDetail = (entity: PopupEntity): PopupDetailDto => ({
 export const toPopupPreview = (entity: PopupEntity): PopupPreviewDto => ({
   seq: entity.seq,
   title: entity.title,
+  subject: entity.contents !== '' ? entity.contents : undefined,
   imageUrl: `${entity.savedir}${entity.userfile}`,
   attfileLink: entity.attfileLink,
   isActive: entity.chkdisplay === '1',
