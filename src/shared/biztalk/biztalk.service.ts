@@ -46,7 +46,7 @@ export default class BiztalkService {
     }
 
     const data: BizAlimTalkInput = {
-      msgIdx: `alimTok_${DayJS(new Date()).unix()}`,
+      msgIdx: `alimTok_${DayJS(new Date()).valueOf()}`,
       countryCode: '82',
       recipient: to,
       senderKey: process.env.BIZTALK_SEND_KEY,

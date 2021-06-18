@@ -24,22 +24,28 @@ export class SentSMSPreviewDto {
   createdAt: Date;
 }
 
-export class SendAlimTalkInput {
-  @ApiProperty({ type: String, maxLength: 255 })
-  senderUsername: string;
+export class SendAlimTalk01Input {
+  @ApiProperty({ type: String })
+  @IsPhoneNumber('KR')
+  to: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  receiverUsername: string;
+  @ApiProperty({ type: Date })
+  reserveDate: Date;
+}
 
+export class SendAlimTalk02Input {
   @ApiProperty({ type: String })
   @IsPhoneNumber('KR')
   to: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  message: string;
+  patientName: string;
 
-  @ApiProperty({ type: String, maxLength: 3 })
-  templateCode: '01' | '02';
+  @ApiProperty({ type: String, maxLength: 255 })
+  treatment: string;
+
+  @ApiProperty({ type: Date })
+  reserveDate: Date;
 }
 
 export class AlimTalkReceiverData {

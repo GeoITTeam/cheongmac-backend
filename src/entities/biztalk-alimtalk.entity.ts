@@ -1,0 +1,52 @@
+import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { ApiProperty } from '@nestjs/swagger';
+import { stringTransformer } from '@/utils';
+
+@Entity('adm_biztok_alimtalk')
+export default class BizTalkAlimTalkEntity {
+  @ApiProperty({ type: Number })
+  @PrimaryGeneratedColumn()
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  code: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  name: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  type: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'text', default: '', transformer: stringTransformer })
+  content: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'text', default: '', transformer: stringTransformer })
+  highlight: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'text', default: '', transformer: stringTransformer })
+  btnAttach: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'text', default: '', transformer: stringTransformer })
+  btnSupple: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'text', default: '', transformer: stringTransformer })
+  etc: string;
+
+  constructor(code: '01' | '02', content: string, btnAttach: 'AL' | 'WL', btnSupple: string) {
+    this.code = code;
+    this.name = code === '01' ? '예약' : '예약안내';
+    this.type = '기본형';
+    this.content = content;
+    this.highlight = '선택안함';
+    this.btnAttach = btnAttach;
+    this.btnSupple = btnSupple;
+  }
+}

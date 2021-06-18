@@ -2,6 +2,7 @@ import FastifyCompress from 'fastify-compress';
 import FastifyHelmet from 'fastify-helmet';
 import FastifyMultipart from 'fastify-multipart';
 import FastifyRateLimiter from 'fastify-rate-limit';
+import { join } from 'path';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
@@ -27,6 +28,10 @@ async function bootstrap() {
     },
   });
   fAdapt.register(FastifyMultipart);
+  fAdapt.useStaticAssets({
+    root: join(__dirname, '..', 'client'),
+    prefix: '/public/',
+  });
 
   const app = await NestFactory.create<NestFastifyApplication>(AppModule, fAdapt);
   app.useGlobalPipes(new ValidationPipe());

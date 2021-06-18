@@ -1,3 +1,5 @@
+import DayJS from 'dayjs';
+import fs from 'fs';
 import {
   BadRequestException,
   Body,
@@ -15,7 +17,8 @@ import { ApiQuery, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   DeleteSentSMSInput,
   PaginatedItemsViewModel,
-  SendAlimTalkInput,
+  SendAlimTalk01Input,
+  SendAlimTalk02Input,
   SendSMSInput,
   SendMultipleSMSInput,
   SentSMSPreviewDto,
@@ -55,10 +58,10 @@ export default class NotificationsController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toSentSMSsPreview(data));
   }
 
-  @Post('alimTalk')
-  @ApiOperation({ summary: '비즈톡 카카오톡 알림톡 보내기' })
+  @Post('alimTalk/01')
+  @ApiOperation({ summary: '비즈톡 카카오톡 [예약] 알림톡 보내기' })
   @ApiResponse({ status: HttpStatus.OK })
-  async sendAlimTalkAsync(@Body() data: SendAlimTalkInput): Promise<string> {
+  async sendAlimTalk01Async(@Body() data: SendAlimTalk01Input): Promise<any> {
     if (!data) {
       throw new BadRequestException(
         'NotificationsController.sendAlimTalkAsync: 알림톡 전송 데이터를 찾을 수 없습니다.',
@@ -72,7 +75,45 @@ export default class NotificationsController {
       );
     }
 
-    const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, data.message, data.templateCode);
+    const date = DayJS(data.reserveDate).format('MMDDHH:mm');
+    const templateStr = fs.readFileSync('client/biz_template01.txt', { encoding: 'utf-8' });
+    const message = templateStr
+      .replace('#{월}', `${date.substring(0, 2)}월`)
+      .replace('#{일}', `${date.substring(2, 4)}일`)
+      .replace('#{시간}', ` ${date.substring(4)} `);
+
+    const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '01');
+
+    return resAlim.responseCode;
+  }
+
+  @Post('alimTalk/02')
+  @ApiOperation({ summary: '비즈톡 카카오톡 [예약안내] 알림톡 보내기' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async sendAlimTalk02Async(@Body() data: SendAlimTalk02Input): Promise<string> {
+    if (!data) {
+      throw new BadRequestException(
+        'NotificationsController.sendAlimTalkAsync: 알림톡 전송 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const resToken = await this.bizSvc.getTokenAsync();
+    if (!resToken.token) {
+      throw new UnauthorizedException(
+        'NotificationsController.sendAlimTalkAsync: 토큰을 생성하던 중 문제가 발생했습니다.',
+      );
+    }
+
+    const date = DayJS(data.reserveDate).format('MMDDHH:mm');
+    const templateStr = fs.readFileSync('client/biz_template01.txt', { encoding: 'utf-8' });
+    const message = templateStr
+      .replace('#{월}', `${date.substring(0, 2)}월`)
+      .replace('#{일}', `${date.substring(2, 4)}일`)
+      .replace('#{시간}', ` ${date.substring(4)}`)
+      .replace('#{환자명}', data.patientName)
+      .replace('#{진료내용}', data.treatment);
+
+    const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '02');
 
     return resAlim.responseCode;
   }
