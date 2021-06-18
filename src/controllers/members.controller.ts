@@ -112,15 +112,16 @@ export default class MembersController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
-  @Get('contains/hp/:query/type/:userType')
+  @Get('contains/hp/type/:userType')
   @ApiOperation({ summary: 'hp 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
   @ApiParam({ name: 'userType', enum: ['all', 'admin', 'withdrawal', 'user'] })
+  @ApiQuery({ name: 'query', type: String })
   @ApiQuery({ name: 'pageIndex', type: Number })
   @ApiQuery({ name: 'pageSize', type: Number })
   @ApiResponse({ status: HttpStatus.OK })
   async getMembersContainHPAsync(
-    @Param('query') query: string,
     @Param('userType') userType: 'all' | 'admin' | 'withdrawal' | 'user',
+    @Query('query') query: string,
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
@@ -133,15 +134,16 @@ export default class MembersController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
-  @Get('contains/id/:query/type/:userType')
+  @Get('contains/id/type/:userType')
   @ApiOperation({ summary: 'nid 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
   @ApiParam({ name: 'userType', enum: ['all', 'admin', 'withdrawal', 'user'] })
+  @ApiQuery({ name: 'query', type: String })
   @ApiQuery({ name: 'pageIndex', type: Number })
   @ApiQuery({ name: 'pageSize', type: Number })
   @ApiResponse({ status: HttpStatus.OK })
   async getMembersContainIdAsync(
-    @Param('query') query: string,
     @Param('userType') userType: 'all' | 'admin' | 'withdrawal' | 'user',
+    @Query('query') query: string,
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
@@ -154,15 +156,16 @@ export default class MembersController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
-  @Get('contains/name/:query/type/:userType')
+  @Get('contains/name/type/:userType')
   @ApiOperation({ summary: 'name 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
   @ApiParam({ name: 'userType', enum: ['all', 'admin', 'withdrawal', 'user'] })
+  @ApiQuery({ name: 'query', type: String })
   @ApiQuery({ name: 'pageIndex', type: Number })
   @ApiQuery({ name: 'pageSize', type: Number })
   @ApiResponse({ status: HttpStatus.OK, type: [MemberPreviewDto] })
   async getMembersContainNameAsync(
-    @Param('query') query: string,
     @Param('userType') userType: 'all' | 'admin' | 'withdrawal' | 'user',
+    @Query('query') query: string,
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
