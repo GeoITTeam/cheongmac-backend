@@ -58,10 +58,10 @@ export class ReserveTelPreviewDto {
   seq: number;
 
   @ApiProperty({ enum: [0, 1] })
-  category: 0 | 1;
+  category?: 0 | 1;
 
   @ApiProperty({ enum: [0, 1, 2, 3] })
-  subCategory: 1 | 2 | 3 | 4;
+  subCategory?: 1 | 2 | 3 | 4;
 
   @ApiProperty({ type: String, maxLength: 255 })
   userName: string;

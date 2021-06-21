@@ -27,9 +27,9 @@ export const toReservePreview = (entity: ReserveEntity): ReservePreviewDto => ({
 export const toReserveTelPreview = (entity: ReserveEntity): ReserveTelPreviewDto => ({
   seq: entity.seq,
   // @ts-ignore; Invalid type error
-  category: +entity.cate.substring(0, 1),
+  category: entity.cate !== '' ? +entity.cate.substring(0, 1) : undefined,
   // @ts-ignore; Invalid type error
-  subCategory: +entity.cate.substring(1, 2),
+  subCategory: entity.cate !== '' ? +entity.cate.substring(1, 2) : undefined,
   userName: entity.userName,
   userTel: entity.userTel,
   isFinished: entity.chk === '1',
