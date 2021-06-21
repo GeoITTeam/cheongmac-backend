@@ -14,6 +14,16 @@ export default class ReserveEntity {
   @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   uid: string;
 
+  /**
+   * 01: 진료문의 (하지정맥류 문의)
+   * 02: 진료문의 (혈관질환 문의)
+   * 03: 진료문의 (자궁질환 문의)
+   * 04: 진료문의 (기타 문의)
+   * 11: 비용문의 (하지정맥류 문의)
+   * 12: 비용문의 (혈관질환 문의)
+   * 13: 비용문의 (자궁질환 문의)
+   * 14: 비용문의 (기타 문의)
+   */
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   cate: string;
@@ -178,7 +188,15 @@ export default class ReserveEntity {
   @Column({ name: 'tmp_key', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   tmpKey: string;
 
-  constructor(subject: string, userName: string, contents: string, forumId: string, userTel = '', password = '') {
+  constructor(
+    subject: string,
+    userName: string,
+    contents: string,
+    forumId: string,
+    userTel = '',
+    password = '',
+    cate = '',
+  ) {
     this.uid = DayJS(new Date()).valueOf().toString();
     this.subject = subject;
     this.userName = userName;
@@ -188,6 +206,9 @@ export default class ReserveEntity {
     this.signdate = DayJS(new Date()).unix();
     if (password !== '') {
       this.passwd = CryptoJS.MD5(password).toString();
+    }
+    if (cate !== '') {
+      this.cate = cate;
     }
   }
 

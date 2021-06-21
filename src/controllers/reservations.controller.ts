@@ -148,6 +148,8 @@ export default class ReservationsController {
       '',
       'reserve_tel',
       data.userHP,
+      '',
+      `${data.category.toString()}${data.subCategory.toString()}`,
     );
     const newReserve = await this.reserveRepo.createAsync(newEntity);
     if (!newReserve) {
