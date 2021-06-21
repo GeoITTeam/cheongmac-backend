@@ -23,15 +23,17 @@ import {
   SendMultipleSMSInput,
   SentSMSPreviewDto,
 } from '../dtos';
-import { SMSSendEntity } from '../entities';
+import { BizTalkAlimTalkEntity, SMSSendEntity } from '../entities';
 import { toSentSMSsPreview } from '../extensions';
-import { SMSSendRepository } from '../repositories';
+import { BizTalkAlimTalkRepository, SMSSendRepository } from '../repositories';
 import { BiztalkService, Cafe24SMSService } from '../shared/services';
+import { getTemplate01Button, getTemplate02Button } from '../shared/biztalk/helpers';
 
 @Controller('Notifications')
 @ApiTags('Notifications')
 export default class NotificationsController {
   constructor(
+    private readonly alimRepo: BizTalkAlimTalkRepository,
     private readonly smsRepo: SMSSendRepository,
     private readonly bizSvc: BiztalkService,
     private readonly smsSvc: Cafe24SMSService,
@@ -83,6 +85,10 @@ export default class NotificationsController {
       .replace('#{시간}', ` ${date.substring(4)} `);
 
     const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '01');
+    if (resAlim.responseCode === '1000') {
+      const newEntity = new BizTalkAlimTalkEntity('01', message, getTemplate01Button().type);
+      await this.alimRepo.createAsync(newEntity);
+    }
 
     return resAlim.responseCode;
   }
@@ -114,6 +120,10 @@ export default class NotificationsController {
       .replace('#{진료내용}', data.treatment);
 
     const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '02');
+    if (resAlim.responseCode === '1000') {
+      const newEntity = new BizTalkAlimTalkEntity('02', message, getTemplate02Button().type);
+      await this.alimRepo.createAsync(newEntity);
+    }
 
     return resAlim.responseCode;
   }

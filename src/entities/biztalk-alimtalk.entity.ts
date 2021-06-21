@@ -40,7 +40,7 @@ export default class BizTalkAlimTalkEntity {
   @Column({ type: 'text', default: '', transformer: stringTransformer })
   etc: string;
 
-  constructor(code: '01' | '02', content: string, btnAttach: 'AL' | 'WL', btnSupple: string) {
+  constructor(code: '01' | '02', content: string, btnAttach: 'AL' | 'WL', btnSupple = '') {
     this.code = code;
     this.name = code === '01' ? '예약' : '예약안내';
     this.type = '기본형';
