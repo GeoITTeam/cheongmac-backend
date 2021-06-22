@@ -101,7 +101,7 @@ export default class NotificationsController {
 
     const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '01');
     if (resAlim.responseCode === '1000') {
-      const newEntity = new BizTalkAlimTalkEntity('01', message, getTemplate01Button().type);
+      const newEntity = new BizTalkAlimTalkEntity('01', message, getTemplate01Button().type, data.to);
       await this.alimRepo.createAsync(newEntity);
     }
 
@@ -136,7 +136,7 @@ export default class NotificationsController {
 
     const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '02');
     if (resAlim.responseCode === '1000') {
-      const newEntity = new BizTalkAlimTalkEntity('02', message, getTemplate02Button().type);
+      const newEntity = new BizTalkAlimTalkEntity('02', message, getTemplate02Button().type, data.to);
       await this.alimRepo.createAsync(newEntity);
     }
 

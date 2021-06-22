@@ -45,7 +45,11 @@ export default class BizTalkAlimTalkEntity {
   @Column({ type: 'int', default: 0 })
   signdate: number;
 
-  constructor(code: '01' | '02', content: string, btnAttach: 'AL' | 'WL', btnSupple = '') {
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  to: string;
+
+  constructor(code: '01' | '02', content: string, btnAttach: 'AL' | 'WL', to: string, btnSupple = '') {
     this.code = code;
     this.name = code === '01' ? '예약' : '예약안내';
     this.type = '기본형';
@@ -54,5 +58,6 @@ export default class BizTalkAlimTalkEntity {
     this.btnAttach = btnAttach;
     this.btnSupple = btnSupple;
     this.signdate = DayJS(new Date()).unix();
+    this.to = to;
   }
 }
