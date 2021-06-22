@@ -1,7 +1,7 @@
 import { AlimTalkButton } from './interfaces';
 
 export const getTemplate01Button = (): AlimTalkButton => ({
-  name: '예약',
+  name: '청맥병원 오시는길',
   type: 'AL',
   /* eslint-disable max-len */
   scheme_android:
@@ -16,7 +16,7 @@ export const getTemplate01Button = (): AlimTalkButton => ({
 });
 
 export const getTemplate02Button = (): AlimTalkButton => ({
-  name: '예약안내',
+  name: '청맥병원 홈페이지',
   type: 'WL',
   url_mobile: 'http://www.yeshazi.com/',
   url_pc: 'http://www.yeshazi.com/',
