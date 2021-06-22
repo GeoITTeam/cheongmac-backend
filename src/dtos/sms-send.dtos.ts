@@ -11,6 +11,9 @@ export class SentAlimTalkPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   content: string;
 
+  @ApiProperty({ type: String, maxLength: 255 })
+  to: string;
+
   @ApiProperty({ type: Date })
   createdAt: Date;
 }

@@ -7,6 +7,7 @@ export const toSentAlimTalkPreview = (entity: BizTalkAlimTalkEntity): SentAlimTa
   // @ts-ignore; Invalid type error
   code: entity.code,
   content: entity.content,
+  to: entity.to,
   createdAt: DayJS.unix(entity.signdate).toDate(),
 });
 
