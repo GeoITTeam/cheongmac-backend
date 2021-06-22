@@ -30,6 +30,16 @@ export default class BizTalkAlimTalkRepository {
     });
   }
 
+  public async findByDescAsync(skip?: number, take?: number): Promise<[BizTalkAlimTalkEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
+
   public async findPaginaedAsync(skip?: number, take?: number): Promise<[BizTalkAlimTalkEntity[], number]> {
     return await this.entityRepo.findAndCount({
       skip,

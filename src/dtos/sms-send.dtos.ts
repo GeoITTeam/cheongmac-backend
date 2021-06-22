@@ -1,6 +1,20 @@
 import { IsPhoneNumber } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
+export class SentAlimTalkPreviewDto {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  code: '01' | '02';
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  content: string;
+
+  @ApiProperty({ type: Date })
+  createdAt: Date;
+}
+
 export class SentSMSPreviewDto {
   @ApiProperty({ type: Number })
   seq: number;

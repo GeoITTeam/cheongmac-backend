@@ -1,6 +1,17 @@
 import DayJS from 'dayjs';
-import { SentSMSPreviewDto } from '../dtos';
-import { SMSSendEntity } from '../entities';
+import { SentAlimTalkPreviewDto, SentSMSPreviewDto } from '../dtos';
+import { BizTalkAlimTalkEntity, SMSSendEntity } from '../entities';
+
+export const toSentAlimTalkPreview = (entity: BizTalkAlimTalkEntity): SentAlimTalkPreviewDto => ({
+  seq: entity.seq,
+  // @ts-ignore; Invalid type error
+  code: entity.code,
+  content: entity.content,
+  createdAt: DayJS.unix(entity.signdate).toDate(),
+});
+
+export const toSentAlimTalksPreview = (entities: BizTalkAlimTalkEntity[]): SentAlimTalkPreviewDto[] =>
+  entities.map((e) => toSentAlimTalkPreview(e));
 
 export const toSentSMSPreview = (entity: SMSSendEntity): SentSMSPreviewDto => ({
   seq: entity.seq,

@@ -18,6 +18,7 @@ import {
   DeleteSentAlimTalkInput,
   DeleteSentSMSInput,
   PaginatedItemsViewModel,
+  SentAlimTalkPreviewDto,
   SendAlimTalk01Input,
   SendAlimTalk02Input,
   SendSMSInput,
@@ -25,7 +26,7 @@ import {
   SentSMSPreviewDto,
 } from '../dtos';
 import { BizTalkAlimTalkEntity, SMSSendEntity } from '../entities';
-import { toSentSMSsPreview } from '../extensions';
+import { toSentAlimTalksPreview, toSentSMSsPreview } from '../extensions';
 import { BizTalkAlimTalkRepository, SMSSendRepository } from '../repositories';
 import { BiztalkService, Cafe24SMSService } from '../shared/services';
 import { getTemplate01Button, getTemplate02Button } from '../shared/biztalk/helpers';
@@ -48,7 +49,6 @@ export default class NotificationsController {
     return toSentSMSsPreview(smses);
   }
 
-  /*
   @Get('alimTalk/pagination')
   @ApiOperation({ summary: 'Pagination 형태의 발송된 알림톡 데이터 불러오기' })
   @ApiQuery({ name: 'pageIndex', type: Number })
@@ -57,11 +57,10 @@ export default class NotificationsController {
   async getPaginatedAlimTalkAsync(
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
-  ): Promise<PaginatedItemsViewModel<SentSMSPreviewDto>> {
-    const [data, totalItems] = await this.smsRepo.findByDescAsync(pageIndex * pageSize, pageSize);
-    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toSentSMSsPreview(data));
+  ): Promise<PaginatedItemsViewModel<SentAlimTalkPreviewDto>> {
+    const [data, totalItems] = await this.alimRepo.findByDescAsync(pageIndex * pageSize, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toSentAlimTalksPreview(data));
   }
-  */
 
   @Get('sms/pagination')
   @ApiOperation({ summary: 'Pagination 형태의 발송된 SMS 데이터 불러오기' })

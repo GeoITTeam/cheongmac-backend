@@ -1,3 +1,4 @@
+import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import { stringTransformer } from '@/utils';
@@ -40,6 +41,10 @@ export default class BizTalkAlimTalkEntity {
   @Column({ type: 'text', default: '', transformer: stringTransformer })
   etc: string;
 
+  @ApiProperty({ type: Number })
+  @Column({ type: 'int', default: 0 })
+  signdate: number;
+
   constructor(code: '01' | '02', content: string, btnAttach: 'AL' | 'WL', btnSupple = '') {
     this.code = code;
     this.name = code === '01' ? '예약' : '예약안내';
@@ -48,5 +53,6 @@ export default class BizTalkAlimTalkEntity {
     this.highlight = '선택안함';
     this.btnAttach = btnAttach;
     this.btnSupple = btnSupple;
+    this.signdate = DayJS(new Date()).unix();
   }
 }
