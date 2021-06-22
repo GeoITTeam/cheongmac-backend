@@ -17,6 +17,7 @@ import {
   UploadController,
 } from './controllers';
 import {
+  BizTalkAlimTalkEntity,
   BoardDraftEntity,
   BoardEntity,
   CategoryEntity,
@@ -30,6 +31,7 @@ import {
   SMSSendEntity,
 } from './entities';
 import {
+  BizTalkAlimTalkRepository,
   BoardDraftRepository,
   BoardRepository,
   CategoryRepository,
@@ -58,6 +60,7 @@ const allControllers = [
   UploadController,
 ];
 const allEntities = [
+  BizTalkAlimTalkEntity,
   BoardDraftEntity,
   BoardEntity,
   CategoryEntity,
@@ -71,6 +74,7 @@ const allEntities = [
   SMSSendEntity,
 ];
 const allRepositories = [
+  BizTalkAlimTalkRepository,
   BoardDraftRepository,
   BoardRepository,
   CategoryRepository,

@@ -48,6 +48,21 @@ export default class NotificationsController {
     return toSentSMSsPreview(smses);
   }
 
+  /*
+  @Get('alimTalk/pagination')
+  @ApiOperation({ summary: 'Pagination 형태의 발송된 알림톡 데이터 불러오기' })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getPaginatedAlimTalkAsync(
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<SentSMSPreviewDto>> {
+    const [data, totalItems] = await this.smsRepo.findByDescAsync(pageIndex * pageSize, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toSentSMSsPreview(data));
+  }
+  */
+
   @Get('sms/pagination')
   @ApiOperation({ summary: 'Pagination 형태의 발송된 SMS 데이터 불러오기' })
   @ApiQuery({ name: 'pageIndex', type: Number })
