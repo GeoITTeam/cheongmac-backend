@@ -112,6 +112,11 @@ export class SendMultipleSMSInput {
   reserveDate?: Date;
 }
 
+export class DeleteSentAlimTalkInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+}
+
 export class DeleteSentSMSInput {
   @ApiProperty({ type: Number })
   seq: number;

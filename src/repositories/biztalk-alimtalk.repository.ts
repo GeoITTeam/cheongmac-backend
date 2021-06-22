@@ -22,6 +22,14 @@ export default class BizTalkAlimTalkRepository {
     await this.entityRepo.delete(entity);
   }
 
+  public async findBySeqAsync(seq: number): Promise<BizTalkAlimTalkEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        seq,
+      },
+    });
+  }
+
   public async findPaginaedAsync(skip?: number, take?: number): Promise<[BizTalkAlimTalkEntity[], number]> {
     return await this.entityRepo.findAndCount({
       skip,

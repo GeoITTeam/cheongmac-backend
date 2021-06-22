@@ -15,6 +15,7 @@ import {
 } from '@nestjs/common';
 import { ApiQuery, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
+  DeleteSentAlimTalkInput,
   DeleteSentSMSInput,
   PaginatedItemsViewModel,
   SendAlimTalk01Input,
@@ -186,6 +187,24 @@ export default class NotificationsController {
     }
 
     return totalRemainingCount;
+  }
+
+  @Delete('alimTalk')
+  @ApiOperation({ summary: '발송된 비즈톡 알림톡 정보삭제' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 발송정보가 삭제되었습니다.' })
+  async deleteAlimTalkAsync(@Body() data: DeleteSentAlimTalkInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException('NotificationsController.deleteAlimTalkAsync: 알림톡 데이터를 찾을 수 없습니다.');
+    }
+
+    const sent = await this.alimRepo.findBySeqAsync(data.seq);
+    if (!sent) {
+      throw new NotFoundException('NotificationsController.deleteAlimTalkAsync: 해당 발송정보를 찾을 수 없습니다.');
+    }
+
+    await this.alimRepo.deleteByEntityAsync(sent);
+
+    return true;
   }
 
   @Delete('sms')
