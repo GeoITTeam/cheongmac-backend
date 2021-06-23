@@ -126,7 +126,7 @@ export default class NotificationsController {
     }
 
     const date = DayJS(data.reserveDate).format('MMDDHH:mm');
-    const templateStr = fs.readFileSync('client/biz_template01.txt', { encoding: 'utf-8' });
+    const templateStr = fs.readFileSync('client/biz_template02.txt', { encoding: 'utf-8' });
     const message = templateStr
       .replace('#{월}', `${date.substring(0, 2)}월`)
       .replace('#{일}', `${date.substring(2, 4)}일`)
