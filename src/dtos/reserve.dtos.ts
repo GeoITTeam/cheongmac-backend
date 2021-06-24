@@ -17,6 +17,9 @@ export class ReserveDetailDto {
   @ApiProperty({ type: String, maxLength: 255 })
   userName: string;
 
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  userTel?: string;
+
   @ApiProperty({ type: Number })
   hits: number;
 
