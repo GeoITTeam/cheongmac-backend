@@ -178,8 +178,8 @@ export default class BoardEntity {
   thread: string;
 
   @ApiProperty({ type: String, maxLength: 3, default: '' })
-  @Column({ type: 'char', length: 3, default: '', transformer: stringTransformer })
-  chksecert: string;
+  @Column({ name: 'chknew', type: 'char', length: 3, default: '', transformer: stringTransformer })
+  chkNew: string;
 
   @ApiProperty({ type: String, maxLength: 3, default: '' })
   @Column({ type: 'char', length: 3, default: '', transformer: stringTransformer })
@@ -208,6 +208,22 @@ export default class BoardEntity {
   @ApiProperty({ type: String, maxLength: 255, default: '' })
   @Column({ name: 'prev_user_code', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   prevUserCode: string;
+
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'main_img_dir', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  mainImgDir: string;
+
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'main_img_filename', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  mainImgFilename: string;
+
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'main_avi_dir', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  mainAviDir: string;
+
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'main_avi_filename', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  mainAviFilename: string;
 
   constructor(
     forumId: string,

@@ -98,35 +98,41 @@ export class UpdateEventDateInput {
 export class EventsViewModel<T> {
   @ApiProperty({ type: Number })
   @IsNotEmpty()
+  totalCount: number;
+
+  @ApiProperty({ type: Number })
+  @IsNotEmpty()
   totalMemoCount: number;
 
   @ApiProperty({ type: Number })
   @IsNotEmpty()
-  diagnosisMemoCount: number;
+  totalForeignCount: number;
 
   @ApiProperty({ type: Number })
   @IsNotEmpty()
-  surgeryMemoCount: number;
+  totalSurgeryCount: number;
 
   @ApiProperty({ type: Number })
   @IsNotEmpty()
-  breakMemoCount: number;
+  totalBreakCount: number;
 
   @ApiProperty({ type: Number })
   @IsNotEmpty()
   data: T[];
 
   constructor(
+    totalCount: number,
     totalMemoCount: number,
-    diagnosisMemoCount: number,
-    surgeryMemoCount: number,
-    breakMemoCount: number,
+    totalForeignCount: number,
+    totalSurgeryCount: number,
+    totalBreakCount: number,
     data: T[],
   ) {
+    this.totalCount = totalCount;
     this.totalMemoCount = totalMemoCount;
-    this.diagnosisMemoCount = diagnosisMemoCount;
-    this.surgeryMemoCount = surgeryMemoCount;
-    this.breakMemoCount = breakMemoCount;
+    this.totalForeignCount = totalForeignCount;
+    this.totalSurgeryCount = totalSurgeryCount;
+    this.totalBreakCount = totalBreakCount;
     this.data = data;
   }
 }

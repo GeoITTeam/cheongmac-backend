@@ -21,16 +21,18 @@ export const toViewModel = (
 ): EventsViewModel<EventPreviewDto> => {
   // MARK: API 호출 시 항상 Total Count 를 계산해야 함
   // Caching 등 최적화 작업 필요
+  const totalCount = eventsMonth.length;
   const totalMemoCount = eventsMonth.filter((event) => event.type === 0).length;
-  const diagnosisMemoCount = eventsMonth.filter((event) => event.type === 1).length;
-  const surgeryMemoCount = eventsMonth.filter((event) => event.type === 2).length;
-  const breakMemoCount = eventsMonth.filter((event) => event.type === 3).length;
+  const totalForeignCount = eventsMonth.filter((event) => event.type === 1).length;
+  const totalSurgerCount = eventsMonth.filter((event) => event.type === 2).length;
+  const totalBreakMemoCount = eventsMonth.filter((event) => event.type === 3).length;
 
   return new EventsViewModel(
+    totalCount,
     totalMemoCount,
-    diagnosisMemoCount,
-    surgeryMemoCount,
-    breakMemoCount,
+    totalForeignCount,
+    totalSurgerCount,
+    totalBreakMemoCount,
     toEventsPreview(events),
   );
 };
