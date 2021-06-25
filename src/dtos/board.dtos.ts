@@ -22,6 +22,9 @@ export class BoardDetailDto {
   @ApiProperty({ type: Number })
   ref: number;
 
+  @ApiProperty({ type: Boolean })
+  isNew: boolean;
+
   @ApiProperty({ type: String, nullable: true })
   atthacmentUrl1?: string;
 
@@ -65,6 +68,9 @@ export class BoardPreviewDto {
 
   @ApiProperty({ type: Number })
   ref: number;
+
+  @ApiProperty({ type: Boolean })
+  isNew: boolean;
 
   @ApiProperty({ type: Date })
   createdAt: Date;

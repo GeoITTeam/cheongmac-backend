@@ -10,6 +10,7 @@ export const toBoardDetail = (entity: BoardEntity): BoardDetailDto => ({
   contents: entity.contents,
   thumbnailUrl: `${entity.savedir}${entity.attfilename}`,
   ref: entity.ref,
+  isNew: entity.chkNew === '1',
   atthacmentUrl1: `${entity.savedir1}${entity.attfilename1}`,
   atthacmentName1: entity.userfile1,
   atthacmentUrl2: `${entity.savedir2}${entity.attfilename2}`,
@@ -27,6 +28,7 @@ export const toBoardPreview = (entity: BoardEntity): BoardPreviewDto => ({
   subject: entity.subject,
   thumbnailUrl: `${entity.savedir}${entity.attfilename}`,
   ref: entity.ref,
+  isNew: entity.chkNew === '1',
   createdAt: DayJS.unix(entity.signdate).toDate(),
   updatedAt: DayJS.unix(entity.uptodate).toDate(),
 });

@@ -244,6 +244,7 @@ export default class BoardEntity {
     this.name = name;
     this.subject = subject;
     this.contents = contents;
+    this.chkNew = '1';
     this.signdate = DayJS(new Date()).unix();
     this.uptodate = DayJS(new Date()).unix();
 
