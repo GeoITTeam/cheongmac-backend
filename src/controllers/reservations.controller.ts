@@ -129,7 +129,7 @@ export default class ReservationsController {
     const newReserve = await this.reserveRepo.createAsync(newEntity);
 
     await this.sendReserveAlarmAsync(data.userName);
-    await this.pusherSvc.sendCounselOnlineAsync(newReserve.seq, data.userName);
+    await this.pusherSvc.sendCounselOnlineAsync(newReserve.uid, data.userName);
 
     return toReserveDetail(newReserve);
   }
@@ -159,7 +159,7 @@ export default class ReservationsController {
     }
 
     await this.sendConfirmMessageAsync(data.userName, data.userHP);
-    await this.pusherSvc.sendCounselTelAsync(newReserve.seq, data.userName);
+    await this.pusherSvc.sendCounselTelAsync(data.userName);
 
     return true;
   }

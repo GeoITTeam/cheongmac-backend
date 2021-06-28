@@ -25,22 +25,21 @@ export default class PusherService {
     });
   }
 
-  async sendCounselOnlineAsync(seq: number, userName: string): Promise<Response> {
+  async sendCounselOnlineAsync(uid: string, userName: string): Promise<Response> {
     if (!process.env.PUSHER_CHEONGMAC) {
       throw new NotFoundException('PusherService: API Key not found');
     }
     return this.pusher.trigger(process.env.PUSHER_CHEONGMAC, EventTypes.COUNSEL_ONLINE, {
-      seq,
+      uid,
       message: `'${userName}' 님께서 온라인 상담을 신청하셨습니다.`,
     });
   }
 
-  async sendCounselTelAsync(seq: number, userName: string): Promise<Response> {
+  async sendCounselTelAsync(userName: string): Promise<Response> {
     if (!process.env.PUSHER_CHEONGMAC) {
       throw new NotFoundException('PusherService: API Key not found');
     }
     return this.pusher.trigger(process.env.PUSHER_CHEONGMAC, EventTypes.COUNSEL_ONLINE, {
-      seq,
       message: `'${userName}' 님께서 전화 상담을 신청하셨습니다.`,
     });
   }
