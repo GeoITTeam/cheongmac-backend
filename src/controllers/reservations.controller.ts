@@ -28,7 +28,7 @@ import {
 import { ReserveEntity, SMSSendEntity } from '../entities';
 import { toReserveDetail, toReservesPreview, toReservesTelPreview } from '../extensions';
 import { ReserveRepository, SetCompnayRepository, SMSSendRepository } from '../repositories';
-import { Cafe24SMSService } from '../shared/services';
+import { Cafe24SMSService, PusherService } from '../shared/services';
 import { getDayType, getNeedReserve, getReserveDateByOnlineReservation } from '../utils';
 
 DayJS.extend(Timezonelugin);
@@ -42,6 +42,7 @@ export default class ReservationsController {
     private readonly reserveRepo: ReserveRepository,
     private readonly smsRepo: SMSSendRepository,
     private readonly smsSvc: Cafe24SMSService,
+    private readonly pusherSvc: PusherService,
   ) {}
 
   @Get('')
@@ -128,6 +129,7 @@ export default class ReservationsController {
     const newReserve = await this.reserveRepo.createAsync(newEntity);
 
     await this.sendReserveAlarmAsync(data.userName);
+    await this.pusherSvc.sendCounselOnlineAsync(newReserve.seq, data.userName);
 
     return toReserveDetail(newReserve);
   }
@@ -157,6 +159,7 @@ export default class ReservationsController {
     }
 
     await this.sendConfirmMessageAsync(data.userName, data.userHP);
+    await this.pusherSvc.sendCounselTelAsync(newReserve.seq, data.userName);
 
     return true;
   }

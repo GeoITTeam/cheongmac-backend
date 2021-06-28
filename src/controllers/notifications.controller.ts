@@ -28,7 +28,7 @@ import {
 import { BizTalkAlimTalkEntity, SMSSendEntity } from '../entities';
 import { toSentAlimTalksPreview, toSentSMSsPreview } from '../extensions';
 import { BizTalkAlimTalkRepository, SMSSendRepository } from '../repositories';
-import { BiztalkService, Cafe24SMSService } from '../shared/services';
+import { BiztalkService, Cafe24SMSService, PusherService } from '../shared/services';
 import { getTemplate01Button, getTemplate02Button } from '../shared/biztalk/helpers';
 
 @Controller('Notifications')
@@ -39,6 +39,7 @@ export default class NotificationsController {
     private readonly smsRepo: SMSSendRepository,
     private readonly bizSvc: BiztalkService,
     private readonly smsSvc: Cafe24SMSService,
+    private readonly pusherSvc: PusherService,
   ) {}
 
   @Get('sms')
@@ -141,6 +142,24 @@ export default class NotificationsController {
     }
 
     return resAlim.responseCode;
+  }
+
+  @Post('push/counsel/online')
+  @ApiOperation({ summary: '온라인상담 Push Notifications 테스트' })
+  @ApiResponse({ status: HttpStatus.OK, type: Number, description: 'Push 알림이 성공적으로 발송되었습니다.' })
+  async sendPushOnlineAsync(): Promise<boolean> {
+    const res = await this.pusherSvc.sendCounselOnlineAsync(0, '테스트');
+
+    return res.ok;
+  }
+
+  @Post('push/counsel/tel')
+  @ApiOperation({ summary: '전화상담 Push Notifications 테스트' })
+  @ApiResponse({ status: HttpStatus.OK, type: Number, description: 'Push 알림이 성공적으로 발송되었습니다.' })
+  async sendPushTelAsync(): Promise<boolean> {
+    const res = await this.pusherSvc.sendCounselTelAsync(0, '테스트');
+
+    return res.ok;
   }
 
   @Post('sms')
