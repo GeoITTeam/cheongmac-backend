@@ -1,3 +1,4 @@
+export { default as AlertEntity } from './alert.entity';
 export { default as BizTalkAlimTalkEntity } from './biztalk-alimtalk.entity';
 export { default as BoardDraftEntity } from './board-draft.entity';
 export { default as BoardEntity } from './board.entity';

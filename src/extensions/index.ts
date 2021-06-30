@@ -1,3 +1,4 @@
+export * from './alert.extensions';
 export * from './board.extensions';
 export * from './category.extensions';
 export * from './draft.extensions';

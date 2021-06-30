@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import {
+  AlertsController,
   BoardsController,
   CategoriesController,
   CompaniesController,
@@ -17,6 +18,7 @@ import {
   UploadController,
 } from './controllers';
 import {
+  AlertEntity,
   BizTalkAlimTalkEntity,
   BoardDraftEntity,
   BoardEntity,
@@ -31,6 +33,7 @@ import {
   SMSSendEntity,
 } from './entities';
 import {
+  AlertRepository,
   BizTalkAlimTalkRepository,
   BoardDraftRepository,
   BoardRepository,
@@ -47,6 +50,7 @@ import {
 import SharedModule from './shared/shared.module';
 
 const allControllers = [
+  AlertsController,
   BoardsController,
   CategoriesController,
   CompaniesController,
@@ -60,6 +64,7 @@ const allControllers = [
   UploadController,
 ];
 const allEntities = [
+  AlertEntity,
   BizTalkAlimTalkEntity,
   BoardDraftEntity,
   BoardEntity,
@@ -74,6 +79,7 @@ const allEntities = [
   SMSSendEntity,
 ];
 const allRepositories = [
+  AlertRepository,
   BizTalkAlimTalkRepository,
   BoardDraftRepository,
   BoardRepository,
