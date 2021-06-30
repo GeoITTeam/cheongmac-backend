@@ -25,9 +25,9 @@ import {
   ReserveTelPreviewDto,
   UpdateReserveCheckStateInput,
 } from '../dtos';
-import { ReserveEntity, SMSSendEntity } from '../entities';
+import { AlertEntity, ReserveEntity, SMSSendEntity } from '../entities';
 import { toReserveDetail, toReservesPreview, toReservesTelPreview } from '../extensions';
-import { ReserveRepository, SetCompnayRepository, SMSSendRepository } from '../repositories';
+import { AlertRepository, ReserveRepository, SetCompnayRepository, SMSSendRepository } from '../repositories';
 import { Cafe24SMSService, PusherService } from '../shared/services';
 import { getDayType, getNeedReserve, getReserveDateByOnlineReservation } from '../utils';
 
@@ -38,6 +38,7 @@ DayJS.extend(UTCPlugin);
 @ApiTags('Reservations')
 export default class ReservationsController {
   constructor(
+    private readonly alertRepo: AlertRepository,
     private readonly companyRepo: SetCompnayRepository,
     private readonly reserveRepo: ReserveRepository,
     private readonly smsRepo: SMSSendRepository,
@@ -129,7 +130,7 @@ export default class ReservationsController {
     const newReserve = await this.reserveRepo.createAsync(newEntity);
 
     await this.sendReserveAlarmAsync(data.userName);
-    await this.pusherSvc.sendCounselOnlineAsync(newReserve.uid, data.userName);
+    await this.sendPushOnlineAsync(newReserve.uid, data.userName);
 
     return toReserveDetail(newReserve);
   }
@@ -159,7 +160,7 @@ export default class ReservationsController {
     }
 
     await this.sendConfirmMessageAsync(data.userName, data.userHP);
-    await this.pusherSvc.sendCounselTelAsync(data.userName);
+    await this.sendPushTelAsync(data.userName);
 
     return true;
   }
@@ -246,5 +247,19 @@ export default class ReservationsController {
       const newEntity = new SMSSendEntity('전화상담발송', userName, userHP, process.env.CAFE24_SMS_FROM ?? '', msg);
       await this.smsRepo.createAsync(newEntity);
     }
+  }
+
+  private async sendPushOnlineAsync(uid: string, userName: string): Promise<void> {
+    await this.pusherSvc.sendCounselOnlineAsync(uid, userName);
+
+    const newAlert = new AlertEntity(0, userName);
+    await this.alertRepo.createAsync(newAlert);
+  }
+
+  private async sendPushTelAsync(userName: string): Promise<void> {
+    await this.pusherSvc.sendCounselTelAsync(userName);
+
+    const newAlert = new AlertEntity(1, userName);
+    await this.alertRepo.createAsync(newAlert);
   }
 }
