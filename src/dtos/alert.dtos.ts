@@ -10,6 +10,9 @@ export class AlertPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   userName: string;
 
+  @ApiProperty({ type: String, maxLength: 255 })
+  link: string;
+
   @ApiProperty({ type: Boolean })
   isChecked: boolean;
 

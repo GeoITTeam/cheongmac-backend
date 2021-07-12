@@ -7,6 +7,7 @@ export const toAlertPreview = (entity: AlertEntity): AlertPreviewDto => ({
   // @ts-ignore; Invalid type error
   type: entity.type,
   userName: entity.userName,
+  link: entity.link,
   isChecked: entity.isChecked === 1,
   createdAt: DayJS.unix(entity.signdate).toDate(),
 });
