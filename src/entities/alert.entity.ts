@@ -22,6 +22,16 @@ export default class AlertEntity {
   userName: string;
 
   /**
+   * 클릭 시 이동될 링크정보
+   * Type 에 따라 link 값은 달라짐
+   * 0: uid
+   * 1: uid
+   */
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  link: string;
+
+  /**
    * 0: 확인 전
    * 1: 확인 후
    */
@@ -37,9 +47,10 @@ export default class AlertEntity {
   @Column({ type: 'int', default: 0 })
   uptodate: number;
 
-  constructor(type: 0 | 1, userName: string, isChecked = 0) {
+  constructor(type: 0 | 1, userName: string, link = '', isChecked = 0) {
     this.type = type;
     this.userName = userName;
+    this.link = link;
     this.isChecked = isChecked;
     this.signdate = DayJS(new Date()).unix();
     this.uptodate = DayJS(new Date()).unix();

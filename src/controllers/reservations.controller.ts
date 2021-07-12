@@ -160,7 +160,7 @@ export default class ReservationsController {
     }
 
     await this.sendConfirmMessageAsync(data.userName, data.userHP);
-    await this.sendPushTelAsync(data.userName);
+    await this.sendPushTelAsync(newReserve.uid, data.userName);
 
     return true;
   }
@@ -252,14 +252,14 @@ export default class ReservationsController {
   private async sendPushOnlineAsync(uid: string, userName: string): Promise<void> {
     await this.pusherSvc.sendCounselOnlineAsync(uid, userName);
 
-    const newAlert = new AlertEntity(0, userName);
+    const newAlert = new AlertEntity(0, userName, uid);
     await this.alertRepo.createAsync(newAlert);
   }
 
-  private async sendPushTelAsync(userName: string): Promise<void> {
-    await this.pusherSvc.sendCounselTelAsync(userName);
+  private async sendPushTelAsync(uid: string, userName: string): Promise<void> {
+    await this.pusherSvc.sendCounselTelAsync(uid, userName);
 
-    const newAlert = new AlertEntity(1, userName);
+    const newAlert = new AlertEntity(1, userName, uid);
     await this.alertRepo.createAsync(newAlert);
   }
 }

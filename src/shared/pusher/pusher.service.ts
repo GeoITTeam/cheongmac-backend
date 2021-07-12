@@ -35,11 +35,12 @@ export default class PusherService {
     });
   }
 
-  async sendCounselTelAsync(userName: string): Promise<Response> {
+  async sendCounselTelAsync(uid: string, userName: string): Promise<Response> {
     if (!process.env.PUSHER_CHEONGMAC) {
       throw new NotFoundException('PusherService: API Key not found');
     }
     return this.pusher.trigger(process.env.PUSHER_CHEONGMAC, EventTypes.COUNSEL_ONLINE, {
+      uid,
       message: `'${userName}' 님께서 전화 상담을 신청하셨습니다.`,
     });
   }
