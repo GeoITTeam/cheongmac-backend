@@ -28,6 +28,8 @@ export default class ScheduleEventEntity {
    * 4: 김대중
    * 5: 홍신호
    * 6: 배병호
+   * 7: CT
+   * 8: 초음파
    */
   @ApiProperty({ type: Number, default: 0 })
   @Column({ type: 'tinyint', default: 0 })
@@ -63,7 +65,7 @@ export default class ScheduleEventEntity {
 
   constructor(
     type: 0 | 1 | 2 | 3,
-    category: 0 | 1 | 2 | 3 | 4 | 5 | 6,
+    category: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8,
     title: string,
     start: Date,
     end: Date,
@@ -83,7 +85,7 @@ export default class ScheduleEventEntity {
 
   updateInfo(
     type: 0 | 1 | 2 | 3,
-    category: 0 | 1 | 2 | 3 | 4 | 5 | 6,
+    category: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8,
     title: string,
     start: Date,
     end: Date,
