@@ -37,9 +37,6 @@ export class CompanyDetailDto {
   @ApiProperty({ type: String, maxLength: 255 })
   @IsPhoneNumber('KR')
   chargeTel: string;
-
-  @ApiProperty({ type: [String] })
-  receiverTelline: string[];
 }
 
 export class UpdateCompanyInput {
@@ -78,7 +75,4 @@ export class UpdateCompanyInput {
   @ApiProperty({ type: String, maxLength: 255 })
   @IsPhoneNumber('KR')
   chargeTel: string;
-
-  @ApiProperty({ type: [String] })
-  receiverTelline: string[];
 }

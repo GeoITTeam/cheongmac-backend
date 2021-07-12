@@ -15,6 +15,7 @@ import {
   PopupsController,
   ReservationsController,
   SchedulesController,
+  TelLinesController,
   UploadController,
 } from './controllers';
 import {
@@ -31,6 +32,7 @@ import {
   ScheduleEventEntity,
   SetCompnayEntity,
   SMSSendEntity,
+  TelLineEntity,
 } from './entities';
 import {
   AlertRepository,
@@ -46,6 +48,7 @@ import {
   ScheduleEventRepository,
   SetCompnayRepository,
   SMSSendRepository,
+  TelLineRepository,
 } from './repositories';
 import SharedModule from './shared/shared.module';
 
@@ -61,6 +64,7 @@ const allControllers = [
   PopupsController,
   ReservationsController,
   SchedulesController,
+  TelLinesController,
   UploadController,
 ];
 const allEntities = [
@@ -77,6 +81,7 @@ const allEntities = [
   ScheduleEventEntity,
   SetCompnayEntity,
   SMSSendEntity,
+  TelLineEntity,
 ];
 const allRepositories = [
   AlertRepository,
@@ -92,6 +97,7 @@ const allRepositories = [
   ScheduleEventRepository,
   SetCompnayRepository,
   SMSSendRepository,
+  TelLineRepository,
 ];
 
 @Module({

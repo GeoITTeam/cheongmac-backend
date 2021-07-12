@@ -27,9 +27,9 @@ import {
 } from '../dtos';
 import { AlertEntity, ReserveEntity, SMSSendEntity } from '../entities';
 import { toReserveDetail, toReservesPreview, toReservesTelPreview } from '../extensions';
-import { AlertRepository, ReserveRepository, SetCompnayRepository, SMSSendRepository } from '../repositories';
+import { AlertRepository, ReserveRepository, SMSSendRepository, TelLineRepository } from '../repositories';
 import { Cafe24SMSService, PusherService } from '../shared/services';
-import { getDayType, getNeedReserve, getReserveDateByOnlineReservation } from '../utils';
+import { getDayType, getNeedReserve, getReserveDate } from '../utils';
 
 DayJS.extend(Timezonelugin);
 DayJS.extend(UTCPlugin);
@@ -39,9 +39,9 @@ DayJS.extend(UTCPlugin);
 export default class ReservationsController {
   constructor(
     private readonly alertRepo: AlertRepository,
-    private readonly companyRepo: SetCompnayRepository,
     private readonly reserveRepo: ReserveRepository,
     private readonly smsRepo: SMSSendRepository,
+    private readonly telRepo: TelLineRepository,
     private readonly smsSvc: Cafe24SMSService,
     private readonly pusherSvc: PusherService,
   ) {}
@@ -159,6 +159,7 @@ export default class ReservationsController {
       return false;
     }
 
+    await this.sendTelReserveAlarmAsync(data.userName);
     await this.sendConfirmMessageAsync(data.userName, data.userHP);
     await this.sendPushTelAsync(newReserve.uid, data.userName);
 
@@ -217,8 +218,8 @@ export default class ReservationsController {
    * 일요일: 전체 브레이크
    */
   private async sendReserveAlarmAsync(userName: string): Promise<void> {
-    const company = await this.companyRepo.findFirstAsync();
-    if (!company || company.chargeTelline.length === 0) {
+    const lines = await this.telRepo.findByOnlineAsync();
+    if (lines.length === 0) {
       return;
     }
 
@@ -228,13 +229,51 @@ export default class ReservationsController {
     const dayType = getDayType(currentKoreaDay);
 
     const needReserve = getNeedReserve(currentKoreaHour, dayType);
-    const reserveDate = getReserveDateByOnlineReservation(currentKoreaHour, dayType);
+    const reserveDate = getReserveDate(currentKoreaHour, dayType);
 
-    for await (const toHP of company.chargeTelline.split(',')) {
+    for await (const toHP of lines) {
       const msg = `${userName}님께서 온라인상담을 신청하셨습니다.`;
-      const remainingCount = await this.smsSvc.sendSMSAsync(toHP, msg, needReserve ? new Date(reserveDate) : undefined);
+      const remainingCount = await this.smsSvc.sendSMSAsync(
+        toHP.tel,
+        msg,
+        needReserve ? new Date(reserveDate) : undefined,
+      );
       if (remainingCount) {
-        const newEntity = new SMSSendEntity('온라인상담발송', userName, toHP, process.env.CAFE24_SMS_FROM ?? '', msg);
+        const newEntity = new SMSSendEntity(
+          '온라인상담발송',
+          userName,
+          toHP.tel,
+          process.env.CAFE24_SMS_FROM ?? '',
+          msg,
+        );
+        await this.smsRepo.createAsync(newEntity);
+      }
+    }
+  }
+
+  private async sendTelReserveAlarmAsync(userName: string): Promise<void> {
+    const lines = await this.telRepo.findByTelAsync();
+    if (lines.length === 0) {
+      return;
+    }
+
+    const currentKoreaDate = DayJS().tz('Asia/Seoul');
+    const currentKoreaHour = currentKoreaDate.hour();
+    const currentKoreaDay = currentKoreaDate.day();
+    const dayType = getDayType(currentKoreaDay);
+
+    const needReserve = getNeedReserve(currentKoreaHour, dayType);
+    const reserveDate = getReserveDate(currentKoreaHour, dayType);
+
+    for await (const toHP of lines) {
+      const msg = `${userName}님께서 전화상담을 신청하셨습니다.`;
+      const remainingCount = await this.smsSvc.sendSMSAsync(
+        toHP.tel,
+        msg,
+        needReserve ? new Date(reserveDate) : undefined,
+      );
+      if (remainingCount) {
+        const newEntity = new SMSSendEntity('전화상담발송', userName, toHP.tel, process.env.CAFE24_SMS_FROM ?? '', msg);
         await this.smsRepo.createAsync(newEntity);
       }
     }
@@ -244,7 +283,7 @@ export default class ReservationsController {
     const msg = `${userName}님의 전화상담이 신청되었습니다. 빠른 연락 드리도록 하겠습니다. 감사합니다`;
     const remainingCount = await this.smsSvc.sendSMSAsync(userHP, msg);
     if (remainingCount) {
-      const newEntity = new SMSSendEntity('전화상담발송', userName, userHP, process.env.CAFE24_SMS_FROM ?? '', msg);
+      const newEntity = new SMSSendEntity('전화상담확인', userName, userHP, process.env.CAFE24_SMS_FROM ?? '', msg);
       await this.smsRepo.createAsync(newEntity);
     }
   }

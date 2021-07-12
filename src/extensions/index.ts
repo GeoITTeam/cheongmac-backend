@@ -10,3 +10,4 @@ export * from './reserve.extensions';
 export * from './schedule.extensions';
 export * from './set-company.extensions';
 export * from './sms-send.extensions';
+export * from './tel-line.extensions';

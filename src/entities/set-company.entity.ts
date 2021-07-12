@@ -103,7 +103,6 @@ export default class SetCompnayEntity {
     addr2: string,
     charge: string,
     chargeTel: string,
-    chargeTelline: string,
   ): void {
     this.company = company;
     this.companyNo = companyNo;
@@ -115,6 +114,5 @@ export default class SetCompnayEntity {
     this.addr2 = addr2;
     this.charge = charge;
     this.chargeTel = chargeTel;
-    this.chargeTelline = chargeTelline;
   }
 }

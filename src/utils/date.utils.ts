@@ -70,10 +70,7 @@ const getSundayReserveDate = (): string =>
     .set('seconds', 0)
     .format('YYYY-MM-DD HH:mm:ss');
 
-export const getReserveDateByOnlineReservation = (
-  currentKoreaHour: number,
-  dayType: 'normal' | 'saturday' | 'sunday',
-): string => {
+export const getReserveDate = (currentKoreaHour: number, dayType: 'normal' | 'saturday' | 'sunday'): string => {
   if (dayType === 'sunday') {
     return getSundayReserveDate();
   }

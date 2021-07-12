@@ -9,4 +9,5 @@ export { default as NotificationsController } from './notifications.controller';
 export { default as PopupsController } from './popups.controller';
 export { default as ReservationsController } from './reservations.controller';
 export { default as SchedulesController } from './schedules.controller';
+export { default as TelLinesController } from './tellines.controller';
 export { default as UploadController } from './upload.controller';

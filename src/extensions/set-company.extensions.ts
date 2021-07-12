@@ -13,5 +13,4 @@ export const toCompanyDetail = (entity: SetCompnayEntity): CompanyDetailDto => (
   addr2: entity.addr2,
   charge: entity.charge,
   chargeTel: entity.chargeTel,
-  receiverTelline: entity.chargeTelline.length !== 0 ? entity.chargeTelline.split(',') : [],
 });
