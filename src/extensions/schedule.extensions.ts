@@ -6,7 +6,6 @@ export const toEventPreview = (entity: ScheduleEventEntity): EventPreviewDto => 
   type: entity.type,
   category: entity.category,
   title: entity.title,
-  description: entity.description !== '' ? entity.description : undefined,
   start: entity.start,
   end: entity.end,
   allDay: entity.isAllDay === 1 ? true : undefined,

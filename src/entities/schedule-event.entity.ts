@@ -69,7 +69,6 @@ export default class ScheduleEventEntity {
     title: string,
     start: Date,
     end: Date,
-    description?: string,
     isAllDay = false,
   ) {
     this.type = type;
@@ -77,7 +76,6 @@ export default class ScheduleEventEntity {
     this.title = title;
     this.start = start;
     this.end = end;
-    this.description = description || '';
     this.isAllDay = isAllDay ? 1 : 0;
     this.signdate = DayJS(new Date()).unix();
     this.uptodate = DayJS(new Date()).unix();
@@ -89,14 +87,12 @@ export default class ScheduleEventEntity {
     title: string,
     start: Date,
     end: Date,
-    description?: string,
   ): void {
     this.type = type;
     this.category = category;
     this.title = title;
     this.start = start;
     this.end = end;
-    this.description = description || '';
     this.uptodate = DayJS(new Date()).unix();
   }
 

@@ -96,7 +96,6 @@ export default class SchedulesController {
       data.title,
       data.start,
       data.end,
-      data.description,
       data.allDay,
     );
     const newEvent = await this.eventRepo.createAsync(newEntity);
@@ -118,7 +117,7 @@ export default class SchedulesController {
     }
 
     // @ts-ignore; NOTE: Unnecessary type error
-    event.updateInfo(data.type, data.category, data.title, data.start, data.end, data.description);
+    event.updateInfo(data.type, data.category, data.title, data.start, data.end);
     await this.eventRepo.updateAsync(event);
 
     return toEventPreview(event);

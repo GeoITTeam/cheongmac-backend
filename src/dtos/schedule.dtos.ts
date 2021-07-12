@@ -14,9 +14,6 @@ export class EventPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   title: string;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  description?: string;
-
   @ApiProperty({ type: Date })
   start: Date;
 
@@ -36,9 +33,6 @@ export class CreateEventInput {
 
   @ApiProperty({ type: String, maxLength: 255 })
   title: string;
-
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  description?: string;
 
   @ApiProperty({ type: Date })
   start: Date;
@@ -67,9 +61,6 @@ export class UpdateEventInput {
 
   @ApiProperty({ type: String, maxLength: 255 })
   title: string;
-
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
-  description?: string;
 
   @ApiProperty({ type: Date })
   start: Date;
