@@ -1,5 +1,5 @@
 import DayJS from 'dayjs';
-import { Between, Repository } from 'typeorm';
+import { Between, Like, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { ScheduleEventEntity } from '../entities';
@@ -57,6 +57,26 @@ export default class ScheduleEventRepository {
     return await this.entityRepo.find({
       where: {
         type,
+        start: Between(
+          DayJS(date).startOf('months').format('YYYY-MM-DD HH:mm'),
+          DayJS(date).endOf('months').format('YYYY-MM-DD HH:mm'),
+        ),
+      },
+    });
+  }
+
+  public async findByTitleAsync(query: string): Promise<ScheduleEventEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        title: Like(`%${query}%`),
+      },
+    });
+  }
+
+  public async findByTitleInMonthAsync(query: string, date: Date): Promise<ScheduleEventEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        title: Like(`%${query}%`),
         start: Between(
           DayJS(date).startOf('months').format('YYYY-MM-DD HH:mm'),
           DayJS(date).endOf('months').format('YYYY-MM-DD HH:mm'),

@@ -9,8 +9,9 @@ import {
   Param,
   Post,
   Put,
+  Query,
 } from '@nestjs/common';
-import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   CreateEventInput,
   DeleteEventInput,
@@ -20,7 +21,7 @@ import {
   UpdateEventInput,
 } from '../dtos';
 import { ScheduleEventEntity } from '../entities';
-import { toEventPreview, toViewModel } from '../extensions';
+import { toEventPreview, toEventsPreview, toViewModel } from '../extensions';
 import { ScheduleEventRepository } from '../repositories';
 
 @Controller('Schedules')
@@ -55,6 +56,29 @@ export default class SchedulesController {
     const eventsMonth = await this.eventRepo.findByMonthAsync(date);
     const events = await this.eventRepo.findByMonthAndTypeAsync(date, type);
     return toViewModel(eventsMonth, events);
+  }
+
+  @Get('contains/title')
+  @ApiOperation({ summary: 'title 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getEventByTitleAsync(@Query('query') query: string): Promise<EventPreviewDto[]> {
+    const events = await this.eventRepo.findByTitleAsync(query);
+
+    return toEventsPreview(events);
+  }
+
+  @Get('contains/title/month/:date')
+  @ApiOperation({ summary: 'title 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiResponse({ status: HttpStatus.OK })
+  async getEventByTitleInMonthAsync(
+    @Param('date') date: Date,
+    @Query('query') query: string,
+  ): Promise<EventPreviewDto[]> {
+    const events = await this.eventRepo.findByTitleInMonthAsync(query, date);
+
+    return toEventsPreview(events);
   }
 
   @Post('event')
