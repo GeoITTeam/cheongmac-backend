@@ -133,6 +133,7 @@ export default class NotificationsController {
       .replace('#{일}', `${date.substring(2, 4)}일`)
       .replace('#{시간}', ` ${date.substring(4)}`)
       .replace('#{환자명}', data.patientName)
+      .replace('#{환자명}님', `${data.patientName}님`)
       .replace('#{진료내용}', data.treatment);
 
     const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '02');
