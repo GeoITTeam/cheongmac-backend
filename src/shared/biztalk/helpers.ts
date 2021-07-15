@@ -21,3 +21,21 @@ export const getTemplate02Button = (): AlimTalkButton => ({
   url_mobile: 'http://www.yeshazi.com/',
   url_pc: 'http://www.yeshazi.com/',
 });
+
+export const getTemplate004Button = (): AlimTalkButton => ({
+  name: '청맥병원 홈페이지',
+  type: 'WL',
+  url_mobile: 'http://www.yeshazi.com/',
+  url_pc: 'http://www.yeshazi.com/',
+});
+
+export const getTemplateByCode = (tmpltCode: '01' | '02' | '004'): AlimTalkButton => {
+  if (tmpltCode === '02') {
+    return getTemplate02Button();
+  }
+  if (tmpltCode === '004') {
+    return getTemplate004Button();
+  }
+
+  return getTemplate01Button();
+};

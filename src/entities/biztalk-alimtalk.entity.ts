@@ -3,6 +3,17 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import { stringTransformer } from '@/utils';
 
+const getValidNameByCode = (code: '01' | '02' | '004'): string => {
+  if (code === '02') {
+    return '예약안내';
+  }
+  if (code === '004') {
+    return '부경맘';
+  }
+
+  return '예약';
+};
+
 @Entity('adm_biztok_alimtalk')
 export default class BizTalkAlimTalkEntity {
   @ApiProperty({ type: Number })
@@ -49,9 +60,9 @@ export default class BizTalkAlimTalkEntity {
   @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   to: string;
 
-  constructor(code: '01' | '02', content: string, btnAttach: 'AL' | 'WL', to: string, btnSupple = '') {
+  constructor(code: '01' | '02' | '004', content: string, btnAttach: 'AL' | 'WL', to: string, btnSupple = '') {
     this.code = code;
-    this.name = code === '01' ? '예약' : '예약안내';
+    this.name = getValidNameByCode(code);
     this.type = '기본형';
     this.content = content;
     this.highlight = '선택안함';

@@ -1,7 +1,7 @@
 import Axios from 'axios';
 import DayJS from 'dayjs';
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import { getTemplate01Button, getTemplate02Button } from './helpers';
+import { getTemplateByCode } from './helpers';
 import {
   AlimTalkBatchReqMessage,
   BizAlimTalkBatchInput,
@@ -39,7 +39,7 @@ export default class BiztalkService {
     token: string,
     to: string,
     message: string,
-    tmpltCode: '01' | '02',
+    tmpltCode: '01' | '02' | '004',
   ): Promise<BizAlimTalkResponse> {
     if (!process.env.BIZTALK_SEND_KEY) {
       throw new NotFoundException('BiztalkService.sendKaKaoAlimTalk: Biztalk Send Key not found');
@@ -53,7 +53,7 @@ export default class BiztalkService {
       message,
       tmpltCode,
       resMethod: 'PUSH',
-      attach: { button: tmpltCode === '01' ? [getTemplate01Button()] : [getTemplate02Button()] },
+      attach: { button: [getTemplateByCode(tmpltCode)] },
     };
     const res = await Axios.post<BizAlimTalkResponse>('https://www.biztalk-api.com/v2/kko/sendAlimTalk', data, {
       headers: {
@@ -68,7 +68,7 @@ export default class BiztalkService {
     token: string,
     toList: string[],
     message: string,
-    tmpltCode: '01' | '02',
+    tmpltCode: '01' | '02' | '004',
   ): Promise<BizAlimTalkBatchResponse> {
     if (!process.env.BIZTALK_SEND_KEY) {
       throw new NotFoundException('BiztalkService.sendKaKaoAlimTalkBatch: Biztalk Send Key not found');
@@ -88,7 +88,7 @@ export default class BiztalkService {
             message,
             tmpltCode,
             resMethod: 'PUSH',
-            attach: { button: tmpltCode === '01' ? [getTemplate01Button()] : [getTemplate02Button()] },
+            attach: { button: [getTemplateByCode(tmpltCode)] },
           } as AlimTalkBatchReqMessage),
       ),
     };

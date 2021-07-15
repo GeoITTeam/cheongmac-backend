@@ -21,6 +21,7 @@ import {
   SentAlimTalkPreviewDto,
   SendAlimTalk01Input,
   SendAlimTalk02Input,
+  SendAlimTalk03Input,
   SendSMSInput,
   SendMultipleSMSInput,
   SentSMSPreviewDto,
@@ -29,7 +30,7 @@ import { BizTalkAlimTalkEntity, SMSSendEntity } from '../entities';
 import { toSentAlimTalksPreview, toSentSMSsPreview } from '../extensions';
 import { BizTalkAlimTalkRepository, SMSSendRepository } from '../repositories';
 import { BiztalkService, Cafe24SMSService } from '../shared/services';
-import { getTemplate01Button, getTemplate02Button } from '../shared/biztalk/helpers';
+import { getTemplateByCode } from '../shared/biztalk/helpers';
 
 @Controller('Notifications')
 @ApiTags('Notifications')
@@ -101,7 +102,7 @@ export default class NotificationsController {
 
     const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '01');
     if (resAlim.responseCode === '1000') {
-      const newEntity = new BizTalkAlimTalkEntity('01', message, getTemplate01Button().type, data.to);
+      const newEntity = new BizTalkAlimTalkEntity('01', message, getTemplateByCode('01').type, data.to);
       await this.alimRepo.createAsync(newEntity);
     }
 
@@ -136,7 +137,36 @@ export default class NotificationsController {
 
     const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '02');
     if (resAlim.responseCode === '1000') {
-      const newEntity = new BizTalkAlimTalkEntity('02', message, getTemplate02Button().type, data.to);
+      const newEntity = new BizTalkAlimTalkEntity('02', message, getTemplateByCode('02').type, data.to);
+      await this.alimRepo.createAsync(newEntity);
+    }
+
+    return resAlim.responseCode;
+  }
+
+  @Post('alimTalk/004')
+  @ApiOperation({ summary: '비즈톡 카카오톡 [부경맘] 알림톡 보내기' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async sendAlimTalk004Async(@Body() data: SendAlimTalk03Input): Promise<any> {
+    if (!data) {
+      throw new BadRequestException(
+        'NotificationsController.sendAlimTalkAsync: 알림톡 전송 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const resToken = await this.bizSvc.getTokenAsync();
+    if (!resToken.token) {
+      throw new UnauthorizedException(
+        'NotificationsController.sendAlimTalkAsync: 토큰을 생성하던 중 문제가 발생했습니다.',
+      );
+    }
+
+    const templateStr = fs.readFileSync('client/biz_template004.txt', { encoding: 'utf-8' });
+    const message = templateStr.replace('#{환자명}', data.patientName).replace('#{진료내용}', data.treatment);
+
+    const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '004');
+    if (resAlim.responseCode === '1000') {
+      const newEntity = new BizTalkAlimTalkEntity('004', message, getTemplateByCode('004').type, data.to);
       await this.alimRepo.createAsync(newEntity);
     }
 
