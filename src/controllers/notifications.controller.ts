@@ -21,7 +21,7 @@ import {
   SentAlimTalkPreviewDto,
   SendAlimTalk01Input,
   SendAlimTalk02Input,
-  SendAlimTalk03Input,
+  SendAlimTalk004Input,
   SendSMSInput,
   SendMultipleSMSInput,
   SentSMSPreviewDto,
@@ -148,7 +148,7 @@ export default class NotificationsController {
   @Post('alimTalk/004')
   @ApiOperation({ summary: '비즈톡 카카오톡 [부경맘] 알림톡 보내기' })
   @ApiResponse({ status: HttpStatus.OK })
-  async sendAlimTalk004Async(@Body() data: SendAlimTalk03Input): Promise<any> {
+  async sendAlimTalk004Async(@Body() data: SendAlimTalk004Input): Promise<any> {
     if (!data) {
       throw new BadRequestException(
         'NotificationsController.sendAlimTalkAsync: 알림톡 전송 데이터를 찾을 수 없습니다.',
@@ -171,7 +171,7 @@ export default class NotificationsController {
       await this.alimRepo.createAsync(newEntity);
     }
 
-    return resAlim.responseCode;
+    return message;
   }
 
   @Post('sms')

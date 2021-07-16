@@ -25,8 +25,8 @@ export const getTemplate02Button = (): AlimTalkButton => ({
 export const getTemplate004Button = (): AlimTalkButton => ({
   name: '청맥병원 홈페이지',
   type: 'WL',
-  url_mobile: 'http://www.yeshazi.com/',
-  url_pc: 'http://www.yeshazi.com/',
+  url_mobile: 'https://www.yeshazi.com/',
+  url_pc: 'https://www.yeshazi.com/',
 });
 
 export const getTemplateByCode = (tmpltCode: '01' | '02' | '004'): AlimTalkButton => {

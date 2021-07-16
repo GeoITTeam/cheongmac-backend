@@ -65,7 +65,7 @@ export class SendAlimTalk02Input {
   reserveDate: Date;
 }
 
-export class SendAlimTalk03Input {
+export class SendAlimTalk004Input {
   @ApiProperty({ type: String })
   @IsPhoneNumber('KR')
   to: string;
