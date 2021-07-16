@@ -17,14 +17,19 @@ import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/
 import {
   BoardDetailDto,
   BoardPreviewDto,
+  BoardTempDetailDto,
+  BoardTempPreviewDto,
   CreateBoardInput,
+  CreateBoardTempInput,
   DeleteBoardInput,
+  DeleteBoardTempInput,
   PaginatedItemsViewModel,
   UpdateBoardInput,
+  UpdateBoardTempInput,
 } from '../dtos';
-import { BoardEntity } from '../entities';
-import { toBoardDetail, toBoardsPreview } from '../extensions';
-import { BoardRepository, BoardDraftRepository, MemberRepository } from '../repositories';
+import { BoardEntity, BoardTempEntity } from '../entities';
+import { toBoardDetail, toBoardsPreview, toBoardTempDetail, toBoardsTempPreview } from '../extensions';
+import { BoardRepository, BoardDraftRepository, BoardTempRepository, MemberRepository } from '../repositories';
 import { BlobService } from '../shared/services';
 
 @Controller('Boards')
@@ -34,6 +39,7 @@ export default class BoardsController {
     private readonly boardRepo: BoardRepository,
     private readonly draftRepo: BoardDraftRepository,
     private readonly memberRepo: MemberRepository,
+    private readonly tempRepo: BoardTempRepository,
     private readonly blobSvc: BlobService,
   ) {}
 
@@ -180,6 +186,36 @@ export default class BoardsController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 
+  @Get('temp/seq/:seq')
+  @ApiOperation({ summary: '특정 게시글 데이터 불러오기 by seq' })
+  @ApiResponse({ status: HttpStatus.OK, type: BoardTempDetailDto })
+  async getBoardTempBySeqAsync(@Param('seq') seq: number): Promise<BoardTempDetailDto> {
+    const temp = await this.tempRepo.findBySeqAsync(seq);
+    if (!temp) {
+      throw new NotFoundException('BoardsController.getBoardTempBySeqAsyn: 해당 게시글을 찾을 수 없습니다.');
+    }
+
+    return toBoardTempDetail(temp);
+  }
+
+  @Get('temp/story/member/:memberSeq')
+  @ApiOperation({ summary: '청맥이야기 임시저장된 게시글 불러오기 by member seq' })
+  @ApiResponse({ status: HttpStatus.OK, type: [BoardTempPreviewDto] })
+  async getStoryTempsByMemberSeqAsync(@Param('memberSeq') memberSeq: number): Promise<BoardTempPreviewDto[]> {
+    const temps = await this.tempRepo.findByMemberAndTypeAsync(memberSeq, 0);
+
+    return toBoardsTempPreview(temps);
+  }
+
+  @Get('temp/review/member/:memberSeq')
+  @ApiOperation({ summary: '치료후기 임시저장된 게시글 불러오기 by member seq' })
+  @ApiResponse({ status: HttpStatus.OK, type: [BoardTempPreviewDto] })
+  async getReviewTempsByMemberSeqAsync(@Param('memberSeq') memberSeq: number): Promise<BoardTempPreviewDto[]> {
+    const temps = await this.tempRepo.findByMemberAndTypeAsync(memberSeq, 1);
+
+    return toBoardsTempPreview(temps);
+  }
+
   @Post('')
   @ApiOperation({ summary: '게시글 등록' })
   @ApiResponse({ status: HttpStatus.OK, type: BoardDetailDto, description: '새로운 게시글이 등록되었습니다.' })
@@ -217,6 +253,26 @@ export default class BoardsController {
     return toBoardDetail(newBoard);
   }
 
+  @Post('temp')
+  @ApiOperation({ summary: '게시글 임시등록' })
+  @ApiResponse({ status: HttpStatus.OK, type: BoardTempDetailDto, description: '새로운 게시글이 등록되었습니다.' })
+  async createBoardTempAsync(@Body() data: CreateBoardTempInput): Promise<BoardTempDetailDto> {
+    if (!data) {
+      throw new BadRequestException('BoardsController.createBoardTempAsync: 게시글생성 데이터를 찾을 수 없습니다.');
+    }
+
+    const member = await this.memberRepo.findBySeqAsync(data.memberSeq);
+    if (!member) {
+      throw new NotAcceptableException('BoardsController.createBoardTempAsync: 작성자 데이터를 찾을 수 없습니다.');
+    }
+
+    // @ts-ignore; Invalid type error
+    const newEntity = new BoardTempEntity(data.memberSeq, data.type, data.subject, data.contents);
+    const newTemp = await this.tempRepo.createAsync(newEntity);
+
+    return toBoardTempDetail(newTemp);
+  }
+
   @Put('')
   @ApiOperation({ summary: '게시글 수정' })
   @ApiResponse({ status: HttpStatus.OK, type: BoardDetailDto, description: '해당 게시글이 수정되었습니다.' })
@@ -234,6 +290,25 @@ export default class BoardsController {
     await this.boardRepo.updateAsync(board);
 
     return toBoardDetail(board);
+  }
+
+  @Put('temp')
+  @ApiOperation({ summary: '임시등록된 게시글 수정' })
+  @ApiResponse({ status: HttpStatus.OK, type: BoardTempDetailDto, description: '해당 게시글이 수정되었습니다.' })
+  async updateBoardTempAsync(@Body() data: UpdateBoardTempInput): Promise<BoardTempDetailDto> {
+    if (!data) {
+      throw new BadRequestException('BoardsController.updateBoardTempAsync: 게시글 수정 데이터를 찾을 수 없습니다.');
+    }
+
+    const temp = await this.tempRepo.findBySeqAsync(data.seq);
+    if (!temp) {
+      throw new NotFoundException('BoardsController.updateBoardTempAsync: 해당 게시글을 찾을 수 없습니다.');
+    }
+
+    temp.updateInfo(data.subject, data.contents);
+    await this.tempRepo.updateAsync(temp);
+
+    return toBoardTempDetail(temp);
   }
 
   @Delete('')
@@ -263,6 +338,24 @@ export default class BoardsController {
     }
 
     await this.boardRepo.deleteByEntityAsync(board);
+
+    return true;
+  }
+
+  @Delete('temp')
+  @ApiOperation({ summary: '임시저장된 게시글 삭제' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 게시글이 삭제되었습니다.' })
+  async deleteBoardTempAsync(@Body() data: DeleteBoardTempInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException('BoardsController.deleteBoardTempAsync: 게시글삭제 데이터를 찾을 수 없습니다.');
+    }
+
+    const temp = await this.tempRepo.findBySeqAsync(data.seq);
+    if (!temp) {
+      throw new NotFoundException('BoardsController.deleteBoardTempAsync: 해당 게시글을 찾을 수 없습니다.');
+    }
+
+    await this.tempRepo.deleteByEntityAsync(temp);
 
     return true;
   }

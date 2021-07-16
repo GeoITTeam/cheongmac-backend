@@ -1,4 +1,5 @@
 export * from './alert.dtos';
+export * from './board-temp.dtos';
 export * from './board.dtos';
 export * from './category.dtos';
 export * from './common';

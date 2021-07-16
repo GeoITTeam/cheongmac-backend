@@ -11,7 +11,7 @@ export default class DraftsController {
   constructor(private readonly draftRepo: BoardDraftRepository) {}
 
   @Get('story/member/:seq')
-  @ApiOperation({ summary: '청맥이야기 임시저장된 게시글 불러오기 by member seq' })
+  @ApiOperation({ summary: '청맥이야기 자동저장된 게시글 불러오기 by member seq' })
   @ApiResponse({ status: HttpStatus.OK, type: DraftDetailDto })
   async getStoryDraftByMemberSeqAsync(@Param('seq') seq: number): Promise<DraftDetailDto | undefined> {
     const draft = await this.draftRepo.findByMemberAndTypeAsync(seq, 0);
@@ -23,7 +23,7 @@ export default class DraftsController {
   }
 
   @Get('review/member/:seq')
-  @ApiOperation({ summary: '치료후기 임시저장된 게시글 불러오기 by member seq' })
+  @ApiOperation({ summary: '치료후기 자동저장된 게시글 불러오기 by member seq' })
   @ApiResponse({ status: HttpStatus.OK, type: DraftDetailDto })
   async getReviewDraftByMemberSeqAsync(@Param('seq') seq: number): Promise<DraftDetailDto | undefined> {
     const draft = await this.draftRepo.findByMemberAndTypeAsync(seq, 1);
@@ -35,7 +35,7 @@ export default class DraftsController {
   }
 
   @Post('autoSave')
-  @ApiOperation({ summary: '게시글 자동 임시저장' })
+  @ApiOperation({ summary: '게시글 자동저장' })
   @ApiResponse({ status: HttpStatus.OK, type: DraftDetailDto, description: '게시글이 임시저장 되었습니다.' })
   async autoSaveAsync(@Body() data: AutoSaveDraftInput): Promise<DraftDetailDto> {
     if (!data) {
