@@ -171,7 +171,7 @@ export default class NotificationsController {
       await this.alimRepo.createAsync(newEntity);
     }
 
-    return message;
+    return resAlim.responseCode;
   }
 
   @Post('sms')
