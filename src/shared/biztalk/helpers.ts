@@ -29,12 +29,22 @@ export const getTemplate004Button = (): AlimTalkButton => ({
   url_pc: 'https://www.yeshazi.com/',
 });
 
-export const getTemplateByCode = (tmpltCode: '01' | '02' | '004'): AlimTalkButton => {
+export const getTemplate005Button = (): AlimTalkButton => ({
+  name: '청맥병원 홈페이지',
+  type: 'WL',
+  url_mobile: 'https://www.yeshazi.com/',
+  url_pc: 'https://www.yeshazi.com/',
+});
+
+export const getTemplateByCode = (tmpltCode: '01' | '02' | '004' | '005'): AlimTalkButton => {
   if (tmpltCode === '02') {
     return getTemplate02Button();
   }
   if (tmpltCode === '004') {
     return getTemplate004Button();
+  }
+  if (tmpltCode === '005') {
+    return getTemplate005Button();
   }
 
   return getTemplate01Button();
