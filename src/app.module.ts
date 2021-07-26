@@ -5,6 +5,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import {
   AlertsController,
+  AnalyticsController,
   BoardsController,
   CategoriesController,
   CompaniesController,
@@ -25,6 +26,7 @@ import {
   BoardEntity,
   BoardTempEntity,
   CategoryEntity,
+  LogEntranceEntity,
   MemberEntity,
   MemLoginEntity,
   PopupEntity,
@@ -42,6 +44,7 @@ import {
   BoardRepository,
   BoardTempRepository,
   CategoryRepository,
+  LogEntranceRepository,
   MemberRepository,
   MemLoginRepository,
   PopupRepository,
@@ -56,6 +59,7 @@ import SharedModule from './shared/shared.module';
 
 const allControllers = [
   AlertsController,
+  AnalyticsController,
   BoardsController,
   CategoriesController,
   CompaniesController,
@@ -76,6 +80,7 @@ const allEntities = [
   BoardEntity,
   BoardTempEntity,
   CategoryEntity,
+  LogEntranceEntity,
   MemberEntity,
   MemLoginEntity,
   PopupEntity,
@@ -93,6 +98,7 @@ const allRepositories = [
   BoardRepository,
   BoardTempRepository,
   CategoryRepository,
+  LogEntranceRepository,
   MemberRepository,
   MemLoginRepository,
   PopupRepository,
