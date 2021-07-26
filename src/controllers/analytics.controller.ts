@@ -19,7 +19,7 @@ export default class AnalyticsController {
       );
     }
 
-    const newEntity = new LogEntranceEntity(data.keyword, data.userIp);
+    const newEntity = new LogEntranceEntity(data.keyword, data.userIp, data.countryCode);
 
     await this.entranceRepo.createAsync(newEntity);
 
