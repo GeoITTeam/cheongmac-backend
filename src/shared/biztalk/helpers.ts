@@ -36,7 +36,21 @@ export const getTemplate005Button = (): AlimTalkButton => ({
   url_pc: 'https://www.yeshazi.com/',
 });
 
-export const getTemplateByCode = (tmpltCode: '01' | '02' | '004' | '005'): AlimTalkButton => {
+export const getTemplate07Button = (): AlimTalkButton => ({
+  name: '청맥병원 홈페이지',
+  type: 'WL',
+  url_mobile: 'https://www.yeshazi.com/',
+  url_pc: 'https://www.yeshazi.com/',
+});
+
+export const getTemplate08Button = (): AlimTalkButton => ({
+  name: '청맥병원 홈페이지',
+  type: 'WL',
+  url_mobile: 'https://www.yeshazi.com/',
+  url_pc: 'https://www.yeshazi.com/',
+});
+
+export const getTemplateByCode = (tmpltCode: '01' | '02' | '004' | '005' | '07' | '08'): AlimTalkButton => {
   if (tmpltCode === '02') {
     return getTemplate02Button();
   }
@@ -45,6 +59,12 @@ export const getTemplateByCode = (tmpltCode: '01' | '02' | '004' | '005'): AlimT
   }
   if (tmpltCode === '005') {
     return getTemplate005Button();
+  }
+  if (tmpltCode === '07') {
+    return getTemplate07Button();
+  }
+  if (tmpltCode === '08') {
+    return getTemplate08Button();
   }
 
   return getTemplate01Button();

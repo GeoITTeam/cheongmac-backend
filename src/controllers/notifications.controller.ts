@@ -23,6 +23,8 @@ import {
   SendAlimTalk02Input,
   SendAlimTalk004Input,
   SendAlimTalk005Input,
+  SendAlimTalk07Input,
+  SendAlimTalk08Input,
   SendSMSInput,
   SendMultipleSMSInput,
   SentSMSPreviewDto,
@@ -201,6 +203,71 @@ export default class NotificationsController {
     const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '005');
     if (resAlim.responseCode === '1000') {
       const newEntity = new BizTalkAlimTalkEntity('005', message, getTemplateByCode('005').type, data.to);
+      await this.alimRepo.createAsync(newEntity);
+    }
+
+    return resAlim.responseCode;
+  }
+
+  @Post('alimTalk/07')
+  @ApiOperation({ summary: '비즈톡 카카오톡 [부경맘 관계 확인] 알림톡 보내기' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async sendAlimTalk07Async(@Body() data: SendAlimTalk07Input): Promise<any> {
+    if (!data) {
+      throw new BadRequestException(
+        'NotificationsController.sendAlimTalkAsync: 알림톡 전송 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const resToken = await this.bizSvc.getTokenAsync();
+    if (!resToken.token) {
+      throw new UnauthorizedException(
+        'NotificationsController.sendAlimTalkAsync: 토큰을 생성하던 중 문제가 발생했습니다.',
+      );
+    }
+
+    const templateStr = fs.readFileSync('client/biz_template07.txt', { encoding: 'utf-8' });
+    const message = templateStr
+      .replace('#{환자명}', data.patientName)
+      .replace('#{생년월일}', ` ${DayJS(data.birthDate).format('YYYY-MM-DD')}`)
+      .replace('#{진료내용}', data.treatment)
+      .replace('#{관계}', data.relation);
+
+    const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '07');
+    if (resAlim.responseCode === '1000') {
+      const newEntity = new BizTalkAlimTalkEntity('07', message, getTemplateByCode('07').type, data.to);
+      await this.alimRepo.createAsync(newEntity);
+    }
+
+    return resAlim.responseCode;
+  }
+
+  @Post('alimTalk/08')
+  @ApiOperation({ summary: '비즈톡 카카오톡 [부경맘 관계] 알림톡 보내기' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async sendAlimTalk08Async(@Body() data: SendAlimTalk08Input): Promise<any> {
+    if (!data) {
+      throw new BadRequestException(
+        'NotificationsController.sendAlimTalkAsync: 알림톡 전송 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const resToken = await this.bizSvc.getTokenAsync();
+    if (!resToken.token) {
+      throw new UnauthorizedException(
+        'NotificationsController.sendAlimTalkAsync: 토큰을 생성하던 중 문제가 발생했습니다.',
+      );
+    }
+
+    const templateStr = fs.readFileSync('client/biz_template08.txt', { encoding: 'utf-8' });
+    const message = templateStr
+      .replace('#{환자명}', data.patientName)
+      .replace('#{진료내용}', data.treatment)
+      .replace('#{관계}', data.relation);
+
+    const resAlim = await this.bizSvc.sendKaKaoAlimTalkAsync(resToken.token, data.to, message, '08');
+    if (resAlim.responseCode === '1000') {
+      const newEntity = new BizTalkAlimTalkEntity('08', message, getTemplateByCode('08').type, data.to);
       await this.alimRepo.createAsync(newEntity);
     }
 
