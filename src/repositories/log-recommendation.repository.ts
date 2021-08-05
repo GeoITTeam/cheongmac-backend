@@ -1,0 +1,16 @@
+import { Repository } from 'typeorm';
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { LogRecommendationEntity } from '../entities';
+
+@Injectable()
+export default class LogRecommendationRepository {
+  constructor(
+    @InjectRepository(LogRecommendationEntity)
+    private readonly entityRepo: Repository<LogRecommendationEntity>,
+  ) {}
+
+  public async createAsync(entity: LogRecommendationEntity): Promise<LogRecommendationEntity> {
+    return await this.entityRepo.save(entity);
+  }
+}

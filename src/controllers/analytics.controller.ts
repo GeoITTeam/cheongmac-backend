@@ -1,13 +1,16 @@
 import { BadRequestException, Body, Controller, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CreateLogEntranceInput } from '../dtos';
-import { LogEntranceEntity } from '../entities';
-import { LogEntranceRepository } from '../repositories';
+import { CreateLogEntranceInput, CreateLogRecommendationInput } from '../dtos';
+import { LogEntranceEntity, LogRecommendationEntity } from '../entities';
+import { LogEntranceRepository, LogRecommendationRepository } from '../repositories';
 
 @Controller('Analytics')
 @ApiTags('Analytics')
 export default class AnalyticsController {
-  constructor(private readonly entranceRepo: LogEntranceRepository) {}
+  constructor(
+    private readonly entranceRepo: LogEntranceRepository,
+    private readonly recomRepo: LogRecommendationRepository,
+  ) {}
 
   @Post('entrance')
   @ApiOperation({ summary: '페이지 입장 로그 생성' })
@@ -22,6 +25,23 @@ export default class AnalyticsController {
     const newEntity = new LogEntranceEntity(data.keyword, data.userIp, data.countryCode);
 
     await this.entranceRepo.createAsync(newEntity);
+
+    return true;
+  }
+
+  @Post('recommendation')
+  @ApiOperation({ summary: '나에게 맞는 의료진 선택사항 로그 생성' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '새로운 로그가 생성 되었습니다.' })
+  async createRecommendationAsync(@Body() data: CreateLogRecommendationInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException(
+        'AnalyticsController.createEntranceAsync: 페이지 입장 로그 생성데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const newEntity = new LogRecommendationEntity(data.answer1, data.answer2, data.answer3, data.answer4, data.answer5);
+
+    await this.recomRepo.createAsync(newEntity);
 
     return true;
   }
