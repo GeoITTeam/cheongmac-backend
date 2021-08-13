@@ -95,6 +95,9 @@ export class CreateBoardInput {
   @ApiProperty({ type: String })
   contents: string;
 
+  @ApiProperty({ type: String, nullable: true })
+  preview?: string;
+
   @ApiProperty({ type: String })
   thumbnailUrl: string;
 
@@ -132,6 +135,9 @@ export class UpdateBoardInput {
 
   @ApiProperty({ type: String })
   contents: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  preview?: string;
 
   @ApiProperty({ type: String })
   thumbnailUrl: string;
