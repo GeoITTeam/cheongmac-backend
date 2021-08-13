@@ -235,6 +235,7 @@ export default class BoardsController {
       data.subject,
       data.contents,
       data.thumbnailUrl,
+      data.preview,
       data.atthacmentUrl1,
       data.atthacmentName1,
       data.atthacmentUrl2,
@@ -286,7 +287,7 @@ export default class BoardsController {
       throw new NotFoundException('BoardsController.updateBoardAsync: 해당 게시글을 찾을 수 없습니다.');
     }
 
-    board.updateContents(data.forumId, data.cate1, data.subject, data.contents, data.thumbnailUrl);
+    board.updateContents(data.forumId, data.cate1, data.subject, data.contents, data.preview, data.thumbnailUrl);
     await this.boardRepo.updateAsync(board);
 
     return toBoardDetail(board);
