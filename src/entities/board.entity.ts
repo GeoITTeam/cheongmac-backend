@@ -93,6 +93,10 @@ export default class BoardEntity {
   @Column({ type: 'longtext', default: '', transformer: stringTransformer })
   contents: string;
 
+  @ApiProperty({ type: String, default: '' })
+  @Column({ type: 'longtext', default: '', transformer: stringTransformer })
+  preview: string;
+
   @ApiProperty({ type: String, maxLength: 255, default: '' })
   @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   savedir: string;
@@ -216,6 +220,7 @@ export default class BoardEntity {
     subject: string,
     contents: string,
     imageUrl: string,
+    preview?: string,
     atthacmentUrl1?: string,
     atthacmentName1?: string,
     atthacmentUrl2?: string,
@@ -231,6 +236,9 @@ export default class BoardEntity {
     this.signdate = DayJS(new Date()).unix();
     this.uptodate = DayJS(new Date()).unix();
 
+    if (preview && preview !== '') {
+      this.preview = preview;
+    }
     if (imageUrl && imageUrl !== '') {
       this.savedir = getDirectoryFromURL(imageUrl);
       this.attfilename = getFileNameFromURL(imageUrl);
@@ -253,13 +261,23 @@ export default class BoardEntity {
     }
   }
 
-  updateContents(forumId: string, cate1: number, subject: string, contents: string, imageUrl?: string): void {
+  updateContents(
+    forumId: string,
+    cate1: number,
+    subject: string,
+    contents: string,
+    preview?: string,
+    imageUrl?: string,
+  ): void {
     this.forumId = forumId;
     this.cate1 = cate1;
     this.subject = subject;
     this.contents = contents;
     this.uptodate = DayJS(new Date()).unix();
 
+    if (preview && preview !== '') {
+      this.preview = preview;
+    }
     if (imageUrl && imageUrl !== '') {
       this.savedir = getDirectoryFromURL(imageUrl);
       this.attfilename = getFileNameFromURL(imageUrl);
