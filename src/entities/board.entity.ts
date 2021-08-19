@@ -289,6 +289,7 @@ export default class BoardEntity {
     contents: string,
     preview?: string,
     imageUrl?: string,
+    isNew?: boolean,
   ): void {
     this.forumId = forumId;
     this.cate1 = cate1;
@@ -303,6 +304,9 @@ export default class BoardEntity {
       this.savedir = getDirectoryFromURL(imageUrl);
       this.attfilename = getFileNameFromURL(imageUrl);
       this.userfile = getFileNameFromURL(imageUrl);
+    }
+    if (isNew) {
+      this.chkNew = isNew ? '1' : '0';
     }
   }
 
