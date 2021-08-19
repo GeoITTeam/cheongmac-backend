@@ -14,11 +14,9 @@ interface MelissaResultType {
 export default class IPLoopUpService {
   async getLoopUpInfoAsync(ip: string): Promise<MelissaResultType | undefined> {
     try {
-      const res = await axios.get<MelissaResultType>(
-        `https://www.melissa.com/v2/lookups/iplocation/ip/?ip=${ip}&site=&fmt=json&id=`,
-      );
+      const res = await axios.get(`https://www.melissa.com/v2/lookups/iplocation/ip/?ip=${ip}&site=&fmt=json&id=`);
 
-      return res.data;
+      return res.data[0] as MelissaResultType;
     } catch (e) {
       // TODO: Something
     }
