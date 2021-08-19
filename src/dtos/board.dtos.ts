@@ -144,6 +144,9 @@ export class UpdateBoardInput {
 
   @ApiProperty({ type: String })
   thumbnailUrl: string;
+
+  @ApiProperty({ type: Boolean, nullable: true })
+  isNew?: boolean;
 }
 
 export class DeleteBoardInput {
