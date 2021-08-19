@@ -1,7 +1,7 @@
 import { Global, HttpModule, Module } from '@nestjs/common';
-import { BiztalkService, BlobService, Cafe24SMSService, PusherService } from './services';
+import { BiztalkService, BlobService, Cafe24SMSService, IPLoopUpService, PusherService } from './services';
 
-const providers = [BiztalkService, BlobService, Cafe24SMSService, PusherService];
+const providers = [BiztalkService, BlobService, Cafe24SMSService, IPLoopUpService, PusherService];
 
 @Global()
 @Module({

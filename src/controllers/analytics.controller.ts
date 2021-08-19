@@ -3,11 +3,13 @@ import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateLogEntranceInput, CreateLogRecommendationInput } from '../dtos';
 import { LogEntranceEntity, LogRecommendationEntity } from '../entities';
 import { LogEntranceRepository, LogRecommendationRepository } from '../repositories';
+import { IPLoopUpService } from '../shared/services';
 
 @Controller('Analytics')
 @ApiTags('Analytics')
 export default class AnalyticsController {
   constructor(
+    private readonly lookUpSvc: IPLoopUpService,
     private readonly entranceRepo: LogEntranceRepository,
     private readonly recomRepo: LogRecommendationRepository,
   ) {}
@@ -21,8 +23,17 @@ export default class AnalyticsController {
         'AnalyticsController.createEntranceAsync: 페이지 입장 로그 생성데이터를 찾을 수 없습니다.',
       );
     }
-
-    const newEntity = new LogEntranceEntity(data.keyword, data.userIp, data.countryCode);
+    const lookUp = await this.lookUpSvc.getLoopUpInfoAsync(data.userIp);
+    const newEntity = new LogEntranceEntity(
+      data.keyword,
+      data.userIp,
+      lookUp?.State,
+      lookUp?.City,
+      lookUp?.Latitude,
+      lookUp?.Longitude,
+      lookUp?.Domain,
+      lookUp?.ConnectionType,
+    );
 
     await this.entranceRepo.createAsync(newEntity);
 
