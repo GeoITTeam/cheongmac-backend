@@ -305,7 +305,7 @@ export default class BoardEntity {
       this.attfilename = getFileNameFromURL(imageUrl);
       this.userfile = getFileNameFromURL(imageUrl);
     }
-    if (isNew) {
+    if (isNew !== undefined) {
       this.chkNew = isNew ? '1' : '0';
     }
   }
