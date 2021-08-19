@@ -1,4 +1,5 @@
-import { FindOperator, In, Like, Repository } from 'typeorm';
+import DayJS from 'dayjs';
+import { FindOperator, In, LessThan, Like, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { BoardEntity } from '../entities';
@@ -32,6 +33,23 @@ export default class BoardRepository {
 
   public async findAllAsync(): Promise<BoardEntity[]> {
     return await this.entityRepo.find();
+  }
+
+  public async findNewAsync(): Promise<BoardEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        chkNew: '1',
+      },
+    });
+  }
+
+  public async findExpiredNewAsync(): Promise<BoardEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        chkNew: '1',
+        signdate: LessThan(DayJS().tz('Asia/Seoul').subtract(2, 'week').unix()),
+      },
+    });
   }
 
   public async findCareReviewAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
@@ -151,6 +169,10 @@ export default class BoardRepository {
   }
 
   public async updateAsync(entity: BoardEntity): Promise<BoardEntity> {
+    return await this.entityRepo.save(entity);
+  }
+
+  public async updateMultipleAsync(entity: BoardEntity[]): Promise<BoardEntity[]> {
     return await this.entityRepo.save(entity);
   }
 

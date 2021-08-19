@@ -11,4 +11,5 @@ export { default as PopupsController } from './popups.controller';
 export { default as ReservationsController } from './reservations.controller';
 export { default as SchedulesController } from './schedules.controller';
 export { default as TelLinesController } from './tellines.controller';
+export { default as TestController } from './test.controller';
 export { default as UploadController } from './upload.controller';
