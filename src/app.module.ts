@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { ScheduleModule } from '@nestjs/schedule';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { TasksSchedule } from './infrastructure/schedules';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import {
@@ -17,6 +19,7 @@ import {
   ReservationsController,
   SchedulesController,
   TelLinesController,
+  TestController,
   UploadController,
 } from './controllers';
 import {
@@ -73,6 +76,7 @@ const allControllers = [
   ReservationsController,
   SchedulesController,
   TelLinesController,
+  TestController,
   UploadController,
 ];
 const allEntities = [
@@ -114,6 +118,8 @@ const allRepositories = [
   TelLineRepository,
 ];
 
+const allSchedules = [TasksSchedule];
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -130,9 +136,10 @@ const allRepositories = [
       ssl: process.env.NODE_ENV === 'development' ? {} : false,
     }),
     TypeOrmModule.forFeature([...allEntities]),
+    ScheduleModule.forRoot(),
     SharedModule,
   ],
   controllers: [AppController, ...allControllers],
-  providers: [AppService, ...allRepositories],
+  providers: [AppService, ...allRepositories, ...allSchedules],
 })
 export class AppModule {}

@@ -181,6 +181,10 @@ export default class BoardEntity {
   @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   thread: string;
 
+  /**
+   * 0: None
+   * 1: New
+   */
   @ApiProperty({ type: String, maxLength: 3, default: '' })
   @Column({ name: 'chknew', type: 'char', length: 3, default: '', transformer: stringTransformer })
   chkNew: string;
@@ -321,5 +325,9 @@ export default class BoardEntity {
     this.userfile3 = userfile3;
     this.attfilename3 = attfilename3;
     this.uptodate = DayJS(new Date()).unix();
+  }
+
+  updateNewState(chkNew = '0'): void {
+    this.chkNew = chkNew;
   }
 }
