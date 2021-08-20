@@ -205,7 +205,7 @@ export default class ReserveEntity {
     this.userTel = userTel;
     this.signdate = DayJS(new Date()).unix();
     if (password !== '') {
-      this.passwd = CryptoJS.MD5(password).toString();
+      this.passwd = password;
     }
     if (cate !== '') {
       this.cate = cate;
