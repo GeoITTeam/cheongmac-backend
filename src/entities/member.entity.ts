@@ -199,7 +199,7 @@ export default class MemberEntity {
 
   constructor(id: string, password: string, name: string, hp: string, userType = '9', sex = '1', email = '') {
     this.id = id;
-    this.passwd = CryptoJS.MD5(password).toString();
+    this.passwd = password;
     this.name = name;
     this.hp = hp;
     this.userType = userType;
@@ -218,7 +218,7 @@ export default class MemberEntity {
     this.emailDomain = email !== '' ? email.substring(email.lastIndexOf('@') + 1) : '';
     this.hp = hp !== '' ? hp : '';
     if (password) {
-      this.passwd = CryptoJS.MD5(password).toString();
+      this.passwd = password;
     }
   }
 

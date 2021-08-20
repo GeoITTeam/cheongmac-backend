@@ -215,7 +215,7 @@ export default class MembersController {
     if (!member) {
       throw new NotFoundException('MembersController.signInAsync: 해당 아이디의 유저를 찾을 수 없습니다.');
     }
-    if (member.passwd !== CryptoJS.MD5(data.passwd).toString()) {
+    if (member.passwd !== data.passwd) {
       throw new UnauthorizedException('MembersController.signInAsync: 비밀번호가 올바르지 않습니다.');
     }
 

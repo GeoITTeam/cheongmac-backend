@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Injectable } from '@nestjs/common';
 
-interface MelissaResultType {
+export interface MelissaResultType {
   City: string; // 동 (에; 부전동)
   State: string; // 시 (예; 부산광역시)
   Latitude: string;
