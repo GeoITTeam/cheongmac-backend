@@ -1,4 +1,4 @@
-import { In, Repository } from 'typeorm';
+import { FindOperator, In, Like, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { ReserveEntity } from '../entities';
@@ -77,7 +77,91 @@ export default class ReserveRepository {
     });
   }
 
+  public async findContainsByUserNameAsync(
+    query: string,
+    searchType: 'online' | 'tel',
+    skip?: number,
+    take?: number,
+  ): Promise<[ReserveEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        userName: Like(`%${query}%`),
+        forumId: this.getForumIdBySearchType(searchType),
+      },
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
+
+  public async findContainsBySubjectAsync(
+    query: string,
+    searchType: 'online' | 'tel',
+    skip?: number,
+    take?: number,
+  ): Promise<[ReserveEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        subject: Like(`%${query}%`),
+        forumId: this.getForumIdBySearchType(searchType),
+      },
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
+
+  public async findContainsBySubjectAndContentsAsync(
+    query: string,
+    searchType: 'online' | 'tel',
+    skip?: number,
+    take?: number,
+  ): Promise<[ReserveEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: [
+        { subject: Like(`%${query}%`), forumId: this.getForumIdBySearchType(searchType) },
+        { contents: Like(`%${query}%`), forumId: this.getForumIdBySearchType(searchType) },
+      ],
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
+
+  public async findContainsByContentsAsync(
+    query: string,
+    searchType: 'online' | 'tel',
+    skip?: number,
+    take?: number,
+  ): Promise<[ReserveEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        contents: Like(`%${query}%`),
+        forumId: this.getForumIdBySearchType(searchType),
+      },
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
+
   public async updateAsync(entity: ReserveEntity): Promise<ReserveEntity> {
     return await this.entityRepo.save(entity);
+  }
+
+  private getForumIdBySearchType(searchType: 'online' | 'tel'): string | FindOperator<string> {
+    if (searchType === 'tel') {
+      return 'reserve_tel';
+    }
+
+    return In(['reserve', 'reserve_open']);
   }
 }

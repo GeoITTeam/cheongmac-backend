@@ -14,7 +14,7 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
-import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   CreateReserveInput,
   CreateReserveTelInput,
@@ -108,6 +108,98 @@ export default class ReservationsController {
   ): Promise<PaginatedItemsViewModel<ReserveTelPreviewDto>> {
     const [reserves, totalItems] = await this.reserveRepo.findTelAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toReservesTelPreview(reserves));
+  }
+
+  @Get('contains/name/type/:searchType')
+  @ApiOperation({ summary: 'name 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiParam({ name: 'searchType', enum: ['online', 'tel'] })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [ReservePreviewDto] })
+  async getReservationsContainNameAsync(
+    @Param('searchType') searchType: 'online' | 'tel',
+    @Query('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<ReservePreviewDto>> {
+    const [reserves, totalItems] = await this.reserveRepo.findContainsByUserNameAsync(
+      query,
+      searchType,
+      pageIndex * pageSize,
+      pageSize,
+    );
+    // MARK: 온라인상담에 대한 DTO만 사용 (현재 전화상담은 제거됨)
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toReservesPreview(reserves));
+  }
+
+  @Get('contains/subject/type/:searchType')
+  @ApiOperation({ summary: 'subject 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiParam({ name: 'searchType', enum: ['online', 'tel'] })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [ReservePreviewDto] })
+  async getReservationsContainSubjectAsync(
+    @Param('searchType') searchType: 'online' | 'tel',
+    @Query('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<ReservePreviewDto>> {
+    const [reserves, totalItems] = await this.reserveRepo.findContainsBySubjectAsync(
+      query,
+      searchType,
+      pageIndex * pageSize,
+      pageSize,
+    );
+    // MARK: 온라인상담에 대한 DTO만 사용 (현재 전화상담은 제거됨)
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toReservesPreview(reserves));
+  }
+
+  @Get('contains/contents/type/:searchType')
+  @ApiOperation({ summary: 'contents 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiParam({ name: 'searchType', enum: ['online', 'tel'] })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [ReservePreviewDto] })
+  async getReservationsContainContentsAsync(
+    @Param('searchType') searchType: 'online' | 'tel',
+    @Query('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<ReservePreviewDto>> {
+    const [reserves, totalItems] = await this.reserveRepo.findContainsByContentsAsync(
+      query,
+      searchType,
+      pageIndex * pageSize,
+      pageSize,
+    );
+    // MARK: 온라인상담에 대한 DTO만 사용 (현재 전화상담은 제거됨)
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toReservesPreview(reserves));
+  }
+
+  @Get('contains/both/type/:searchType')
+  @ApiOperation({ summary: 'subject 컬럼 or contents 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiParam({ name: 'searchType', enum: ['online', 'tel'] })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [ReservePreviewDto] })
+  async getReservationsContainBothAsync(
+    @Param('searchType') searchType: 'online' | 'tel',
+    @Query('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<ReservePreviewDto>> {
+    const [reserves, totalItems] = await this.reserveRepo.findContainsBySubjectAndContentsAsync(
+      query,
+      searchType,
+      pageIndex * pageSize,
+      pageSize,
+    );
+    // MARK: 온라인상담에 대한 DTO만 사용 (현재 전화상담은 제거됨)
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toReservesPreview(reserves));
   }
 
   @Post('')
