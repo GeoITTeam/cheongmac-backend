@@ -130,9 +130,28 @@ export default class BoardRepository {
     });
   }
 
+  public async findContainsByNameAsync(
+    query: string,
+    searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
+    skip?: number,
+    take?: number,
+  ): Promise<[BoardEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        name: Like(`%${query}%`),
+        forumId: this.getForumIdBySearchType(searchType),
+      },
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
+
   public async findContainsBySubjectAsync(
     query: string,
-    searchType: 'story' | 'review',
+    searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
     skip?: number,
     take?: number,
   ): Promise<[BoardEntity[], number]> {
@@ -151,7 +170,7 @@ export default class BoardRepository {
 
   public async findContainsBySubjectAndContentsAsync(
     query: string,
-    searchType: 'story' | 'review',
+    searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
     skip?: number,
     take?: number,
   ): Promise<[BoardEntity[], number]> {
@@ -176,7 +195,21 @@ export default class BoardRepository {
     return await this.entityRepo.save(entity);
   }
 
-  private getForumIdBySearchType(searchType: 'story' | 'review'): string | FindOperator<string> {
+  private getForumIdBySearchType(
+    searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
+  ): string | FindOperator<string> {
+    if (searchType === 'contribution') {
+      return 'contribution';
+    }
+    if (searchType === 'media') {
+      return 'media';
+    }
+    if (searchType === 'news') {
+      return 'news';
+    }
+    if (searchType === 'notice') {
+      return 'notice';
+    }
     if (searchType === 'review') {
       return 'care_postscript';
     }
