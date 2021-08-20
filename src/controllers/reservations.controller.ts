@@ -19,6 +19,7 @@ import {
   CreateReserveInput,
   CreateReserveTelInput,
   DeleteReserveInput,
+  IncreaseReserveHitInput,
   PaginatedItemsViewModel,
   ReserveDetailDto,
   ReservePreviewDto,
@@ -206,6 +207,31 @@ export default class ReservationsController {
     }
 
     reservation.updateCheckState(data.checkState ? '1' : '0');
+    await this.reserveRepo.updateAsync(reservation);
+
+    return true;
+  }
+
+  @Put('increase/hit')
+  @ApiOperation({ summary: '상담글 조회수 올리기' })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    type: Boolean,
+    description: '해당 상담글의 조회수가 올라갔습니다.',
+  })
+  async updateReserveHitAsync(@Body() data: IncreaseReserveHitInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException(
+        'ReservationsController.updateReserveHitAsync: 상담글 조회수 수정 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const reservation = await this.reserveRepo.findBySeqAsync(data.seq);
+    if (!reservation) {
+      throw new NotFoundException('ReservationsController.updateReserveHitAsync: 해당 상담을 찾을 수 없습니다.');
+    }
+
+    reservation.increaseHit();
     await this.reserveRepo.updateAsync(reservation);
 
     return true;

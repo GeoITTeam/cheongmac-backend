@@ -215,4 +215,8 @@ export default class ReserveEntity {
   updateCheckState(chk: '0' | '1'): void {
     this.chk = chk;
   }
+
+  increaseHit(): void {
+    this.ref += 1;
+  }
 }
