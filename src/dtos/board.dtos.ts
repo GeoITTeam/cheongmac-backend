@@ -149,7 +149,7 @@ export class UpdateBoardInput {
   isNew?: boolean;
 }
 
-export class IncreaseBoardInput {
+export class IncreaseBoardHitInput {
   @ApiProperty({ type: Number })
   seq: number;
 }

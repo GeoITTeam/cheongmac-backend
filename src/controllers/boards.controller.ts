@@ -23,7 +23,7 @@ import {
   CreateBoardTempInput,
   DeleteBoardInput,
   DeleteBoardTempInput,
-  IncreaseBoardInput,
+  IncreaseBoardHitInput,
   PaginatedItemsViewModel,
   UpdateBoardInput,
   UpdateBoardTempInput,
@@ -367,8 +367,8 @@ export default class BoardsController {
 
   @Put('increase/hit')
   @ApiOperation({ summary: '게시글 조회수 올리기' })
-  @ApiResponse({ status: HttpStatus.OK, type: BoardDetailDto, description: '해당 게시글의 조회수가 올라갔습니다.' })
-  async updateBoardHitAsync(@Body() data: IncreaseBoardInput): Promise<BoardDetailDto> {
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 게시글의 조회수가 올라갔습니다.' })
+  async updateBoardHitAsync(@Body() data: IncreaseBoardHitInput): Promise<boolean> {
     if (!data) {
       throw new BadRequestException(
         'BoardsController.updateBoardHitAsync: 게시글 조회수 수정 데이터를 찾을 수 없습니다.',
@@ -383,7 +383,7 @@ export default class BoardsController {
     board.increaseHit();
     await this.boardRepo.updateAsync(board);
 
-    return toBoardDetail(board);
+    return true;
   }
 
   @Delete('')

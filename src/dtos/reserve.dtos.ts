@@ -127,3 +127,8 @@ export class UpdateReserveCheckStateInput {
   @ApiProperty({ type: Boolean })
   checkState: boolean;
 }
+
+export class IncreaseReserveHitInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+}
