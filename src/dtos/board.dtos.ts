@@ -149,6 +149,11 @@ export class UpdateBoardInput {
   isNew?: boolean;
 }
 
+export class IncreaseBoardInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+}
+
 export class DeleteBoardInput {
   @ApiProperty({ type: Number })
   seq: number;

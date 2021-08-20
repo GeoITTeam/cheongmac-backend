@@ -310,6 +310,10 @@ export default class BoardEntity {
     }
   }
 
+  increaseHit(): void {
+    this.ref += 1;
+  }
+
   updateAttachment1(savedir1: string, userfile1: string, attfilename1: string): void {
     this.savedir1 = savedir1;
     this.userfile1 = userfile1;

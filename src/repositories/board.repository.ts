@@ -187,6 +187,25 @@ export default class BoardRepository {
     });
   }
 
+  public async findContainsByContentsAsync(
+    query: string,
+    searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
+    skip?: number,
+    take?: number,
+  ): Promise<[BoardEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        contents: Like(`%${query}%`),
+        forumId: this.getForumIdBySearchType(searchType),
+      },
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
+
   public async updateAsync(entity: BoardEntity): Promise<BoardEntity> {
     return await this.entityRepo.save(entity);
   }

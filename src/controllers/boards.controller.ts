@@ -23,6 +23,7 @@ import {
   CreateBoardTempInput,
   DeleteBoardInput,
   DeleteBoardTempInput,
+  IncreaseBoardInput,
   PaginatedItemsViewModel,
   UpdateBoardInput,
   UpdateBoardTempInput,
@@ -187,13 +188,35 @@ export default class BoardsController {
   }
 
   @Get('contains/contents/type/:searchType')
-  @ApiOperation({ summary: 'subject 컬럼 or contents 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiOperation({ summary: 'contents 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
   @ApiParam({ name: 'searchType', enum: ['story', 'contribution', 'media', 'news', 'notice', 'review'] })
   @ApiQuery({ name: 'query', type: String })
   @ApiQuery({ name: 'pageIndex', type: Number })
   @ApiQuery({ name: 'pageSize', type: Number })
   @ApiResponse({ status: HttpStatus.OK, type: [BoardPreviewDto] })
   async getBoardsContainContentsAsync(
+    @Param('searchType') searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
+    @Query('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
+    const [boards, totalItems] = await this.boardRepo.findContainsByContentsAsync(
+      query,
+      searchType,
+      pageIndex * pageSize,
+      pageSize,
+    );
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
+  }
+
+  @Get('contains/both/type/:searchType')
+  @ApiOperation({ summary: 'subject 컬럼 or contents 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiParam({ name: 'searchType', enum: ['story', 'contribution', 'media', 'news', 'notice', 'review'] })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [BoardPreviewDto] })
+  async getBoardsContainBothAsync(
     @Param('searchType') searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
     @Query('query') query: string,
     @Query('pageIndex') pageIndex = 0,
@@ -340,6 +363,27 @@ export default class BoardsController {
     await this.tempRepo.updateAsync(temp);
 
     return toBoardTempDetail(temp);
+  }
+
+  @Put('increase/hit')
+  @ApiOperation({ summary: '게시글 조회수 올리기' })
+  @ApiResponse({ status: HttpStatus.OK, type: BoardDetailDto, description: '해당 게시글의 조회수가 올라갔습니다.' })
+  async updateBoardHitAsync(@Body() data: IncreaseBoardInput): Promise<BoardDetailDto> {
+    if (!data) {
+      throw new BadRequestException(
+        'BoardsController.updateBoardHitAsync: 게시글 조회수 수정 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const board = await this.boardRepo.findBySeqAsync(data.seq);
+    if (!board) {
+      throw new NotFoundException('BoardsController.updateBoardHitAsync: 해당 게시글을 찾을 수 없습니다.');
+    }
+
+    board.increaseHit();
+    await this.boardRepo.updateAsync(board);
+
+    return toBoardDetail(board);
   }
 
   @Delete('')
