@@ -142,15 +142,37 @@ export default class BoardsController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 
+  @Get('contains/name/type/:searchType')
+  @ApiOperation({ summary: 'name 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
+  @ApiParam({ name: 'searchType', enum: ['story', 'contribution', 'media', 'news', 'notice', 'review'] })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [BoardPreviewDto] })
+  async getBoardsContainNameAsync(
+    @Param('searchType') searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
+    @Query('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
+    const [boards, totalItems] = await this.boardRepo.findContainsByNameAsync(
+      query,
+      searchType,
+      pageIndex * pageSize,
+      pageSize,
+    );
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
+  }
+
   @Get('contains/subject/type/:searchType')
   @ApiOperation({ summary: 'subject 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
-  @ApiParam({ name: 'searchType', enum: ['story', 'review'] })
+  @ApiParam({ name: 'searchType', enum: ['story', 'contribution', 'media', 'news', 'notice', 'review'] })
   @ApiQuery({ name: 'query', type: String })
   @ApiQuery({ name: 'pageIndex', type: Number })
   @ApiQuery({ name: 'pageSize', type: Number })
   @ApiResponse({ status: HttpStatus.OK, type: [BoardPreviewDto] })
   async getBoardsContainSubjectAsync(
-    @Param('searchType') searchType: 'story' | 'review',
+    @Param('searchType') searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
     @Query('query') query: string,
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
@@ -166,13 +188,13 @@ export default class BoardsController {
 
   @Get('contains/contents/type/:searchType')
   @ApiOperation({ summary: 'subject 컬럼 or contents 컬럼에 query 정보를 포함하고 있는 데이터 불러오기' })
-  @ApiParam({ name: 'searchType', enum: ['story', 'review'] })
+  @ApiParam({ name: 'searchType', enum: ['story', 'contribution', 'media', 'news', 'notice', 'review'] })
   @ApiQuery({ name: 'query', type: String })
   @ApiQuery({ name: 'pageIndex', type: Number })
   @ApiQuery({ name: 'pageSize', type: Number })
   @ApiResponse({ status: HttpStatus.OK, type: [BoardPreviewDto] })
   async getBoardsContainContentsAsync(
-    @Param('searchType') searchType: 'story' | 'review',
+    @Param('searchType') searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
     @Query('query') query: string,
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
