@@ -26,11 +26,18 @@ import {
   IncreaseBoardHitInput,
   PaginatedItemsViewModel,
   UpdateBoardInput,
+  UpdateBoardLikesInput,
   UpdateBoardTempInput,
 } from '../dtos';
-import { BoardEntity, BoardTempEntity } from '../entities';
+import { BoardEntity, BoardTempEntity, LikeEntity } from '../entities';
 import { toBoardDetail, toBoardsPreview, toBoardTempDetail, toBoardsTempPreview } from '../extensions';
-import { BoardRepository, BoardDraftRepository, BoardTempRepository, MemberRepository } from '../repositories';
+import {
+  BoardRepository,
+  BoardDraftRepository,
+  BoardTempRepository,
+  LikeRepository,
+  MemberRepository,
+} from '../repositories';
 import { BlobService } from '../shared/services';
 
 @Controller('Boards')
@@ -41,6 +48,7 @@ export default class BoardsController {
     private readonly draftRepo: BoardDraftRepository,
     private readonly memberRepo: MemberRepository,
     private readonly tempRepo: BoardTempRepository,
+    private readonly likeRepo: LikeRepository,
     private readonly blobSvc: BlobService,
   ) {}
 
@@ -382,6 +390,29 @@ export default class BoardsController {
 
     board.increaseHit();
     await this.boardRepo.updateAsync(board);
+
+    return true;
+  }
+
+  @Put('likes')
+  @ApiOperation({ summary: '게시글 좋아요 카운트 수정' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 게시글의 좋아요 정보가 수정되었습니다.' })
+  async updateBoardLikesAsync(@Body() data: UpdateBoardLikesInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException(
+        'BoardsController.updateBoardLikesAsync: 게시글 조회수 수정 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const board = await this.boardRepo.findBySeqAsync(data.boardSeq);
+    if (!board) {
+      throw new NotFoundException('BoardsController.updateBoardLikesAsync: 해당 게시글을 찾을 수 없습니다.');
+    }
+
+    board.updateLikes(data.type);
+    await this.boardRepo.updateAsync(board);
+
+    await this.likeRepo.updateByBoardAndUserSeqAsync(data.userSeq, data.boardSeq);
 
     return true;
   }

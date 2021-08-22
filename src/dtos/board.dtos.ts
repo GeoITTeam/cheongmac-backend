@@ -149,6 +149,17 @@ export class UpdateBoardInput {
   isNew?: boolean;
 }
 
+export class UpdateBoardLikesInput {
+  @ApiProperty({ type: String })
+  type: 'increase' | 'decrease';
+
+  @ApiProperty({ type: Number })
+  userSeq: number;
+
+  @ApiProperty({ type: Number })
+  boardSeq: number;
+}
+
 export class IncreaseBoardHitInput {
   @ApiProperty({ type: Number })
   seq: number;

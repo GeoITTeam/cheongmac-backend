@@ -6,6 +6,7 @@ export * from './category.dtos';
 export * from './common';
 export * from './draft.dtos';
 export * from './editor.dtos';
+export * from './like.dtos';
 export * from './mem-login.dtos';
 export * from './member.dtos';
 export * from './popup.dtos';

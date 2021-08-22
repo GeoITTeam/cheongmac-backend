@@ -4,6 +4,7 @@ export { default as BoardDraftEntity } from './board-draft.entity';
 export { default as BoardTempEntity } from './board-temp.entity';
 export { default as BoardEntity } from './board.entity';
 export { default as CategoryEntity } from './category.entity';
+export { default as LikeEntity } from './like.entity';
 export { default as LogEntranceEntity } from './log-entrance.entity';
 export { default as LogRecommendationEntity } from './log-recommendation.entity';
 export { default as MemberEntity } from './member.entity';

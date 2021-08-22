@@ -233,6 +233,10 @@ export default class BoardEntity {
   @Column({ name: 'main_avi_filename', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   mainAviFilename: string;
 
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ type: 'int', default: 0 })
+  likes: number;
+
   constructor(
     forumId: string,
     cate1: number,
@@ -337,5 +341,14 @@ export default class BoardEntity {
 
   updateNewState(chkNew = '0'): void {
     this.chkNew = chkNew;
+  }
+
+  updateLikes(type: 'increase' | 'decrease'): void {
+    if (type === 'increase') {
+      this.likes += 1;
+    }
+    if (type === 'decrease') {
+      this.likes -= 1;
+    }
   }
 }
