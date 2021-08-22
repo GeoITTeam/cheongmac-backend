@@ -150,7 +150,7 @@ export class UpdateBoardInput {
 }
 
 export class UpdateBoardLikesInput {
-  @ApiProperty({ type: String })
+  @ApiProperty({ enum: ['increase', 'decrease'] })
   type: 'increase' | 'decrease';
 
   @ApiProperty({ type: Number })
