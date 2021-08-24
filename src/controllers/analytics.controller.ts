@@ -25,8 +25,8 @@ export default class AnalyticsController {
     }
     const lookUp = await this.lookUpSvc.getLoopUpInfoAsync(data.userIp);
     const newEntity = new LogEntranceEntity(
-      data.keyword,
       data.userIp,
+      data.keyword,
       lookUp?.Region,
       lookUp?.City,
       lookUp?.Latitude,
