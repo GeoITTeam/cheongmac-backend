@@ -21,7 +21,7 @@ export default class IPLoopUpService {
     try {
       const res = await axios.get<MelissaResultType>(
         // eslint-disable-next-line max-len
-        `https://globalip.melissadata.net/v4/iplocation/doiplocation?id=PZfAIunCFB6Ub2toAUl8eE**nSAcwXpxhQ0PC2lXxuDAZ-**&ip=${ip}`,
+        `https://globalip.melissadata.net/v4/web/iplocation/doiplocation?id=PZfAIunCFB6Ub2toAUl8eE**nSAcwXpxhQ0PC2lXxuDAZ-**&ip=${ip}`,
       );
 
       return res.data.Records[0];
