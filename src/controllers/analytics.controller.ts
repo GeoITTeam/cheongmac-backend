@@ -27,11 +27,11 @@ export default class AnalyticsController {
     const newEntity = new LogEntranceEntity(
       data.keyword,
       data.userIp,
-      lookUp?.State,
+      lookUp?.Region,
       lookUp?.City,
       lookUp?.Latitude,
       lookUp?.Longitude,
-      lookUp?.Domain,
+      lookUp?.DomainName,
       lookUp?.ConnectionType,
     );
 
