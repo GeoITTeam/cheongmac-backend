@@ -46,8 +46,8 @@ export default class LogEntranceEntity {
   signdate: number;
 
   constructor(
-    keyword: string,
     userIp: string,
+    keyword = '',
     city = '',
     dong = '',
     latitude = '',
@@ -55,8 +55,8 @@ export default class LogEntranceEntity {
     provider = '',
     connectionType = '',
   ) {
-    this.keyword = keyword;
     this.userIp = userIp;
+    this.keyword = keyword;
     this.city = city;
     this.dong = dong;
     this.latitude = latitude;
