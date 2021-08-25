@@ -27,6 +27,7 @@ export const toBoardPreview = (entity: BoardEntity): BoardPreviewDto => ({
   forumId: entity.forumId,
   name: entity.name,
   subject: entity.subject,
+  preview: entity.preview,
   thumbnailUrl: `${entity.savedir}${entity.attfilename}`,
   ref: entity.ref,
   isNew: entity.chkNew === '1',
