@@ -237,6 +237,10 @@ export default class BoardEntity {
   @Column({ type: 'int', default: 0 })
   likes: number;
 
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ type: 'int', default: 0 })
+  isHero: number;
+
   @OneToMany('crm_likes', 'board')
   likeEntities: any[];
 
@@ -353,5 +357,9 @@ export default class BoardEntity {
     if (type === 'decrease') {
       this.likes -= 1;
     }
+  }
+
+  updateHero(isHero: boolean): void {
+    this.isHero = isHero ? 1 : 0;
   }
 }
