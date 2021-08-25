@@ -67,6 +67,9 @@ export class BoardPreviewDto {
   subject: string;
 
   @ApiProperty({ type: String })
+  preview: string;
+
+  @ApiProperty({ type: String })
   thumbnailUrl: string;
 
   @ApiProperty({ type: Number })
