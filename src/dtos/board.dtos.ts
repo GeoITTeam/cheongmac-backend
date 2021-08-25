@@ -154,7 +154,7 @@ export class UpdateBoardLikesInput {
   type: 'increase' | 'decrease';
 
   @ApiProperty({ type: Number })
-  userSeq: number;
+  memberSeq: number;
 
   @ApiProperty({ type: Number })
   boardSeq: number;

@@ -1,4 +1,16 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { BoardPreviewDto } from './board.dtos';
+
+export class LikeWithBoardDto {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: Date })
+  createdAt: Date;
+
+  @ApiProperty({ type: BoardPreviewDto })
+  board: BoardPreviewDto;
+}
 
 export class CreateLikeInput {
   @ApiProperty({ type: Number })

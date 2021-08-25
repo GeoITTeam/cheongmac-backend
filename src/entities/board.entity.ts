@@ -1,5 +1,5 @@
 import DayJS from 'dayjs';
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import { getDirectoryFromURL, getFileNameFromURL, stringTransformer } from '@/utils';
 
@@ -236,6 +236,9 @@ export default class BoardEntity {
   @ApiProperty({ type: Number, default: 0 })
   @Column({ type: 'int', default: 0 })
   likes: number;
+
+  @OneToMany('crm_likes', 'board')
+  likeEntities: any[];
 
   constructor(
     forumId: string,
