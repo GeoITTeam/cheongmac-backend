@@ -36,8 +36,8 @@ export default class BoardEntity {
 
   /**
    * contribution; 1: 봉사 / 2: 기부
-   * news; 1: 연구 / 2: 학회
-   * media; 1: 방송 / 2: 기사
+   * news; 1: 학히 / 2: 연구
+   * media; 1: 기사 / 2: 방송
    * notice; 1: 공지 / 2: 소식
    * care_postscript: 항상 0
    */
