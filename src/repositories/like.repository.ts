@@ -22,14 +22,18 @@ export default class LikeRepository {
     await this.entityRepo.delete(entity);
   }
 
+  public async deleteByMemberSeqAsync(memberSeq: number): Promise<void> {
+    await this.entityRepo.delete({ memberSeq });
+  }
+
   public async deleteByBoardSeqAsync(boardSeq: number): Promise<void> {
     await this.entityRepo.delete({ boardSeq });
   }
 
-  public async findByBoardAndUserSeqAsync(userSeq: number, boardSeq: number): Promise<LikeEntity | undefined> {
+  public async findByBoardAndMemberSeqAsync(memberSeq: number, boardSeq: number): Promise<LikeEntity | undefined> {
     return await this.entityRepo.findOne({
       where: {
-        userSeq,
+        memberSeq,
         boardSeq,
       },
     });
@@ -43,10 +47,19 @@ export default class LikeRepository {
     });
   }
 
-  public async findByUserSeqAsync(userSeq: number): Promise<LikeEntity[]> {
+  public async findByMemberSeqAsync(memberSeq: number, includeBoard = false): Promise<LikeEntity[]> {
+    if (includeBoard) {
+      return await this.entityRepo.find({
+        where: {
+          memberSeq,
+        },
+        relations: ['board'],
+      });
+    }
+
     return await this.entityRepo.find({
       where: {
-        userSeq,
+        memberSeq,
       },
     });
   }
@@ -55,10 +68,10 @@ export default class LikeRepository {
     return await this.entityRepo.save(entity);
   }
 
-  public async updateByBoardAndUserSeqAsync(userSeq: number, boardSeq: number): Promise<void> {
-    const existing = await this.findByBoardAndUserSeqAsync(userSeq, boardSeq);
+  public async updateByBoardAndMemberSeqAsync(memberSeq: number, boardSeq: number): Promise<void> {
+    const existing = await this.findByBoardAndMemberSeqAsync(memberSeq, boardSeq);
     if (!existing) {
-      const newLike = new LikeEntity(userSeq, boardSeq);
+      const newLike = new LikeEntity(memberSeq, boardSeq);
       await this.createAsync(newLike);
     } else {
       await this.deleteByEntityAsync(existing);

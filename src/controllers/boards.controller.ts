@@ -24,13 +24,20 @@ import {
   DeleteBoardInput,
   DeleteBoardTempInput,
   IncreaseBoardHitInput,
+  LikeWithBoardDto,
   PaginatedItemsViewModel,
   UpdateBoardInput,
   UpdateBoardLikesInput,
   UpdateBoardTempInput,
 } from '../dtos';
-import { BoardEntity, BoardTempEntity, LikeEntity } from '../entities';
-import { toBoardDetail, toBoardsPreview, toBoardTempDetail, toBoardsTempPreview } from '../extensions';
+import { BoardEntity, BoardTempEntity } from '../entities';
+import {
+  toBoardDetail,
+  toBoardsPreview,
+  toBoardTempDetail,
+  toBoardsTempPreview,
+  toLikesWithBoard,
+} from '../extensions';
 import {
   BoardRepository,
   BoardDraftRepository,
@@ -269,6 +276,15 @@ export default class BoardsController {
     return toBoardsTempPreview(temps);
   }
 
+  @Get('likes/member/:memberSeq')
+  @ApiOperation({ summary: '좋아요 정보 불러오기 by member seq' })
+  @ApiResponse({ status: HttpStatus.OK, type: [LikeWithBoardDto] })
+  async getLikesByMemberSeqAsync(@Param('memberSeq') memberSeq: number): Promise<LikeWithBoardDto[]> {
+    const likes = await this.likeRepo.findByMemberSeqAsync(memberSeq, true);
+
+    return toLikesWithBoard(likes);
+  }
+
   @Post('')
   @ApiOperation({ summary: '게시글 등록' })
   @ApiResponse({ status: HttpStatus.OK, type: BoardDetailDto, description: '새로운 게시글이 등록되었습니다.' })
@@ -412,7 +428,7 @@ export default class BoardsController {
     board.updateLikes(data.type);
     await this.boardRepo.updateAsync(board);
 
-    await this.likeRepo.updateByBoardAndUserSeqAsync(data.userSeq, data.boardSeq);
+    await this.likeRepo.updateByBoardAndMemberSeqAsync(data.memberSeq, data.boardSeq);
 
     return true;
   }
