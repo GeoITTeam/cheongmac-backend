@@ -94,6 +94,10 @@ export default class PopupEntity {
   @Column({ type: 'int', default: 0 })
   signdate: number;
 
+  @ApiProperty({ type: Number })
+  @Column({ type: 'int', default: 0 })
+  sildetime: number;
+
   constructor(title: string, imageUrl = '', attfileLink = '', subject = '') {
     this.title = title;
     this.contents = subject;
@@ -101,7 +105,7 @@ export default class PopupEntity {
     this.chkdisplay = '1';
     this.signdate = DayJS(new Date()).unix();
 
-    if (imageUrl !== '') {
+    if (imageUrl && imageUrl !== '') {
       this.userfile = getFileNameFromURL(imageUrl);
       this.savedir = getDirectoryFromURL(imageUrl);
     }
