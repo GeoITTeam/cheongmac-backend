@@ -65,6 +65,18 @@ export default class BoardRepository {
     });
   }
 
+  public async findCareReviewHeroAsync(): Promise<BoardEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        forumId: 'care_postscript',
+        isHero: 1,
+      },
+      order: {
+        signdate: 'DESC',
+      },
+    });
+  }
+
   public async findContributionAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
