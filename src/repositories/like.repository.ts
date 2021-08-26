@@ -68,11 +68,17 @@ export default class LikeRepository {
     return await this.entityRepo.save(entity);
   }
 
-  public async updateByBoardAndMemberSeqAsync(memberSeq: number, boardSeq: number): Promise<void> {
+  public async updateByBoardAndMemberSeqAsync(isIncrease: boolean, memberSeq: number, boardSeq: number): Promise<void> {
     const existing = await this.findByBoardAndMemberSeqAsync(memberSeq, boardSeq);
     if (!existing) {
       const newLike = new LikeEntity(memberSeq, boardSeq);
       await this.createAsync(newLike);
+
+      return;
+    }
+    if (existing && isIncrease) {
+      existing.increaseCount();
+      await this.updateAsync(existing);
     } else {
       await this.deleteByEntityAsync(existing);
     }

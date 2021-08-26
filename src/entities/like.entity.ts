@@ -18,6 +18,10 @@ export default class LikeEntity {
   boardSeq: number;
 
   @ApiProperty({ type: Number })
+  @Column({ type: 'int', default: 1 })
+  count: number;
+
+  @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
   signdate: number;
 
@@ -25,9 +29,14 @@ export default class LikeEntity {
   @JoinColumn({ name: 'board_seq' })
   board: BoardEntity;
 
-  constructor(memberSeq: number, boardSeq: number) {
+  constructor(memberSeq: number, boardSeq: number, count = 1) {
     this.memberSeq = memberSeq;
     this.boardSeq = boardSeq;
+    this.count = count;
     this.signdate = DayJS(new Date()).unix();
+  }
+
+  increaseCount(): void {
+    this.count += 1;
   }
 }

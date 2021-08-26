@@ -429,7 +429,7 @@ export default class BoardsController {
     board.updateLikes(data.type);
     await this.boardRepo.updateAsync(board);
 
-    await this.likeRepo.updateByBoardAndMemberSeqAsync(data.memberSeq, data.boardSeq);
+    await this.likeRepo.updateByBoardAndMemberSeqAsync(data.type === 'increase', data.memberSeq, data.boardSeq);
 
     return true;
   }
