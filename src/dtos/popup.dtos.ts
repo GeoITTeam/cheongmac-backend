@@ -20,7 +20,7 @@ export class PopupDetailDto {
   isActive: boolean;
 
   @ApiProperty({ type: Number })
-  sildetime: number;
+  slidetime: number;
 }
 
 export class PopupPreviewDto {
@@ -43,7 +43,7 @@ export class PopupPreviewDto {
   isActive: boolean;
 
   @ApiProperty({ type: Number })
-  sildetime: number;
+  slidetime: number;
 
   @ApiProperty({ type: Date })
   updatedAt: Date;
@@ -63,7 +63,7 @@ export class CreatePopupInput {
   attfileLink?: string;
 
   @ApiProperty({ type: Number })
-  sildetime?: number;
+  slidetime?: number;
 }
 
 export class DeletePopupInput {
@@ -88,7 +88,7 @@ export class UpdatePopupInput {
   attfileLink?: string;
 
   @ApiProperty({ type: Number })
-  sildetime: number;
+  slidetime: number;
 }
 
 export class UpdatePopupActiveInput {

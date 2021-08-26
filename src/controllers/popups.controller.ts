@@ -84,7 +84,7 @@ export default class PopupsController {
       throw new ForbiddenException('PopupsController.createPopupAsync: 이미 3개의 팝업이 활성화 되어 있습니다.');
     }
 
-    const newEntity = new PopupEntity(data.title, data.imageUrl, data.attfileLink, data.subject, data.sildetime);
+    const newEntity = new PopupEntity(data.title, data.imageUrl, data.attfileLink, data.subject, data.slidetime);
     const newPopup = await this.popupRepo.createAsync(newEntity);
 
     return toPopupPreview(newPopup);
@@ -103,7 +103,7 @@ export default class PopupsController {
       throw new NotFoundException('PopupsController.updatePopupAsync: 해당 팝업을 찾을 수 없습니다.');
     }
 
-    popup.updateInfo(data.title, data.imageUrl, data.sildetime, data.attfileLink, data.subject);
+    popup.updateInfo(data.title, data.imageUrl, data.slidetime, data.attfileLink, data.subject);
     await this.popupRepo.updateAsync(popup);
 
     return toPopupDetail(popup);
