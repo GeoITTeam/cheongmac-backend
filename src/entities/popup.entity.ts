@@ -96,15 +96,15 @@ export default class PopupEntity {
 
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 4000 })
-  sildetime: number;
+  slidetime: number;
 
-  constructor(title: string, imageUrl = '', attfileLink = '', subject = '', sildetime = 4000) {
+  constructor(title: string, imageUrl = '', attfileLink = '', subject = '', slidetime = 4000) {
     this.title = title;
     this.contents = subject;
     this.attfileLink = attfileLink;
     this.chkdisplay = '1';
     this.signdate = DayJS(new Date()).unix();
-    this.sildetime = sildetime;
+    this.slidetime = slidetime;
 
     if (imageUrl && imageUrl !== '') {
       this.userfile = getFileNameFromURL(imageUrl);
@@ -112,13 +112,13 @@ export default class PopupEntity {
     }
   }
 
-  updateInfo(title: string, imageUrl: string, sildetime: number, attfileLink = '', subject = ''): void {
+  updateInfo(title: string, imageUrl: string, slidetime: number, attfileLink = '', subject = ''): void {
     this.title = title;
     this.contents = subject;
     this.userfile = imageUrl && imageUrl !== '' ? getFileNameFromURL(imageUrl) : '';
     this.savedir = imageUrl && imageUrl !== '' ? getDirectoryFromURL(imageUrl) : '';
     this.attfileLink = attfileLink;
-    this.sildetime = sildetime;
+    this.slidetime = slidetime;
   }
 
   updateActive(isActive: boolean): void {
