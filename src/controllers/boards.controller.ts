@@ -364,6 +364,7 @@ export default class BoardsController {
       data.preview,
       data.thumbnailUrl,
       data.isNew,
+      data.isHero,
     );
     await this.boardRepo.updateAsync(board);
 
