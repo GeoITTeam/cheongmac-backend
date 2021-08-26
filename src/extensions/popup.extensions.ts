@@ -9,6 +9,7 @@ export const toPopupDetail = (entity: PopupEntity): PopupDetailDto => ({
   imageUrl: `${entity.savedir}${entity.userfile}`,
   attfileLink: entity.attfileLink,
   isActive: entity.chkdisplay === '1',
+  sildetime: entity.sildetime,
 });
 
 export const toPopupPreview = (entity: PopupEntity): PopupPreviewDto => ({
@@ -18,6 +19,7 @@ export const toPopupPreview = (entity: PopupEntity): PopupPreviewDto => ({
   imageUrl: `${entity.savedir}${entity.userfile}`,
   attfileLink: entity.attfileLink,
   isActive: entity.chkdisplay === '1',
+  sildetime: entity.sildetime,
   updatedAt: DayJS.unix(entity.signdate).toDate(),
 });
 

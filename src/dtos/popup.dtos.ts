@@ -18,6 +18,9 @@ export class PopupDetailDto {
 
   @ApiProperty({ type: Boolean })
   isActive: boolean;
+
+  @ApiProperty({ type: Number })
+  sildetime: number;
 }
 
 export class PopupPreviewDto {
@@ -39,6 +42,9 @@ export class PopupPreviewDto {
   @ApiProperty({ type: Boolean })
   isActive: boolean;
 
+  @ApiProperty({ type: Number })
+  sildetime: number;
+
   @ApiProperty({ type: Date })
   updatedAt: Date;
 }
@@ -55,6 +61,9 @@ export class CreatePopupInput {
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   attfileLink?: string;
+
+  @ApiProperty({ type: Number })
+  sildetime?: number;
 }
 
 export class DeletePopupInput {
@@ -77,6 +86,9 @@ export class UpdatePopupInput {
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   attfileLink?: string;
+
+  @ApiProperty({ type: Number })
+  sildetime: number;
 }
 
 export class UpdatePopupActiveInput {
