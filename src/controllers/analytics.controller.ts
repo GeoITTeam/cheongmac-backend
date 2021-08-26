@@ -37,6 +37,7 @@ export default class AnalyticsController {
       lookUp?.Longitude,
       lookUp?.DomainName,
       lookUp?.ConnectionType,
+      data.platform,
     );
 
     await this.entranceRepo.createAsync(newEntity);
@@ -63,6 +64,7 @@ export default class AnalyticsController {
       lookUp?.Longitude,
       lookUp?.DomainName,
       lookUp?.ConnectionType,
+      data.platform,
     );
 
     await this.entrancePoRepo.createAsync(newEntity);
