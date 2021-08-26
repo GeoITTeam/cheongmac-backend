@@ -10,10 +10,6 @@ export default class LogEntranceEntity {
   seq: number;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'keyword', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
-  keyword: string;
-
-  @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'user_ip', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   userIp: string;
 
@@ -45,18 +41,8 @@ export default class LogEntranceEntity {
   @Column({ type: 'int', default: 0 })
   signdate: number;
 
-  constructor(
-    userIp: string,
-    keyword = '',
-    city = '',
-    dong = '',
-    latitude = '',
-    longitude = '',
-    provider = '',
-    connectionType = '',
-  ) {
+  constructor(userIp: string, city = '', dong = '', latitude = '', longitude = '', provider = '', connectionType = '') {
     this.userIp = userIp;
-    this.keyword = keyword;
     this.city = city;
     this.dong = dong;
     this.latitude = latitude;

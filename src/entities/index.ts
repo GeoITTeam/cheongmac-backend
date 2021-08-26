@@ -6,6 +6,7 @@ export { default as BoardEntity } from './board.entity';
 export { default as CategoryEntity } from './category.entity';
 export { default as LikeEntity } from './like.entity';
 export { default as LogEntranceEntity } from './log-entrance.entity';
+export { default as LogEntrancePowerEntity } from './log-entrance-power.entity';
 export { default as LogRecommendationEntity } from './log-recommendation.entity';
 export { default as MemberEntity } from './member.entity';
 export { default as MemLoginEntity } from './memlogin.entity';

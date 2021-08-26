@@ -1,8 +1,8 @@
 import { BadRequestException, Body, Controller, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CreateLogEntranceInput, CreateLogRecommendationInput } from '../dtos';
-import { LogEntranceEntity, LogRecommendationEntity } from '../entities';
-import { LogEntranceRepository, LogRecommendationRepository } from '../repositories';
+import { CreateLogEntranceInput, CreateLogEntrancePowerLinkInput, CreateLogRecommendationInput } from '../dtos';
+import { LogEntranceEntity, LogEntrancePowerEntity, LogRecommendationEntity } from '../entities';
+import { LogEntranceRepository, LogEntrancePowerRepository, LogRecommendationRepository } from '../repositories';
 import { IPLoopUpService } from '../shared/services';
 
 @Controller('Analytics')
@@ -11,6 +11,7 @@ export default class AnalyticsController {
   constructor(
     private readonly lookUpSvc: IPLoopUpService,
     private readonly entranceRepo: LogEntranceRepository,
+    private readonly entrancePoRepo: LogEntrancePowerRepository,
     private readonly recomRepo: LogRecommendationRepository,
   ) {}
 
@@ -24,7 +25,36 @@ export default class AnalyticsController {
       );
     }
     const lookUp = await this.lookUpSvc.getLoopUpInfoAsync(data.userIp);
+    if (lookUp?.Region === 'Gyeonggi-Do') {
+      return false;
+    }
+
     const newEntity = new LogEntranceEntity(
+      data.userIp,
+      lookUp?.Region,
+      lookUp?.City,
+      lookUp?.Latitude,
+      lookUp?.Longitude,
+      lookUp?.DomainName,
+      lookUp?.ConnectionType,
+    );
+
+    await this.entranceRepo.createAsync(newEntity);
+
+    return true;
+  }
+
+  @Post('entrance/powerLink')
+  @ApiOperation({ summary: '페이지 입장 로그 생성 (파워링크 전용)' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '새로운 로그가 생성 되었습니다.' })
+  async createEntrancePowerAsync(@Body() data: CreateLogEntrancePowerLinkInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException(
+        'AnalyticsController.createEntranceAsync: 페이지 입장 로그 생성데이터를 찾을 수 없습니다.',
+      );
+    }
+    const lookUp = await this.lookUpSvc.getLoopUpInfoAsync(data.userIp);
+    const newEntity = new LogEntrancePowerEntity(
       data.userIp,
       data.keyword,
       lookUp?.Region,
@@ -35,7 +65,7 @@ export default class AnalyticsController {
       lookUp?.ConnectionType,
     );
 
-    await this.entranceRepo.createAsync(newEntity);
+    await this.entrancePoRepo.createAsync(newEntity);
 
     return true;
   }
