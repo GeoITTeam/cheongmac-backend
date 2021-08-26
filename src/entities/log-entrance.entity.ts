@@ -37,11 +37,24 @@ export default class LogEntranceEntity {
   @Column({ name: 'connection_type', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   connectionType: string;
 
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  platform: string;
+
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
   signdate: number;
 
-  constructor(userIp: string, city = '', dong = '', latitude = '', longitude = '', provider = '', connectionType = '') {
+  constructor(
+    userIp: string,
+    city = '',
+    dong = '',
+    latitude = '',
+    longitude = '',
+    provider = '',
+    connectionType = '',
+    platform = '',
+  ) {
     this.userIp = userIp;
     this.city = city;
     this.dong = dong;
@@ -49,6 +62,7 @@ export default class LogEntranceEntity {
     this.longitude = longitude;
     this.provider = provider;
     this.connectionType = connectionType;
+    this.platform = platform;
     this.signdate = DayJS(new Date()).unix();
   }
 }
