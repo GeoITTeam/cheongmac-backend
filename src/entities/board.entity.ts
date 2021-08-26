@@ -301,6 +301,7 @@ export default class BoardEntity {
     preview?: string,
     imageUrl?: string,
     isNew?: boolean,
+    isHero?: boolean,
   ): void {
     this.forumId = forumId;
     this.cate1 = cate1;
@@ -318,6 +319,9 @@ export default class BoardEntity {
     }
     if (isNew !== undefined) {
       this.chkNew = isNew ? '1' : '0';
+    }
+    if (isHero !== undefined) {
+      this.isHero = isHero ? 1 : 0;
     }
   }
 

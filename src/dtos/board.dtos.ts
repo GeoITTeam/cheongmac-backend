@@ -25,8 +25,14 @@ export class BoardDetailDto {
   @ApiProperty({ type: Number })
   ref: number;
 
+  @ApiProperty({ type: Number })
+  likes: number;
+
   @ApiProperty({ type: Boolean })
   isNew: boolean;
+
+  @ApiProperty({ type: Boolean })
+  isHero: boolean;
 
   @ApiProperty({ type: String, nullable: true })
   atthacmentUrl1?: string;
@@ -75,8 +81,14 @@ export class BoardPreviewDto {
   @ApiProperty({ type: Number })
   ref: number;
 
+  @ApiProperty({ type: Number })
+  likes: number;
+
   @ApiProperty({ type: Boolean })
   isNew: boolean;
+
+  @ApiProperty({ type: Boolean })
+  isHero: boolean;
 
   @ApiProperty({ type: Date })
   createdAt: Date;
@@ -150,6 +162,9 @@ export class UpdateBoardInput {
 
   @ApiProperty({ type: Boolean, nullable: true })
   isNew?: boolean;
+
+  @ApiProperty({ type: Boolean, nullable: true })
+  isHero?: boolean;
 }
 
 export class UpdateBoardLikesInput {
