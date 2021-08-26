@@ -93,6 +93,15 @@ export default class BoardsController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toBoardsPreview(boards));
   }
 
+  @Get('careReview/hero')
+  @ApiOperation({ summary: 'Hero 섹션의 치료후기 데이터 불러오기' })
+  @ApiResponse({ status: HttpStatus.OK, type: [BoardPreviewDto] })
+  async getCareReviewHeroAsync(): Promise<BoardPreviewDto[]> {
+    const boards = await this.boardRepo.findCareReviewHeroAsync();
+
+    return toBoardsPreview(boards);
+  }
+
   @Get('story')
   @ApiOperation({ summary: '청맥이야기 데이터 불러오기 (공지사항, 착한청맥, 청맥뉴스, 연구학회)' })
   @ApiQuery({ name: 'pageIndex', type: Number })
