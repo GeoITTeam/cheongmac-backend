@@ -10,6 +10,10 @@ export default class MemLoginRepository {
     private readonly entityRepo: Repository<MemLoginEntity>,
   ) {}
 
+  public async createAsync(entity: MemLoginEntity): Promise<MemLoginEntity> {
+    return await this.entityRepo.save(entity);
+  }
+
   public async findAllAsync(): Promise<MemLoginEntity[]> {
     return await this.entityRepo.find({ take: 300 });
   }

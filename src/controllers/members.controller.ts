@@ -18,17 +18,17 @@ import {
   DeleteMemberInput,
   MemberDetailDto,
   MemberPreviewDto,
-  MemLoginPreviewDto,
   PaginatedItemsViewModel,
   SignInInput,
+  SignOutInput,
   SignUpInput,
   UpdateRankInput,
   UpdateVisitInput,
   UpdateMemberInput,
 } from '../dtos';
-import { toMemberDetail, toMemberPreview, toMembersPreview, toMemLoginsPreview } from '../extensions';
+import { toMemberDetail, toMemberPreview, toMembersPreview } from '../extensions';
 import { MemberRepository, MemLoginRepository } from '../repositories';
-import { MemberEntity } from '../entities';
+import { MemberEntity, MemLoginEntity } from '../entities';
 
 @Controller('Members')
 @ApiTags('Members')
@@ -47,6 +47,7 @@ export default class MembersController {
     return toMemberDetail(member);
   }
 
+  /*
   @Get('')
   @ApiOperation({ summary: '모든 유저 데이터 불러오기' })
   @ApiQuery({ name: 'pageIndex', type: Number })
@@ -59,6 +60,7 @@ export default class MembersController {
     const [members, totalItems] = await this.memberRepo.findAllAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
+  */
 
   @Get('active')
   @ApiOperation({ summary: '사용중인 유저 데이터 불러오기 (관리자, 매니저, 일반유저)' })
@@ -110,6 +112,27 @@ export default class MembersController {
   ): Promise<PaginatedItemsViewModel<MemberPreviewDto>> {
     const [members, totalItems] = await this.memberRepo.findWithdrawalAsync(pageIndex * pageSize, pageSize);
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
+  }
+
+  @Get('single/id/:id')
+  @ApiOperation({ summary: 'id 컬럼과 값이 일치하는 데이터 불러오기 (Single)' })
+  @ApiResponse({ status: HttpStatus.OK, type: MemberDetailDto })
+  async getMemberByIdAsync(@Param('id') id: string): Promise<MemberDetailDto> {
+    const member = await this.memberRepo.findByIdAsync(id);
+    if (!member) {
+      throw new NotFoundException('MembersContoller.getMemberByIdAsync: Member Not Found');
+    }
+
+    return toMemberDetail(member);
+  }
+
+  @Get('multiple/hp/:hp')
+  @ApiOperation({ summary: 'hp 컬럼과 값이 일치하는 데이터 불러오기' })
+  @ApiResponse({ status: HttpStatus.OK, type: [MemberPreviewDto] })
+  async getMemberByHPAsync(@Param('hp') hp: string): Promise<MemberPreviewDto[]> {
+    const members = await this.memberRepo.findMultipleByHPAsync(hp);
+
+    return toMembersPreview(members);
   }
 
   @Get('contains/hp/type/:userType')
@@ -178,14 +201,6 @@ export default class MembersController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toMembersPreview(members));
   }
 
-  @Get('history')
-  @ApiOperation({ summary: '모든 유저 로그인 히스토리 불러오기' })
-  @ApiResponse({ status: HttpStatus.OK, type: [MemLoginPreviewDto] })
-  async getAllHistoriesAsync(): Promise<MemLoginPreviewDto[]> {
-    const histories = await this.memLoginRepo.findAllAsync();
-    return toMemLoginsPreview(histories);
-  }
-
   @Delete('')
   @ApiOperation({ summary: '특정 유저의 데이터 삭제' })
   async deleteMember(@Body() data: DeleteMemberInput): Promise<boolean> {
@@ -219,7 +234,32 @@ export default class MembersController {
       throw new UnauthorizedException('MembersController.signInAsync: 비밀번호가 올바르지 않습니다.');
     }
 
+    member.increaseVisit();
+    await this.memberRepo.updateAsync(member);
+
+    const newHistory = new MemLoginEntity(member.id, true, data.userIp);
+    await this.memLoginRepo.createAsync(newHistory);
+
     return toMemberDetail(member);
+  }
+
+  @Post('signOut')
+  @ApiOperation({ summary: '로그아웃' })
+  @ApiResponse({ status: HttpStatus.OK, type: MemberDetailDto, description: '로그아웃이 완료되었습니다.' })
+  async signOutAsync(@Body() data: SignOutInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException('MembersController.signOutAsync: 로그아웃 데이터를 찾을 수 없습니다.');
+    }
+
+    const member = await this.memberRepo.findByIdAsync(data.id);
+    if (!member) {
+      return false;
+    }
+
+    const newHistory = new MemLoginEntity(member.id, false, data.userIp);
+    await this.memLoginRepo.createAsync(newHistory);
+
+    return true;
   }
 
   @Post('signUp')

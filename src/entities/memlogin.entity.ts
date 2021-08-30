@@ -1,3 +1,4 @@
+import DayJS from 'dayjs';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import { stringTransformer } from '@/utils';
@@ -27,4 +28,11 @@ export default class MemLoginEntity {
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   connReferer: string;
+
+  constructor(userCode: string, isSignIn: boolean, connIP = '') {
+    this.userCode = userCode;
+    this.connDate = DayJS(new Date()).unix();
+    this.connIP = connIP;
+    this.connReferer = isSignIn ? '1' : '2';
+  }
 }

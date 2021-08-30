@@ -58,6 +58,17 @@ export class SignInInput {
 
   @ApiProperty({ type: String, maxLength: 255 })
   passwd: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  userIp?: string;
+}
+
+export class SignOutInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  id: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  userIp?: string;
 }
 
 export class SignUpInput {
