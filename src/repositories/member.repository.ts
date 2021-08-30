@@ -38,6 +38,22 @@ export default class MemberRepository {
     });
   }
 
+  public async findByHPAsync(hp: string): Promise<MemberEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        hp,
+      },
+    });
+  }
+
+  public async findMultipleByHPAsync(hp: string): Promise<MemberEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        hp,
+      },
+    });
+  }
+
   public async findAllAsync(skip?: number, take?: number): Promise<[MemberEntity[], number]> {
     return await this.entityRepo.findAndCount({
       order: {
