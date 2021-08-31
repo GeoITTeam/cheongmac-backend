@@ -33,7 +33,9 @@ export default class BoardRepository {
     });
   }
 
-  public async findWithPrevNextAsync(seq: number): Promise<[BoardEntity, BoardEntity, BoardEntity]> {
+  public async findWithPrevNextAsync(
+    seq: number,
+  ): Promise<[BoardEntity | undefined, BoardEntity, BoardEntity | undefined]> {
     const bySeq = await this.findBySeqAsync(seq);
     if (!bySeq) {
       throw new NotFoundException('BoardRepository.findCursorPagedAsync: Board Not Found');
@@ -66,7 +68,11 @@ export default class BoardRepository {
     });
     const prevPageResult = await prevPagePaginator.paginate(queryBuilder.clone());
 
-    return [nextPageResult.data[0], bySeq, prevPageResult.data[0]];
+    return [
+      nextPageResult.data.length > 0 ? nextPageResult.data[0] : undefined,
+      bySeq,
+      prevPageResult.data.length > 0 ? prevPageResult.data[0] : undefined,
+    ];
   }
 
   public async findAllAsync(): Promise<BoardEntity[]> {
