@@ -29,6 +29,7 @@ import {
   UpdateBoardInput,
   UpdateBoardLikesInput,
   UpdateBoardTempInput,
+  WithPrevNext,
 } from '../dtos';
 import { BoardEntity, BoardTempEntity } from '../entities';
 import {
@@ -77,6 +78,19 @@ export default class BoardsController {
     }
 
     return toBoardDetail(board);
+  }
+
+  @Get('prev/next/seq/:seq')
+  @ApiOperation({ summary: '특정 게시글 데이터 불러오기 by seq with 다음글, 이전글' })
+  @ApiResponse({ status: HttpStatus.OK, type: BoardDetailDto })
+  async getBoardWithPrevNextAsync(@Param('seq') seq: number): Promise<WithPrevNext<BoardDetailDto>> {
+    const res = await this.boardRepo.findWithPrevNextAsync(seq);
+
+    return {
+      prev: toBoardDetail(res[0]),
+      current: toBoardDetail(res[1]),
+      next: toBoardDetail(res[2]),
+    };
   }
 
   @Get('careReview')
