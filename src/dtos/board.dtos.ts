@@ -66,6 +66,9 @@ export class BoardPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   forumId: string;
 
+  @ApiProperty({ type: Number })
+  cate1: number;
+
   @ApiProperty({ type: String, maxLength: 255 })
   name: string;
 
