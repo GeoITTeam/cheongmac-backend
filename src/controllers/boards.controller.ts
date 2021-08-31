@@ -87,9 +87,9 @@ export default class BoardsController {
     const res = await this.boardRepo.findWithPrevNextAsync(seq);
 
     return {
-      prev: toBoardDetail(res[0]),
+      prev: res[0] ? toBoardDetail(res[0]) : null,
       current: toBoardDetail(res[1]),
-      next: toBoardDetail(res[2]),
+      next: res[2] ? toBoardDetail(res[2]) : null,
     };
   }
 
