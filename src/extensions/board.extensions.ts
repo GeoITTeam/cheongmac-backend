@@ -27,6 +27,7 @@ export const toBoardDetail = (entity: BoardEntity): BoardDetailDto => ({
 export const toBoardPreview = (entity: BoardEntity): BoardPreviewDto => ({
   seq: entity.seq,
   forumId: entity.forumId,
+  cate1: entity.cate1,
   name: entity.name,
   subject: entity.subject,
   preview: entity.preview,
