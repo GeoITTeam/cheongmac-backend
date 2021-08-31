@@ -1,7 +1,9 @@
 import DayJS from 'dayjs';
-import { FindOperator, In, LessThan, Like, Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
+import { getConnection, FindOperator, In, LessThan, Like, Repository } from 'typeorm';
+import { buildPaginator } from 'typeorm-cursor-pagination';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { encodeSeq } from '@/utils';
 import { BoardEntity } from '../entities';
 
 @Injectable()
@@ -29,6 +31,42 @@ export default class BoardRepository {
         seq,
       },
     });
+  }
+
+  public async findWithPrevNextAsync(seq: number): Promise<[BoardEntity, BoardEntity, BoardEntity]> {
+    const bySeq = await this.findBySeqAsync(seq);
+    if (!bySeq) {
+      throw new NotFoundException('BoardRepository.findCursorPagedAsync: Board Not Found');
+    }
+
+    const queryBuilder = getConnection()
+      .getRepository(BoardEntity)
+      .createQueryBuilder('crm_board')
+      .where('crm_board.forumId = :forumId', { forumId: bySeq.forumId });
+
+    const nextPagePaginator = buildPaginator({
+      entity: BoardEntity,
+      alias: 'crm_board',
+      paginationKeys: ['seq'],
+      query: {
+        limit: 1,
+        afterCursor: encodeSeq(seq),
+      },
+    });
+    const nextPageResult = await nextPagePaginator.paginate(queryBuilder.clone());
+
+    const prevPagePaginator = buildPaginator({
+      entity: BoardEntity,
+      alias: 'crm_board',
+      paginationKeys: ['seq'],
+      query: {
+        limit: 1,
+        beforeCursor: encodeSeq(seq),
+      },
+    });
+    const prevPageResult = await prevPagePaginator.paginate(queryBuilder.clone());
+
+    return [nextPageResult.data[0], bySeq, prevPageResult.data[0]];
   }
 
   public async findAllAsync(): Promise<BoardEntity[]> {

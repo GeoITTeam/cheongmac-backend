@@ -1,6 +1,17 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsNotEmpty } from 'class-validator';
 
+export class WithPrevNext<T> {
+  @ApiProperty()
+  prev: T;
+
+  @ApiProperty()
+  current: T;
+
+  @ApiProperty()
+  next: T;
+}
+
 export class PaginatedItemsViewModel<T> {
   @ApiProperty({ type: Number })
   @IsNotEmpty()
@@ -14,7 +25,7 @@ export class PaginatedItemsViewModel<T> {
   @IsNotEmpty()
   count: number;
 
-  @ApiProperty({ type: Number })
+  @ApiProperty()
   @IsNotEmpty()
   data: T[];
 
