@@ -1,3 +1,17 @@
+import { convert } from 'html-to-text';
+
+export const getPreviewFromHTML = (html: string): string => {
+  const text = convert(html, {
+    preserveNewlines: false,
+    wordwrap: false,
+  }).replace(/\n/g, '');
+  if (text.length > 200) {
+    return `${text.substring(0, 200)}...`;
+  }
+
+  return text;
+};
+
 export const getFileNameFromURL = (url: string): string => {
   if (url === '') {
     return '';
