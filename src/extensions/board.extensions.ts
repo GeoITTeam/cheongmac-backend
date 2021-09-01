@@ -1,4 +1,5 @@
 import DayJS from 'dayjs';
+import { getPreviewFromHTML } from '@/utils';
 import { BoardDetailDto, BoardPreviewDto } from '../dtos';
 import { BoardEntity } from '../entities';
 
@@ -30,7 +31,7 @@ export const toBoardPreview = (entity: BoardEntity): BoardPreviewDto => ({
   cate1: entity.cate1,
   name: entity.name,
   subject: entity.subject,
-  preview: entity.preview,
+  previewText: getPreviewFromHTML(entity.preview),
   thumbnailUrl: `${entity.savedir}${entity.attfilename}`,
   ref: entity.ref,
   likes: entity.likes,
