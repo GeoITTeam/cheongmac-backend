@@ -20,6 +20,7 @@ export const toReservePreview = (entity: ReserveEntity): ReservePreviewDto => ({
   subject: entity.subject,
   userName: entity.userName,
   userTel: entity.userTel,
+  hits: entity.ref,
   isPublic: entity.forumId === 'reserve_open',
   hasComments: entity.chk === '1',
   updatedAt: DayJS.unix(entity.signdate).toDate(),
