@@ -46,6 +46,9 @@ export class ReservePreviewDto {
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   userTel?: string;
 
+  @ApiProperty({ type: Number })
+  hits: number;
+
   @ApiProperty({ type: Boolean })
   isPublic: boolean;
 
