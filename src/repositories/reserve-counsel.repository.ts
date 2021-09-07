@@ -30,6 +30,14 @@ export default class ReserveCounselRepository {
     });
   }
 
+  public async findByUidAsync(uid: string): Promise<ReserveCounselEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        uid,
+      },
+    });
+  }
+
   public async findAllAsync(): Promise<ReserveCounselEntity[]> {
     return await this.entityRepo.find();
   }
