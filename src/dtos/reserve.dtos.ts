@@ -59,8 +59,11 @@ export class ReserveDetailWithCounselDto {
   @ApiProperty({ type: Date })
   updatedAt: Date;
 
-  @ApiProperty({ type: ReserveCounselPreviewDto })
-  counsel: ReserveCounselPreviewDto;
+  @ApiProperty({ type: Boolean })
+  hasCounsel: boolean;
+
+  @ApiProperty({ type: ReserveCounselPreviewDto, nullable: true })
+  counsel?: ReserveCounselPreviewDto;
 }
 
 export class ReservePreviewDto {

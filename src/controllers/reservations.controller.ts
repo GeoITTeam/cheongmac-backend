@@ -115,11 +115,6 @@ export default class ReservationsController {
       );
     }
     const counsel = await this.counselRepo.findByUidAsync(reserve.uid);
-    if (!counsel) {
-      throw new NotFoundException(
-        'ReservationsController.getReservationBySeqWithCounselAsync: 해당 상담의 답변을 찾을 수 없습니다.',
-      );
-    }
 
     return toReserveDetailWithCounsel(reserve, counsel);
   }
@@ -138,11 +133,6 @@ export default class ReservationsController {
       );
     }
     const counsel = await this.counselRepo.findByUidAsync(reserve.uid);
-    if (!counsel) {
-      throw new NotFoundException(
-        'ReservationsController.getReservationBySeqAndPassWithCounselAsync: 해당 상담의 답변을 찾을 수 없습니다.',
-      );
-    }
 
     return toReserveDetailWithCounsel(reserve, counsel);
   }
