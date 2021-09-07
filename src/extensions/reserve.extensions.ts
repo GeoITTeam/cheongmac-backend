@@ -17,7 +17,7 @@ export const toReserveDetail = (entity: ReserveEntity): ReserveDetailDto => ({
 
 export const toReserveDetailWithCounsel = (
   entity: ReserveEntity,
-  counselEntity: ReserveCounselEntity,
+  counselEntity?: ReserveCounselEntity,
 ): ReserveDetailWithCounselDto => ({
   seq: entity.seq,
   uid: entity.uid,
@@ -28,7 +28,8 @@ export const toReserveDetailWithCounsel = (
   hits: entity.ref,
   isPublic: entity.forumId === 'reserve_open',
   updatedAt: DayJS.unix(entity.signdate).toDate(),
-  counsel: toReserveCounselPreview(counselEntity),
+  hasCounsel: counselEntity !== undefined,
+  counsel: counselEntity ? toReserveCounselPreview(counselEntity) : undefined,
 });
 
 export const toReservePreview = (entity: ReserveEntity): ReservePreviewDto => ({
