@@ -124,6 +124,29 @@ export default class ReservationsController {
     return toReserveDetailWithCounsel(reserve, counsel);
   }
 
+  @Get('with/counsel/seq/:seq/hashedPass/:password')
+  @ApiOperation({ summary: '특정 상담 데이터 불러오기 by seq (답변 포함 - 비공개)' })
+  @ApiResponse({ status: HttpStatus.OK, type: ReserveDetailWithCounselDto })
+  async getReservationBySeqAndPassWithCounselAsync(
+    @Param('seq') seq: number,
+    @Param('password') password: string,
+  ): Promise<ReserveDetailWithCounselDto> {
+    const reserve = await this.reserveRepo.findBySeqWithPasswordAsync(seq, password);
+    if (!reserve) {
+      throw new NotFoundException(
+        'ReservationsController.getReservationBySeqAndPassWithCounselAsync: 해당 상담을 찾을 수 없습니다.',
+      );
+    }
+    const counsel = await this.counselRepo.findByUidAsync(reserve.uid);
+    if (!counsel) {
+      throw new NotFoundException(
+        'ReservationsController.getReservationBySeqAndPassWithCounselAsync: 해당 상담의 답변을 찾을 수 없습니다.',
+      );
+    }
+
+    return toReserveDetailWithCounsel(reserve, counsel);
+  }
+
   @Get('paginated')
   @ApiOperation({ summary: 'Paginated 된 온라인 상담 데이터 불러오기' })
   @ApiQuery({ name: 'pageIndex', type: Number })
