@@ -11,7 +11,7 @@ import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './infrastructure/filters';
 
 async function bootstrap() {
-  const fAdapt = new FastifyAdapter({ logger: false });
+  const fAdapt = new FastifyAdapter({ bodyLimit: 10485760, logger: false }); // 10MB
   fAdapt.register(FastifyCompress);
   fAdapt.register(FastifyRateLimiter, {
     max: 100, // limit each IP to 100 requests per windowMs
