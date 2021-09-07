@@ -22,13 +22,20 @@ import {
   IncreaseReserveHitInput,
   PaginatedItemsViewModel,
   ReserveDetailDto,
+  ReserveDetailWithCounselDto,
   ReservePreviewDto,
   ReserveTelPreviewDto,
   UpdateReserveCheckStateInput,
 } from '../dtos';
 import { AlertEntity, ReserveEntity, SMSSendEntity } from '../entities';
-import { toReserveDetail, toReservesPreview, toReservesTelPreview } from '../extensions';
-import { AlertRepository, ReserveRepository, SMSSendRepository, TelLineRepository } from '../repositories';
+import { toReserveDetail, toReservesPreview, toReservesTelPreview, toReserveDetailWithCounsel } from '../extensions';
+import {
+  AlertRepository,
+  ReserveRepository,
+  ReserveCounselRepository,
+  SMSSendRepository,
+  TelLineRepository,
+} from '../repositories';
 import { Cafe24SMSService, PusherService } from '../shared/services';
 import { getDayType, getNeedReserve, getReserveDate } from '../utils';
 
@@ -40,6 +47,7 @@ DayJS.extend(UTCPlugin);
 export default class ReservationsController {
   constructor(
     private readonly alertRepo: AlertRepository,
+    private readonly counselRepo: ReserveCounselRepository,
     private readonly reserveRepo: ReserveRepository,
     private readonly smsRepo: SMSSendRepository,
     private readonly telRepo: TelLineRepository,
@@ -67,8 +75,20 @@ export default class ReservationsController {
     return toReserveDetail(reserve);
   }
 
-  @Get('seq/:seq/hashedPass/:password')
+  @Get('seq/:seq')
   @ApiOperation({ summary: '특정 상담 데이터 불러오기 by seq' })
+  @ApiResponse({ status: HttpStatus.OK, type: ReserveDetailDto })
+  async getReservationBySeqAsync(@Param('seq') seq: number): Promise<ReserveDetailDto> {
+    const reserve = await this.reserveRepo.findBySeqAsync(seq);
+    if (!reserve) {
+      throw new NotFoundException('ReservationsController.getReservationBySeqAsync: 해당 상담을 찾을 수 없습니다.');
+    }
+
+    return toReserveDetail(reserve);
+  }
+
+  @Get('seq/:seq/hashedPass/:password')
+  @ApiOperation({ summary: '특정 상담 데이터 불러오기 by seq (비공개)' })
   @ApiResponse({ status: HttpStatus.OK, type: ReserveDetailDto })
   async getReservationBySeqAndPassAsync(
     @Param('seq') seq: number,
@@ -82,6 +102,26 @@ export default class ReservationsController {
     }
 
     return toReserveDetail(reserve);
+  }
+
+  @Get('with/counsel/seq/:seq')
+  @ApiOperation({ summary: '특정 상담 데이터 불러오기 by seq (답변 포함)' })
+  @ApiResponse({ status: HttpStatus.OK, type: ReserveDetailWithCounselDto })
+  async getReservationBySeqWithCounselAsync(@Param('seq') seq: number): Promise<ReserveDetailWithCounselDto> {
+    const reserve = await this.reserveRepo.findBySeqAsync(seq);
+    if (!reserve) {
+      throw new NotFoundException(
+        'ReservationsController.getReservationBySeqWithCounselAsync: 해당 상담을 찾을 수 없습니다.',
+      );
+    }
+    const counsel = await this.counselRepo.findByUidAsync(reserve.uid);
+    if (!counsel) {
+      throw new NotFoundException(
+        'ReservationsController.getReservationBySeqWithCounselAsync: 해당 상담의 답변을 찾을 수 없습니다.',
+      );
+    }
+
+    return toReserveDetailWithCounsel(reserve, counsel);
   }
 
   @Get('paginated')

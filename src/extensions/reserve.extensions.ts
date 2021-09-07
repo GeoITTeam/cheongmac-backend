@@ -1,6 +1,7 @@
 import DayJS from 'dayjs';
-import { ReserveDetailDto, ReservePreviewDto, ReserveTelPreviewDto } from '../dtos';
-import { ReserveEntity } from '../entities';
+import { ReserveDetailDto, ReserveDetailWithCounselDto, ReservePreviewDto, ReserveTelPreviewDto } from '../dtos';
+import { ReserveEntity, ReserveCounselEntity } from '../entities';
+import { toReserveCounselPreview } from './reserve-counsel.extensions';
 
 export const toReserveDetail = (entity: ReserveEntity): ReserveDetailDto => ({
   seq: entity.seq,
@@ -12,6 +13,22 @@ export const toReserveDetail = (entity: ReserveEntity): ReserveDetailDto => ({
   hits: entity.ref,
   isPublic: entity.forumId === 'reserve_open',
   updatedAt: DayJS.unix(entity.signdate).toDate(),
+});
+
+export const toReserveDetailWithCounsel = (
+  entity: ReserveEntity,
+  counselEntity: ReserveCounselEntity,
+): ReserveDetailWithCounselDto => ({
+  seq: entity.seq,
+  uid: entity.uid,
+  subject: entity.subject,
+  contents: entity.contents,
+  userName: entity.userName,
+  userTel: entity.userTel,
+  hits: entity.ref,
+  isPublic: entity.forumId === 'reserve_open',
+  updatedAt: DayJS.unix(entity.signdate).toDate(),
+  counsel: toReserveCounselPreview(counselEntity),
 });
 
 export const toReservePreview = (entity: ReserveEntity): ReservePreviewDto => ({

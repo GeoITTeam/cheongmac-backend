@@ -1,5 +1,6 @@
 import { IsPhoneNumber } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { ReserveCounselPreviewDto } from './reserve-counsel.dtos';
 
 export class ReserveDetailDto {
   @ApiProperty({ type: Number })
@@ -28,6 +29,38 @@ export class ReserveDetailDto {
 
   @ApiProperty({ type: Date })
   updatedAt: Date;
+}
+
+export class ReserveDetailWithCounselDto {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  uid: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  subject: string;
+
+  @ApiProperty({ type: String })
+  contents: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  userName: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  userTel?: string;
+
+  @ApiProperty({ type: Number })
+  hits: number;
+
+  @ApiProperty({ type: Boolean })
+  isPublic: boolean;
+
+  @ApiProperty({ type: Date })
+  updatedAt: Date;
+
+  @ApiProperty({ type: ReserveCounselPreviewDto })
+  counsel: ReserveCounselPreviewDto;
 }
 
 export class ReservePreviewDto {
