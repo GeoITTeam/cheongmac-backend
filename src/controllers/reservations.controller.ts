@@ -13,6 +13,7 @@ import {
   Param,
   Post,
   Put,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
@@ -94,10 +95,15 @@ export default class ReservationsController {
     @Param('seq') seq: number,
     @Param('password') password: string,
   ): Promise<ReserveDetailDto> {
-    const reserve = await this.reserveRepo.findBySeqWithPasswordAsync(seq, password);
+    const reserve = await this.reserveRepo.findBySeqAsync(seq);
     if (!reserve) {
       throw new NotFoundException(
         'ReservationsController.getReservationBySeqAndPassAsync: 해당 상담을 찾을 수 없습니다.',
+      );
+    }
+    if (reserve.passwd !== password) {
+      throw new UnauthorizedException(
+        'ReservationsController.getReservationBySeqAndPassAsync: 비밀번호가 일치하지 않습니다.',
       );
     }
 
@@ -126,12 +132,18 @@ export default class ReservationsController {
     @Param('seq') seq: number,
     @Param('password') password: string,
   ): Promise<ReserveDetailWithCounselDto> {
-    const reserve = await this.reserveRepo.findBySeqWithPasswordAsync(seq, password);
+    const reserve = await this.reserveRepo.findBySeqAsync(seq);
     if (!reserve) {
       throw new NotFoundException(
         'ReservationsController.getReservationBySeqAndPassWithCounselAsync: 해당 상담을 찾을 수 없습니다.',
       );
     }
+    if (reserve.passwd !== password) {
+      throw new UnauthorizedException(
+        'ReservationsController.getReservationBySeqAndPassWithCounselAsync: 비밀번호가 일치하지 않습니다.',
+      );
+    }
+
     const counsel = await this.counselRepo.findByUidAsync(reserve.uid);
 
     return toReserveDetailWithCounsel(reserve, counsel);
