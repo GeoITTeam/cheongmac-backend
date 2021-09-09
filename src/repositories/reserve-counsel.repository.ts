@@ -18,6 +18,10 @@ export default class ReserveCounselRepository {
     await this.entityRepo.delete({ seq });
   }
 
+  public async deleteByUidAsync(uid: string): Promise<void> {
+    await this.entityRepo.delete({ uid });
+  }
+
   public async deleteByEntityAsync(entity: ReserveCounselEntity): Promise<void> {
     await this.entityRepo.delete(entity);
   }

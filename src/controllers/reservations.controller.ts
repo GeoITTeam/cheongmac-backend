@@ -340,6 +340,7 @@ export default class ReservationsController {
     }
 
     await this.reserveRepo.deleteByEntityAsync(reservation);
+    await this.counselRepo.deleteByUidAsync(reservation.uid);
 
     return true;
   }
