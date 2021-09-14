@@ -254,6 +254,7 @@ export default class BoardEntity {
     heroImageUrl?: string,
     detailImageUrl?: string,
     preview?: string,
+    isHero?: boolean,
     atthacmentUrl1?: string,
     atthacmentName1?: string,
     atthacmentUrl2?: string,
@@ -285,6 +286,9 @@ export default class BoardEntity {
     if (detailImageUrl && detailImageUrl !== '') {
       this.savedirDetail = getDirectoryFromURL(detailImageUrl);
       this.filenameDetail = getFileNameFromURL(detailImageUrl);
+    }
+    if (isHero !== undefined) {
+      this.isHero = isHero ? 1 : 0;
     }
     if (atthacmentUrl1 && atthacmentName1) {
       this.savedir1 = getDirectoryFromURL(atthacmentUrl1);

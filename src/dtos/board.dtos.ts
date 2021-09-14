@@ -154,6 +154,9 @@ export class CreateBoardInput {
 
   @ApiProperty({ type: String, nullable: true })
   atthacmentName3?: string;
+
+  @ApiProperty({ type: Boolean, nullable: true })
+  isHero?: boolean;
 }
 
 export class UpdateBoardInput {
