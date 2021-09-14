@@ -330,6 +330,7 @@ export default class BoardsController {
       data.heroUrl,
       data.detailUrl,
       data.preview,
+      data.isHero,
       data.atthacmentUrl1,
       data.atthacmentName1,
       data.atthacmentUrl2,
