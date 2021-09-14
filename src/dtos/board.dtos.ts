@@ -23,6 +23,9 @@ export class BoardDetailDto {
   thumbnailUrl: string;
 
   @ApiProperty({ type: String, nullable: true })
+  heroUrl?: string;
+
+  @ApiProperty({ type: String, nullable: true })
   detailUrl?: string;
 
   @ApiProperty({ type: Number })
