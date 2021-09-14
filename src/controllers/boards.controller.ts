@@ -327,6 +327,8 @@ export default class BoardsController {
       data.subject,
       data.contents,
       data.thumbnailUrl,
+      data.heroUrl,
+      data.detailUrl,
       data.preview,
       data.atthacmentUrl1,
       data.atthacmentName1,
@@ -386,6 +388,8 @@ export default class BoardsController {
       data.contents,
       data.preview,
       data.thumbnailUrl,
+      data.heroUrl,
+      data.detailUrl,
       data.isNew,
       data.isHero,
     );
