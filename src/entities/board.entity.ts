@@ -218,20 +218,20 @@ export default class BoardEntity {
   prevUserCode: string;
 
   @ApiProperty({ type: String, maxLength: 255, default: '' })
-  @Column({ name: 'main_img_dir', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
-  mainImgDir: string;
+  @Column({ name: 'savedir_hero', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  savedirHero: string;
 
   @ApiProperty({ type: String, maxLength: 255, default: '' })
-  @Column({ name: 'main_img_filename', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
-  mainImgFilename: string;
+  @Column({ name: 'filename_hero', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  filenameHero: string;
 
   @ApiProperty({ type: String, maxLength: 255, default: '' })
-  @Column({ name: 'main_avi_dir', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
-  mainAviDir: string;
+  @Column({ name: 'savedir_detail', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  savedirDetail: string;
 
   @ApiProperty({ type: String, maxLength: 255, default: '' })
-  @Column({ name: 'main_avi_filename', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
-  mainAviFilename: string;
+  @Column({ name: 'filename_detail', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  filenameDetail: string;
 
   @ApiProperty({ type: Number, default: 0 })
   @Column({ type: 'int', default: 0 })
@@ -251,6 +251,8 @@ export default class BoardEntity {
     subject: string,
     contents: string,
     imageUrl: string,
+    heroImageUrl?: string,
+    detailImageUrl?: string,
     preview?: string,
     atthacmentUrl1?: string,
     atthacmentName1?: string,
@@ -276,6 +278,14 @@ export default class BoardEntity {
       this.attfilename = getFileNameFromURL(imageUrl);
       this.userfile = getFileNameFromURL(imageUrl);
     }
+    if (heroImageUrl && heroImageUrl !== '') {
+      this.savedirHero = getDirectoryFromURL(heroImageUrl);
+      this.filenameHero = getFileNameFromURL(heroImageUrl);
+    }
+    if (detailImageUrl && detailImageUrl !== '') {
+      this.savedirDetail = getDirectoryFromURL(detailImageUrl);
+      this.filenameDetail = getFileNameFromURL(detailImageUrl);
+    }
     if (atthacmentUrl1 && atthacmentName1) {
       this.savedir1 = getDirectoryFromURL(atthacmentUrl1);
       this.attfilename1 = getFileNameFromURL(atthacmentUrl1);
@@ -300,6 +310,8 @@ export default class BoardEntity {
     contents: string,
     preview?: string,
     imageUrl?: string,
+    heroImageUrl?: string,
+    detailImageUrl?: string,
     isNew?: boolean,
     isHero?: boolean,
   ): void {
@@ -316,6 +328,14 @@ export default class BoardEntity {
       this.savedir = getDirectoryFromURL(imageUrl);
       this.attfilename = getFileNameFromURL(imageUrl);
       this.userfile = getFileNameFromURL(imageUrl);
+    }
+    if (heroImageUrl && heroImageUrl !== '') {
+      this.savedirHero = getDirectoryFromURL(heroImageUrl);
+      this.filenameHero = getFileNameFromURL(heroImageUrl);
+    }
+    if (detailImageUrl && detailImageUrl !== '') {
+      this.savedirDetail = getDirectoryFromURL(detailImageUrl);
+      this.filenameDetail = getFileNameFromURL(detailImageUrl);
     }
     if (isNew !== undefined) {
       this.chkNew = isNew ? '1' : '0';

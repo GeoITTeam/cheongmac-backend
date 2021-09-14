@@ -123,6 +123,12 @@ export class CreateBoardInput {
   thumbnailUrl: string;
 
   @ApiProperty({ type: String, nullable: true })
+  heroUrl?: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  detailUrl?: string;
+
+  @ApiProperty({ type: String, nullable: true })
   atthacmentUrl1?: string;
 
   @ApiProperty({ type: String, nullable: true })
@@ -162,6 +168,12 @@ export class UpdateBoardInput {
 
   @ApiProperty({ type: String })
   thumbnailUrl: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  heroUrl?: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  detailUrl?: string;
 
   @ApiProperty({ type: Boolean, nullable: true })
   isNew?: boolean;
