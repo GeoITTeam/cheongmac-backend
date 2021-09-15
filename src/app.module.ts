@@ -8,6 +8,7 @@ import { AppService } from './app.service';
 import {
   AlertsController,
   AnalyticsController,
+  BaseController,
   BoardsController,
   CategoriesController,
   CompaniesController,
@@ -69,6 +70,7 @@ import SharedModule from './shared/shared.module';
 const allControllers = [
   AlertsController,
   AnalyticsController,
+  BaseController,
   BoardsController,
   CategoriesController,
   CompaniesController,
