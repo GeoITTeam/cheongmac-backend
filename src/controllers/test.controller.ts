@@ -3,7 +3,7 @@ import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { BoardDetailDto, WithPrevNext } from '../dtos';
 import { toBoardDetail } from '../extensions';
 import { BoardRepository } from '../repositories';
-import { IPLoopUpService, MelissaRecord } from '../shared/services';
+import { IPLoopUpService, MelissaRecord, NaverGeoResultType } from '../shared/services';
 
 @Controller('Test/geo')
 @ApiTags('Test/geo')
@@ -13,8 +13,17 @@ export default class TestController {
   @Get('lookup/ip/:ip')
   @ApiOperation({ summary: 'IP Lookup 테스트' })
   @ApiResponse({ status: HttpStatus.OK })
-  async testinfoFromIPAsync(@Param('ip') ip: string): Promise<MelissaRecord | undefined> {
+  async testinfoFromIPv2Async(@Param('ip') ip: string): Promise<NaverGeoResultType | undefined> {
     const res = await this.lookUpSvc.getLoopUpInfoAsync(ip);
+
+    return res;
+  }
+
+  @Get('lookup/melissa/ip/:ip')
+  @ApiOperation({ summary: 'IP Lookup 테스트' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async testinfoFromIPAsync(@Param('ip') ip: string): Promise<MelissaRecord | undefined> {
+    const res = await this.lookUpSvc.getLoopUpMelissaAsync(ip);
 
     return res;
   }
