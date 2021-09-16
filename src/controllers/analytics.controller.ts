@@ -25,18 +25,14 @@ export default class AnalyticsController {
       );
     }
     const lookUp = await this.lookUpSvc.getLoopUpInfoAsync(data.userIp);
-    if (lookUp?.Region === 'Gyeonggi-Do') {
-      return false;
-    }
-
     const newEntity = new LogEntranceEntity(
       data.userIp,
-      lookUp?.Region,
-      lookUp?.City,
-      lookUp?.Latitude,
-      lookUp?.Longitude,
-      lookUp?.DomainName,
-      lookUp?.ConnectionType,
+      lookUp?.r1,
+      `${lookUp?.r2} ${lookUp?.r3}`,
+      lookUp?.lat.toString(),
+      lookUp?.long.toString(),
+      '',
+      lookUp?.net,
       data.platform,
     );
 
@@ -58,12 +54,12 @@ export default class AnalyticsController {
     const newEntity = new LogEntrancePowerEntity(
       data.userIp,
       data.keyword,
-      lookUp?.Region,
-      lookUp?.City,
-      lookUp?.Latitude,
-      lookUp?.Longitude,
-      lookUp?.DomainName,
-      lookUp?.ConnectionType,
+      lookUp?.r1,
+      `${lookUp?.r2} ${lookUp?.r3}`,
+      lookUp?.lat.toString(),
+      lookUp?.long.toString(),
+      '',
+      lookUp?.net,
       data.platform,
     );
 
