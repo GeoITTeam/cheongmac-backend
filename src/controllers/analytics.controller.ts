@@ -27,12 +27,12 @@ export default class AnalyticsController {
     const lookUp = await this.lookUpSvc.getLoopUpInfoAsync(data.userIp);
     const newEntity = new LogEntranceEntity(
       data.userIp,
-      lookUp?.r1,
-      `${lookUp?.r2} ${lookUp?.r3}`,
-      lookUp?.lat.toString(),
-      lookUp?.long.toString(),
+      lookUp?.geoLocation.r1,
+      `${lookUp?.geoLocation.r2} ${lookUp?.geoLocation.r3}`,
+      lookUp?.geoLocation.lat.toString(),
+      lookUp?.geoLocation.long.toString(),
       '',
-      lookUp?.net,
+      lookUp?.geoLocation.net,
       data.platform,
     );
 
@@ -54,12 +54,12 @@ export default class AnalyticsController {
     const newEntity = new LogEntrancePowerEntity(
       data.userIp,
       data.keyword,
-      lookUp?.r1,
-      `${lookUp?.r2} ${lookUp?.r3}`,
-      lookUp?.lat.toString(),
-      lookUp?.long.toString(),
+      lookUp?.geoLocation.r1,
+      `${lookUp?.geoLocation.r2} ${lookUp?.geoLocation.r3}`,
+      lookUp?.geoLocation.lat.toString(),
+      lookUp?.geoLocation.long.toString(),
       '',
-      lookUp?.net,
+      lookUp?.geoLocation.net,
       data.platform,
     );
 
