@@ -16,9 +16,7 @@ export interface MelissaResultType {
   Records: MelissaRecord[];
 }
 
-export interface NaverGeoResultType {
-  requestId: string; // API 요청 ID
-  returnCode: string; // 정상 = 0, 나머지 코드는 오류
+export interface NaverGeoLocation {
   contry: string; // 국가코드
   code: string; // 행정구역 코드
   r1: string; // 도, 광역시, 주
@@ -27,6 +25,12 @@ export interface NaverGeoResultType {
   lat: number;
   long: number;
   net: string; // 통신사 이름
+}
+
+export interface NaverGeoResultType {
+  requestId: string; // API 요청 ID
+  returnCode: string; // 정상 = 0, 나머지 코드는 오류
+  geoLocation: NaverGeoLocation;
 }
 
 @Injectable()
