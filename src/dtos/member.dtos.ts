@@ -94,6 +94,25 @@ export class SignUpInput {
   email?: string;
 }
 
+export class FindIdInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  name: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  hp: string;
+}
+
+export class FindPasswordInput {
+  @ApiProperty({ type: String, maxLength: 255 })
+  id: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  name: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  hp: string;
+}
+
 export class DeleteMemberInput {
   @ApiProperty({ type: Number })
   seq: number;

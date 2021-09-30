@@ -17,3 +17,4 @@ export { default as ScheduleEventRepository } from './schedule-event.repository'
 export { default as SetCompnayRepository } from './set-company.repository';
 export { default as SMSSendRepository } from './sms-send.repository';
 export { default as TelLineRepository } from './tel-line.repository';
+export { default as VerificationRepository } from './verification.repository';

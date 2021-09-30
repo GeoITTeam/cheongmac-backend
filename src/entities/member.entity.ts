@@ -2,7 +2,7 @@ import CryptoJS from 'crypto-js';
 import DayJS from 'dayjs';
 import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
-import { stringTransformer } from '@/utils';
+import { generateRandomPassword, stringTransformer } from '@/utils';
 
 export type CalendarType = '0' | '1' | '2';
 export type CheckEmailType = '0' | '1' | '2';
@@ -220,6 +220,12 @@ export default class MemberEntity {
     if (password) {
       this.passwd = password;
     }
+  }
+
+  resetPassword(): string {
+    const newPassword = generateRandomPassword();
+    this.passwd = CryptoJS.MD5(newPassword).toString();
+    return newPassword;
   }
 
   increaseVisit(): void {
