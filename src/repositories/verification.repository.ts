@@ -1,4 +1,4 @@
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { VerificationEntity } from '../entities';
@@ -30,8 +30,16 @@ export default class VerificationRepository {
     });
   }
 
+  public async findAllAsync(): Promise<VerificationEntity[]> {
+    return await this.entityRepo.find();
+  }
+
   public async deleteBySeqAsync(seq: number): Promise<void> {
     await this.entityRepo.delete({ seq });
+  }
+
+  public async deleteBySeqsAsync(seqs: number[]): Promise<void> {
+    await this.entityRepo.delete({ seq: In(seqs) });
   }
 
   public async deleteByHPAsync(hp: string): Promise<void> {
