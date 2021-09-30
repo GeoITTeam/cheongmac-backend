@@ -17,3 +17,4 @@ export { default as ScheduleEventEntity } from './schedule-event.entity';
 export { default as SetCompnayEntity } from './set-company.entity';
 export { default as SMSSendEntity } from './sms-send.entity';
 export { default as TelLineEntity } from './tel-line.entity';
+export { default as VerificationEntity } from './verification.entity';

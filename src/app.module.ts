@@ -22,6 +22,7 @@ import {
   TelLinesController,
   TestController,
   UploadController,
+  VerificationsController,
 } from './controllers';
 import {
   AlertEntity,
@@ -43,6 +44,7 @@ import {
   SetCompnayEntity,
   SMSSendEntity,
   TelLineEntity,
+  VerificationEntity,
 } from './entities';
 import {
   AlertRepository,
@@ -64,6 +66,7 @@ import {
   SetCompnayRepository,
   SMSSendRepository,
   TelLineRepository,
+  VerificationRepository,
 } from './repositories';
 import SharedModule from './shared/shared.module';
 
@@ -84,6 +87,7 @@ const allControllers = [
   TelLinesController,
   TestController,
   UploadController,
+  VerificationsController,
 ];
 const allEntities = [
   AlertEntity,
@@ -105,6 +109,7 @@ const allEntities = [
   SetCompnayEntity,
   SMSSendEntity,
   TelLineEntity,
+  VerificationEntity,
 ];
 const allRepositories = [
   AlertRepository,
@@ -126,6 +131,7 @@ const allRepositories = [
   SetCompnayRepository,
   SMSSendRepository,
   TelLineRepository,
+  VerificationRepository,
 ];
 
 const allSchedules = [TasksSchedule];

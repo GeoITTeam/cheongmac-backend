@@ -16,6 +16,8 @@ import {
 import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   DeleteMemberInput,
+  FindIdInput,
+  FindPasswordInput,
   MemberDetailDto,
   MemberPreviewDto,
   PaginatedItemsViewModel,
@@ -27,13 +29,19 @@ import {
   UpdateMemberInput,
 } from '../dtos';
 import { toMemberDetail, toMemberPreview, toMembersPreview } from '../extensions';
-import { MemberRepository, MemLoginRepository } from '../repositories';
-import { MemberEntity, MemLoginEntity } from '../entities';
+import { MemberRepository, MemLoginRepository, SMSSendRepository } from '../repositories';
+import { MemberEntity, MemLoginEntity, SMSSendEntity } from '../entities';
+import { Cafe24SMSService } from '../shared/services';
 
 @Controller('Members')
 @ApiTags('Members')
 export default class MembersController {
-  constructor(private readonly memberRepo: MemberRepository, private readonly memLoginRepo: MemLoginRepository) {}
+  constructor(
+    private readonly memberRepo: MemberRepository,
+    private readonly memLoginRepo: MemLoginRepository,
+    private readonly smsRepo: SMSSendRepository,
+    private readonly smsSvc: Cafe24SMSService,
+  ) {}
 
   @Get('seq/:seq')
   @ApiOperation({ summary: '특정 유저 데이터 불러오기 by seq' })
@@ -274,6 +282,75 @@ export default class MembersController {
     const newMember = await this.memberRepo.createAsync(newEntity);
 
     return toMemberDetail(newMember);
+  }
+
+  @Post('find/id')
+  @ApiOperation({ summary: '아이디 찾기' })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    type: Boolean,
+    description: '해당 번호로 아이디 정보가 전송되었습니다.',
+  })
+  async findIdAsync(@Body() data: FindIdInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException('MembersController.findIdAsync: input 데이터를 찾을 수 없습니다.');
+    }
+
+    const member = await this.memberRepo.findByNameAndHPAsync(data.name, data.hp);
+    if (!member) {
+      throw new NotFoundException('MembersController.findIdAsync: 해당 유저정보를 찾을 수 없습니다.');
+    }
+
+    const smsMessage = `[청맥병원] 회원님의 아이디는 ${member.id} 입니다!`;
+    const remainingCount = await this.smsSvc.sendSMSAsync(data.hp, smsMessage);
+    if (remainingCount) {
+      const newEntity = new SMSSendEntity(
+        '아이디 찾기',
+        data.name,
+        data.hp,
+        process.env.CAFE24_SMS_FROM ?? '',
+        smsMessage,
+      );
+      await this.smsRepo.createAsync(newEntity);
+    }
+
+    return true;
+  }
+
+  @Post('find/password')
+  @ApiOperation({ summary: '비밀번호 찾기' })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    type: Boolean,
+    description: '해당 번호로 임시 비밀번호가 전송되었습니다.',
+  })
+  async findPasswordAsync(@Body() data: FindPasswordInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException('MembersController.findPasswordAsync: input 데이터를 찾을 수 없습니다.');
+    }
+
+    const member = await this.memberRepo.findByIdAndNameAndHPAsync(data.id, data.name, data.hp);
+    if (!member) {
+      throw new NotFoundException('MembersController.findIdAsync: 해당 유저정보를 찾을 수 없습니다.');
+    }
+
+    const newPassword = member.resetPassword();
+    await this.memberRepo.updateAsync(member);
+
+    const smsMessage = `[청맥병원] 회원님의 임시 비밀번호는 ${newPassword} 입니다!`;
+    const remainingCount = await this.smsSvc.sendSMSAsync(data.hp, smsMessage);
+    if (remainingCount) {
+      const newEntity = new SMSSendEntity(
+        '비밀번호 찾기',
+        data.name,
+        data.hp,
+        process.env.CAFE24_SMS_FROM ?? '',
+        smsMessage,
+      );
+      await this.smsRepo.createAsync(newEntity);
+    }
+
+    return true;
   }
 
   @Put('')

@@ -17,3 +17,4 @@ export * from './set-company.dtos';
 export * from './sms-send.dtos';
 export * from './tel-line.dtos';
 export * from './upload.dtos';
+export * from './verification.dtos';
