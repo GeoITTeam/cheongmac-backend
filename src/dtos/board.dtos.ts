@@ -90,6 +90,9 @@ export class BoardPreviewDto {
   @ApiProperty({ type: String, nullable: true })
   heroUrl?: string;
 
+  @ApiProperty({ type: String, nullable: true })
+  detailUrl?: string;
+
   @ApiProperty({ type: Number })
   ref: number;
 
