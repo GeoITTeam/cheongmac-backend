@@ -36,6 +36,7 @@ export const toBoardPreview = (entity: BoardEntity): BoardPreviewDto => ({
   previewText: getPreviewFromHTML(entity.preview),
   thumbnailUrl: `${entity.savedir}${entity.attfilename}`,
   heroUrl: `${entity.savedirHero}${entity.filenameHero}`,
+  detailUrl: `${entity.savedirDetail}${entity.filenameDetail}`,
   ref: entity.ref,
   likes: entity.likes,
   isNew: entity.chkNew === '1',
