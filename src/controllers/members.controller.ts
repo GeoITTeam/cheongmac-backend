@@ -285,7 +285,7 @@ export default class MembersController {
   }
 
   @Post('find/id')
-  @ApiOperation({ summary: '아이디 찾기' })
+  @ApiOperation({ summary: '아이디 찾기 (인증번호 보내기 포함)' })
   @ApiResponse({
     status: HttpStatus.OK,
     type: Boolean,
@@ -318,7 +318,7 @@ export default class MembersController {
   }
 
   @Post('find/password')
-  @ApiOperation({ summary: '비밀번호 찾기' })
+  @ApiOperation({ summary: '비밀번호 찾기 (임시 비밀번호 보내기 포함)' })
   @ApiResponse({
     status: HttpStatus.OK,
     type: Boolean,

@@ -1,4 +1,4 @@
-import { Repository } from 'typeorm';
+import { Like, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { ReserveCounselEntity } from '../entities';
@@ -51,6 +51,21 @@ export default class ReserveCounselRepository {
       where: {
         uid,
       },
+    });
+  }
+
+  public async findContainsByContentsAsync(
+    query: string,
+    skip?: number,
+    take?: number,
+  ): Promise<[ReserveCounselEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: [{ contents: Like(`%${query}%`) }],
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
     });
   }
 

@@ -263,6 +263,53 @@ export default class ReservationsController {
       pageIndex * pageSize,
       pageSize,
     );
+
+    // MARK: 온라인상담에 대한 DTO만 사용 (현재 전화상담은 제거됨)
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toReservesPreview(reserves));
+  }
+
+  @Get('contains/both/counsel/type/:searchType')
+  @ApiOperation({
+    summary: 'subject 컬럼 or contents 컬럼에 query 정보를 포함하고 있는 데이터 불러오기 (댓글검색 포함)',
+  })
+  @ApiParam({ name: 'searchType', enum: ['online', 'tel'] })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [ReservePreviewDto] })
+  async getReservationsContainBothWithCounselAsync(
+    @Param('searchType') searchType: 'online' | 'tel',
+    @Query('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<ReservePreviewDto>> {
+    const [reserves, totalItems] = await this.reserveRepo.findContainsBySubjectAndContentsAsync(
+      query,
+      searchType,
+      pageIndex * pageSize,
+      pageSize,
+    );
+
+    if (reserves.length < pageSize) {
+      // MARK: 본문에 검색어를 포함하는 아이템을 최우선으로 불러온 후, pageSize 보다 검색된 양이 적을 경우
+      // 답글에서 검색어를 포함하는 글을 찾아 비어있는 갯수만큼 리스트를 업데이트
+      // 단, removedDuplicatedCounselsUid 를 통해 이미 본문에서 검색된 게시글은 중복되므로 제거한 후 비어있는 갯수만큼 업데이트
+      const [counsels, totalCounsels] = await this.counselRepo.findContainsByContentsAsync(query);
+      const removedDuplicatedCounselsUid = counsels
+        .map((c) => c.uid)
+        .filter((val) => !reserves.map((r) => r.uid).includes(val));
+      const validUids = removedDuplicatedCounselsUid.slice(0, pageSize - reserves.length);
+      const reservesRelatedCounsels = await this.reserveRepo.findByUidsAsync(validUids);
+      const totalReserves = [...reserves, ...reservesRelatedCounsels];
+
+      return new PaginatedItemsViewModel(
+        pageIndex,
+        pageSize,
+        totalItems + validUids.length,
+        toReservesPreview(totalReserves),
+      );
+    }
+
     // MARK: 온라인상담에 대한 DTO만 사용 (현재 전화상담은 제거됨)
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toReservesPreview(reserves));
   }
