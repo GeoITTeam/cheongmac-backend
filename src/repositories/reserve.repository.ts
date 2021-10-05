@@ -47,6 +47,14 @@ export default class ReserveRepository {
     });
   }
 
+  public async findByUidsAsync(uids: string[]): Promise<ReserveEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        uid: In(uids),
+      },
+    });
+  }
+
   public async findAllAsync(): Promise<ReserveEntity[]> {
     return await this.entityRepo.find();
   }
