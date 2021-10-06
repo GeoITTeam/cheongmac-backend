@@ -1,6 +1,6 @@
 import DayJS from 'dayjs';
 import { getPreviewFromHTML } from '@/utils';
-import { BoardDetailDto, BoardPreviewDto } from '../dtos';
+import { BoardDetailDto, BoardHeroDto, BoardPreviewDto } from '../dtos';
 import { BoardEntity } from '../entities';
 
 export const toBoardDetail = (entity: BoardEntity): BoardDetailDto => ({
@@ -45,4 +45,18 @@ export const toBoardPreview = (entity: BoardEntity): BoardPreviewDto => ({
   updatedAt: DayJS.unix(entity.uptodate).toDate(),
 });
 
+export const toBoardHero = (entity: BoardEntity): BoardHeroDto => ({
+  seq: entity.seq,
+  forumId: entity.forumId,
+  cate1: entity.cate1,
+  name: entity.name,
+  subject: entity.subject,
+  description: entity.descriptionHero,
+  heroUrl: `${entity.savedirHero}${entity.filenameHero}`,
+  createdAt: DayJS.unix(entity.signdate).toDate(),
+  updatedAt: DayJS.unix(entity.uptodate).toDate(),
+});
+
 export const toBoardsPreview = (entities: BoardEntity[]): BoardPreviewDto[] => entities.map((e) => toBoardPreview(e));
+
+export const toBoardsHero = (entities: BoardEntity[]): BoardHeroDto[] => entities.map((e) => toBoardHero(e));
