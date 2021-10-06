@@ -164,6 +164,9 @@ export class CreateBoardInput {
   thumbnailUrl: string;
 
   @ApiProperty({ type: String, nullable: true })
+  thumbnailMobileUrl?: string;
+
+  @ApiProperty({ type: String, nullable: true })
   heroDescription?: string;
 
   @ApiProperty({ type: String, nullable: true })
@@ -215,6 +218,9 @@ export class UpdateBoardInput {
 
   @ApiProperty({ type: String })
   thumbnailUrl: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  thumbnailMobileUrl?: string;
 
   @ApiProperty({ type: String, nullable: true })
   heroDescription?: string;

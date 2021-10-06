@@ -218,6 +218,14 @@ export default class BoardEntity {
   prevUserCode: string;
 
   @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'savedir_thumb_mobile', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  savedirThumbMobile: string;
+
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'filename_thumb_mobile', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  filenameThumbMobile: string;
+
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
   @Column({ name: 'description_hero', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   descriptionHero: string;
 
@@ -255,6 +263,7 @@ export default class BoardEntity {
     subject: string,
     contents: string,
     imageUrl: string,
+    thumbnailMobileUrl?: string,
     heroDescription?: string,
     heroImageUrl?: string,
     detailImageUrl?: string,
@@ -283,6 +292,10 @@ export default class BoardEntity {
       this.savedir = getDirectoryFromURL(imageUrl);
       this.attfilename = getFileNameFromURL(imageUrl);
       this.userfile = getFileNameFromURL(imageUrl);
+    }
+    if (thumbnailMobileUrl && thumbnailMobileUrl !== '') {
+      this.savedirThumbMobile = getDirectoryFromURL(thumbnailMobileUrl);
+      this.filenameThumbMobile = getFileNameFromURL(thumbnailMobileUrl);
     }
     if (heroDescription && heroDescription !== '') {
       this.descriptionHero = heroDescription;
@@ -322,6 +335,7 @@ export default class BoardEntity {
     contents: string,
     preview?: string,
     imageUrl?: string,
+    thumbnailMobileUrl?: string,
     heroDescription?: string,
     heroImageUrl?: string,
     detailImageUrl?: string,
@@ -341,6 +355,10 @@ export default class BoardEntity {
       this.savedir = getDirectoryFromURL(imageUrl);
       this.attfilename = getFileNameFromURL(imageUrl);
       this.userfile = getFileNameFromURL(imageUrl);
+    }
+    if (thumbnailMobileUrl && thumbnailMobileUrl !== '') {
+      this.savedirThumbMobile = getDirectoryFromURL(thumbnailMobileUrl);
+      this.filenameThumbMobile = getFileNameFromURL(thumbnailMobileUrl);
     }
     if (heroDescription && heroDescription !== '') {
       this.descriptionHero = heroDescription;
