@@ -112,6 +112,35 @@ export class BoardPreviewDto {
   updatedAt: Date;
 }
 
+export class BoardHeroDto {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  forumId: string;
+
+  @ApiProperty({ type: Number })
+  cate1: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  name: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  subject: string;
+
+  @ApiProperty({ type: String })
+  description: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  heroUrl?: string;
+
+  @ApiProperty({ type: Date })
+  createdAt: Date;
+
+  @ApiProperty({ type: Date })
+  updatedAt: Date;
+}
+
 export class CreateBoardInput {
   @ApiProperty({ type: Number })
   memberSeq: number;
@@ -133,6 +162,9 @@ export class CreateBoardInput {
 
   @ApiProperty({ type: String })
   thumbnailUrl: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  heroDescription?: string;
 
   @ApiProperty({ type: String, nullable: true })
   heroUrl?: string;
@@ -183,6 +215,9 @@ export class UpdateBoardInput {
 
   @ApiProperty({ type: String })
   thumbnailUrl: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  heroDescription?: string;
 
   @ApiProperty({ type: String, nullable: true })
   heroUrl?: string;

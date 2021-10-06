@@ -16,6 +16,7 @@ import {
 import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   BoardDetailDto,
+  BoardHeroDto,
   BoardPreviewDto,
   BoardTempDetailDto,
   BoardTempPreviewDto,
@@ -34,6 +35,7 @@ import {
 import { BoardEntity, BoardTempEntity } from '../entities';
 import {
   toBoardDetail,
+  toBoardsHero,
   toBoardsPreview,
   toBoardTempDetail,
   toBoardsTempPreview,
@@ -109,11 +111,11 @@ export default class BoardsController {
 
   @Get('careReview/hero')
   @ApiOperation({ summary: 'Hero 섹션의 치료후기 데이터 불러오기' })
-  @ApiResponse({ status: HttpStatus.OK, type: [BoardPreviewDto] })
-  async getCareReviewHeroAsync(): Promise<BoardPreviewDto[]> {
+  @ApiResponse({ status: HttpStatus.OK, type: [BoardHeroDto] })
+  async getCareReviewHeroAsync(): Promise<BoardHeroDto[]> {
     const boards = await this.boardRepo.findCareReviewHeroAsync();
 
-    return toBoardsPreview(boards);
+    return toBoardsHero(boards);
   }
 
   @Get('story')
@@ -327,6 +329,7 @@ export default class BoardsController {
       data.subject,
       data.contents,
       data.thumbnailUrl,
+      data.heroDescription,
       data.heroUrl,
       data.detailUrl,
       data.preview,
@@ -389,6 +392,7 @@ export default class BoardsController {
       data.contents,
       data.preview,
       data.thumbnailUrl,
+      data.heroDescription,
       data.heroUrl,
       data.detailUrl,
       data.isNew,

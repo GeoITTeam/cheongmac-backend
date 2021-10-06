@@ -218,6 +218,10 @@ export default class BoardEntity {
   prevUserCode: string;
 
   @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ name: 'description_hero', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  descriptionHero: string;
+
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
   @Column({ name: 'savedir_hero', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   savedirHero: string;
 
@@ -251,6 +255,7 @@ export default class BoardEntity {
     subject: string,
     contents: string,
     imageUrl: string,
+    heroDescription?: string,
     heroImageUrl?: string,
     detailImageUrl?: string,
     preview?: string,
@@ -278,6 +283,9 @@ export default class BoardEntity {
       this.savedir = getDirectoryFromURL(imageUrl);
       this.attfilename = getFileNameFromURL(imageUrl);
       this.userfile = getFileNameFromURL(imageUrl);
+    }
+    if (heroDescription && heroDescription !== '') {
+      this.descriptionHero = heroDescription;
     }
     if (heroImageUrl && heroImageUrl !== '') {
       this.savedirHero = getDirectoryFromURL(heroImageUrl);
@@ -314,6 +322,7 @@ export default class BoardEntity {
     contents: string,
     preview?: string,
     imageUrl?: string,
+    heroDescription?: string,
     heroImageUrl?: string,
     detailImageUrl?: string,
     isNew?: boolean,
@@ -332,6 +341,9 @@ export default class BoardEntity {
       this.savedir = getDirectoryFromURL(imageUrl);
       this.attfilename = getFileNameFromURL(imageUrl);
       this.userfile = getFileNameFromURL(imageUrl);
+    }
+    if (heroDescription && heroDescription !== '') {
+      this.descriptionHero = heroDescription;
     }
     if (heroImageUrl && heroImageUrl !== '') {
       this.savedirHero = getDirectoryFromURL(heroImageUrl);
