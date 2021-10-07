@@ -22,6 +22,12 @@ export class MemberDetailDto {
   @ApiProperty({ type: String, maxLength: 255 })
   email: string;
 
+  @ApiProperty({ type: Boolean })
+  allowNotificationsSMS: boolean;
+
+  @ApiProperty({ type: Boolean })
+  allowNotificationsEmail: boolean;
+
   @ApiProperty({ type: Date })
   createdAt: Date;
 

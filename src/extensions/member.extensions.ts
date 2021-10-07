@@ -24,6 +24,8 @@ export const toMemberDetail = (entity: MemberEntity): MemberDetailDto => ({
   sex: entity.sex,
   hp: entity.hp,
   email: entity.emailId !== '' ? `${entity.emailId}@${entity.emailDomain}` : '',
+  allowNotificationsSMS: entity.chksms === '1',
+  allowNotificationsEmail: entity.chkemail === '1',
   createdAt: DayJS.unix(entity.signdate).toDate(),
   lastlogindate: DayJS.unix(entity.lastlogindate).toDate(),
 });
