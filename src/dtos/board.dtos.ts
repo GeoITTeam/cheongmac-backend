@@ -134,6 +134,12 @@ export class BoardHeroDto {
   @ApiProperty({ type: String, nullable: true })
   heroUrl?: string;
 
+  @ApiProperty({ type: Number })
+  ref: number;
+
+  @ApiProperty({ type: Number })
+  likes: number;
+
   @ApiProperty({ type: Date })
   createdAt: Date;
 

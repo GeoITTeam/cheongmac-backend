@@ -53,6 +53,8 @@ export const toBoardHero = (entity: BoardEntity): BoardHeroDto => ({
   subject: entity.subject,
   description: entity.descriptionHero,
   heroUrl: `${entity.savedirHero}${entity.filenameHero}`,
+  ref: entity.ref,
+  likes: entity.likes,
   createdAt: DayJS.unix(entity.signdate).toDate(),
   updatedAt: DayJS.unix(entity.uptodate).toDate(),
 });
