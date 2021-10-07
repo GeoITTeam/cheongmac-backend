@@ -26,7 +26,9 @@ export default class BlobService {
 
       await blockBlobClient.deleteIfExists();
     } catch (error) {
-      Logger.error(`BlobService.deleteBlobAsync: ${error.toString()}`);
+      if (error instanceof Error) {
+        Logger.error(`BlobService.deleteBlobAsync: ${error.toString()}`);
+      }
     }
   }
 
@@ -44,7 +46,9 @@ export default class BlobService {
         await blockBlobClient.deleteIfExists();
       });
     } catch (error) {
-      Logger.error(`BlobService.deleteBlobAsync: ${error.toString()}`);
+      if (error instanceof Error) {
+        Logger.error(`BlobService.deleteBlobAsync: ${error.toString()}`);
+      }
     }
   }
 
@@ -67,7 +71,9 @@ export default class BlobService {
 
       return blockBlobClient.url;
     } catch (error) {
-      Logger.error(`BlobService.uploadBlobAsync: ${error.toString()}`);
+      if (error instanceof Error) {
+        Logger.error(`BlobService.uploadBlobAsync: ${error.toString()}`);
+      }
     }
 
     return undefined;
@@ -100,7 +106,9 @@ export default class BlobService {
 
       return urlList;
     } catch (error) {
-      Logger.error(`BlobService.uploadBlobsAsync: ${error.toString()}`);
+      if (error instanceof Error) {
+        Logger.error(`BlobService.uploadBlobsAsync: ${error.toString()}`);
+      }
     }
 
     return undefined;
@@ -117,7 +125,9 @@ export default class BlobService {
 
       return true;
     } catch (error) {
-      Logger.error(`BlobService.createContainerAsync: ${error.toString()}`);
+      if (error instanceof Error) {
+        Logger.error(`BlobService.createContainerAsync: ${error.toString()}`);
+      }
     }
 
     return false;
