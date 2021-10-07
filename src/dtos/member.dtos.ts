@@ -151,6 +151,12 @@ export class UpdateMemberInput {
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   email?: string;
+
+  @ApiProperty({ type: Boolean, nullable: true })
+  allowNotificationsSMS?: boolean;
+
+  @ApiProperty({ type: Boolean, nullable: true })
+  allowNotificationsEmail?: boolean;
 }
 
 export class UpdateRankInput {

@@ -222,7 +222,16 @@ export default class MemberEntity {
     this.lastlogindate = DayJS(new Date()).unix();
   }
 
-  updateInfo(userType: string, name: string, sex: string, email = '', hp = '', password?: string): void {
+  updateInfo(
+    userType: string,
+    name: string,
+    sex: string,
+    email = '',
+    hp = '',
+    password?: string,
+    allowNotificationsSMS?: boolean,
+    allowNotificationsEmail?: boolean,
+  ): void {
     this.userType = userType;
     this.name = name;
     this.sex = sex;
@@ -231,6 +240,12 @@ export default class MemberEntity {
     this.hp = hp !== '' ? hp : '';
     if (password) {
       this.passwd = password;
+    }
+    if (allowNotificationsSMS !== undefined && allowNotificationsSMS !== null) {
+      this.chksms = allowNotificationsSMS === true ? '1' : '2';
+    }
+    if (allowNotificationsEmail !== undefined && allowNotificationsEmail !== null) {
+      this.chkemail = allowNotificationsEmail === true ? '1' : '2';
     }
   }
 
