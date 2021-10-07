@@ -197,7 +197,17 @@ export default class MemberEntity {
   @Column({ name: 'mem_target_op', type: 'char', length: 3, default: '0', transformer: stringTransformer })
   memTargetOp: string;
 
-  constructor(id: string, password: string, name: string, hp: string, userType = '9', sex = '1', email = '') {
+  constructor(
+    id: string,
+    password: string,
+    name: string,
+    hp: string,
+    userType = '9',
+    sex = '1',
+    email = '',
+    allowNotificationsSMS = false,
+    allowNotificationsEmail = false,
+  ) {
     this.id = id;
     this.passwd = password;
     this.name = name;
@@ -206,6 +216,8 @@ export default class MemberEntity {
     this.sex = sex;
     this.emailId = email !== '' ? email.substring(0, email.lastIndexOf('@')) : '';
     this.emailDomain = email !== '' ? email.substring(email.lastIndexOf('@') + 1) : '';
+    this.chksms = allowNotificationsSMS ? '1' : '2';
+    this.chkemail = allowNotificationsEmail ? '1' : '2';
     this.signdate = DayJS(new Date()).unix();
     this.lastlogindate = DayJS(new Date()).unix();
   }

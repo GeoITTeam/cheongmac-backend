@@ -98,6 +98,12 @@ export class SignUpInput {
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   email?: string;
+
+  @ApiProperty({ type: Boolean, default: false })
+  allowNotificationsSMS: boolean;
+
+  @ApiProperty({ type: Boolean, default: false })
+  allowNotificationsEmail: boolean;
 }
 
 export class FindIdInput {

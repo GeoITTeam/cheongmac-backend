@@ -278,7 +278,17 @@ export default class MembersController {
       throw new BadRequestException('MembersController.signUpAsync: 회원가입에 필요한 데이터를 찾을 수 없습니다.');
     }
 
-    const newEntity = new MemberEntity(data.id, data.password, data.name, data.hp, data.userType, data.sex, data.email);
+    const newEntity = new MemberEntity(
+      data.id,
+      data.password,
+      data.name,
+      data.hp,
+      data.userType,
+      data.sex,
+      data.email,
+      data.allowNotificationsSMS,
+      data.allowNotificationsEmail,
+    );
     const newMember = await this.memberRepo.createAsync(newEntity);
 
     return toMemberDetail(newMember);
