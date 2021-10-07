@@ -376,7 +376,16 @@ export default class MembersController {
       throw new NotFoundException('MembersController.updateMemberAsync: 해당 유저를 찾을 수 없습니다.');
     }
 
-    member.updateInfo(data.userType, data.name, data.sex, data.email, data.hp, data.newPassword);
+    member.updateInfo(
+      data.userType,
+      data.name,
+      data.sex,
+      data.email,
+      data.hp,
+      data.newPassword,
+      data.allowNotificationsSMS,
+      data.allowNotificationsEmail,
+    );
     await this.memberRepo.updateAsync(member);
 
     return toMemberDetail(member);
