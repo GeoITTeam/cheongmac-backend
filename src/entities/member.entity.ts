@@ -78,6 +78,7 @@ export default class MemberEntity {
     type: 'enum',
     enum: ['0', '1', '2'],
     default: '2',
+    transformer: stringTransformer,
   })
   chksms: CheckSMSType;
 
@@ -118,6 +119,7 @@ export default class MemberEntity {
     type: 'enum',
     enum: ['0', '1', '2'],
     default: '2',
+    transformer: stringTransformer,
   })
   chkemail: CheckEmailType;
 
