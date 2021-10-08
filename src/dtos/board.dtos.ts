@@ -23,6 +23,9 @@ export class BoardDetailDto {
   thumbnailUrl: string;
 
   @ApiProperty({ type: String, nullable: true })
+  thumbnailMobileUrl?: string;
+
+  @ApiProperty({ type: String, nullable: true })
   heroUrl?: string;
 
   @ApiProperty({ type: String, nullable: true })
@@ -86,6 +89,9 @@ export class BoardPreviewDto {
 
   @ApiProperty({ type: String })
   thumbnailUrl: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  thumbnailMobileUrl?: string;
 
   @ApiProperty({ type: String, nullable: true })
   heroUrl?: string;
