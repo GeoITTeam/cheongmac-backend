@@ -16,6 +16,7 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
+  CheckPasswordInput,
   DeleteMemberInput,
   FindIdInput,
   FindPasswordInput,
@@ -226,6 +227,22 @@ export default class MembersController {
     await this.memberRepo.deleteByEntityAsync(member);
 
     return true;
+  }
+
+  @Post('check/password')
+  @ApiOperation({ summary: '현재 비밀번호 일치여부 확인' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '현재 비밀번호와 일치합니다.' })
+  async checkPasswordAsync(@Body() data: CheckPasswordInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException('MembersController.checkPasswordAsync: 식별 데이터를 찾을 수 없습니다.');
+    }
+
+    const member = await this.memberRepo.findBySeqAsync(data.seq);
+    if (!member) {
+      throw new NotFoundException('MembersController.checkPasswordAsync: 해당 아이디의 유저를 찾을 수 없습니다.');
+    }
+
+    return member.passwd === data.currentPassword;
   }
 
   @Post('signIn')
