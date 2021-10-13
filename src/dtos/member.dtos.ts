@@ -130,6 +130,26 @@ export class DeleteMemberInput {
   seq: number;
 }
 
+export class PatchMemberInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  currentPassword?: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  newPassword?: string;
+
+  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  email?: string;
+
+  @ApiProperty({ type: Boolean, nullable: true })
+  allowNotificationsSMS?: boolean;
+
+  @ApiProperty({ type: Boolean, nullable: true })
+  allowNotificationsEmail?: boolean;
+}
+
 export class UpdateMemberInput {
   @ApiProperty({ type: Number })
   seq: number;

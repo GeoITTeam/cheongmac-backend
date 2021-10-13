@@ -224,6 +224,27 @@ export default class MemberEntity {
     this.lastlogindate = DayJS(new Date()).unix();
   }
 
+  patchInfo(
+    email?: string,
+    newPassword?: string,
+    allowNotificationsSMS?: boolean,
+    allowNotificationsEmail?: boolean,
+  ): void {
+    if (email && email !== '') {
+      this.emailId = email !== '' ? email.substring(0, email.lastIndexOf('@')) : '';
+      this.emailDomain = email !== '' ? email.substring(email.lastIndexOf('@') + 1) : '';
+    }
+    if (newPassword && newPassword !== '') {
+      this.passwd = newPassword;
+    }
+    if (allowNotificationsSMS !== undefined && allowNotificationsSMS !== null) {
+      this.chksms = allowNotificationsSMS === true ? '1' : '2';
+    }
+    if (allowNotificationsEmail !== undefined && allowNotificationsEmail !== null) {
+      this.chkemail = allowNotificationsEmail === true ? '1' : '2';
+    }
+  }
+
   updateInfo(
     userType: string,
     name: string,
