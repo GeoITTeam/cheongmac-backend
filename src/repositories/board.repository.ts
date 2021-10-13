@@ -289,6 +289,8 @@ export default class BoardRepository {
       return 'care_postscript';
     }
 
-    return In(['contribution', 'media', 'news', 'notice']);
+    // NOTE: 기존 searcthTpe 없을 시 전체데이터를 불러왔지만, 현재 아무것도 불러오지 않도록 수정됨
+    return 'none';
+    // return In(['contribution', 'media', 'news', 'notice']);
   }
 }
