@@ -1,13 +1,14 @@
-import CryptoJS from 'crypto-js';
 import {
   BadRequestException,
   Body,
   Controller,
   Delete,
+  ForbiddenException,
   Get,
   HttpStatus,
   NotFoundException,
   Param,
+  Patch,
   Post,
   Put,
   Query,
@@ -21,6 +22,7 @@ import {
   MemberDetailDto,
   MemberPreviewDto,
   PaginatedItemsViewModel,
+  PatchMemberInput,
   SignInInput,
   SignOutInput,
   SignUpInput,
@@ -361,6 +363,28 @@ export default class MembersController {
     }
 
     return true;
+  }
+
+  @Patch('')
+  @ApiOperation({ summary: '특정 유저 데이터의 특정 데이터 업데이트' })
+  @ApiResponse({ status: HttpStatus.OK, type: MemberDetailDto, description: '해당 유저의 정보가 수정되었습니다.' })
+  async patchMemberAsync(@Body() data: PatchMemberInput): Promise<MemberDetailDto> {
+    if (!data) {
+      throw new BadRequestException('MembersController.patchMemberAsync: 유저 수정 데이터를 찾을 수 없습니다.');
+    }
+
+    const member = await this.memberRepo.findBySeqAsync(data.seq);
+    if (!member) {
+      throw new NotFoundException('MembersController.patchMemberAsync: 해당 유저를 찾을 수 없습니다.');
+    }
+    if (data.currentPassword && data.currentPassword !== '' && data.currentPassword !== member.passwd) {
+      throw new ForbiddenException('MembersController.patchMemberAsync: 현재 비밀번호와 일치하지 않습니다.');
+    }
+
+    member.patchInfo(data.email, data.newPassword, data.allowNotificationsSMS, data.allowNotificationsEmail);
+    await this.memberRepo.updateAsync(member);
+
+    return toMemberDetail(member);
   }
 
   @Put('')
