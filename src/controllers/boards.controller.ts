@@ -494,7 +494,8 @@ export default class BoardsController {
       await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, board.attfilename3);
     }
 
-    await this.boardRepo.deleteByEntityAsync(board);
+    board.setDeleted();
+    await this.boardRepo.updateAsync(board);
 
     return true;
   }

@@ -25,10 +25,11 @@ export default class BoardRepository {
     await this.entityRepo.delete(entity);
   }
 
-  public async findBySeqAsync(seq: number): Promise<BoardEntity | undefined> {
+  public async findBySeqAsync(seq: number, ignoreDeleted = true): Promise<BoardEntity | undefined> {
     return await this.entityRepo.findOne({
       where: {
         seq,
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
     });
   }
@@ -75,31 +76,42 @@ export default class BoardRepository {
     ];
   }
 
-  public async findAllAsync(): Promise<BoardEntity[]> {
-    return await this.entityRepo.find();
-  }
-
-  public async findNewAsync(): Promise<BoardEntity[]> {
+  public async findAllAsync(ignoreDeleted = true): Promise<BoardEntity[]> {
     return await this.entityRepo.find({
       where: {
-        chkNew: '1',
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
     });
   }
 
-  public async findExpiredNewAsync(): Promise<BoardEntity[]> {
+  public async findNewAsync(ignoreDeleted = true): Promise<BoardEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        chkNew: '1',
+        ...(ignoreDeleted && { isDeleted: 0 }),
+      },
+    });
+  }
+
+  public async findExpiredNewAsync(ignoreDeleted = true): Promise<BoardEntity[]> {
     return await this.entityRepo.find({
       where: {
         chkNew: '1',
         signdate: LessThan(DayJS().tz('Asia/Seoul').subtract(2, 'week').unix()),
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
     });
   }
 
-  public async findCareReviewAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+  public async findCareReviewAsync(
+    skip?: number,
+    take?: number,
+    ignoreDeleted = true,
+  ): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: 'care_postscript',
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
       order: {
         signdate: 'DESC',
@@ -109,11 +121,12 @@ export default class BoardRepository {
     });
   }
 
-  public async findCareReviewHeroAsync(): Promise<BoardEntity[]> {
+  public async findCareReviewHeroAsync(ignoreDeleted = true): Promise<BoardEntity[]> {
     return await this.entityRepo.find({
       where: {
         forumId: 'care_postscript',
         isHero: 1,
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
       order: {
         signdate: 'DESC',
@@ -121,10 +134,15 @@ export default class BoardRepository {
     });
   }
 
-  public async findContributionAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+  public async findContributionAsync(
+    skip?: number,
+    take?: number,
+    ignoreDeleted = true,
+  ): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: 'contribution',
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
       order: {
         signdate: 'DESC',
@@ -134,10 +152,11 @@ export default class BoardRepository {
     });
   }
 
-  public async findMediaAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+  public async findMediaAsync(skip?: number, take?: number, ignoreDeleted = true): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: 'media',
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
       order: {
         signdate: 'DESC',
@@ -147,10 +166,11 @@ export default class BoardRepository {
     });
   }
 
-  public async findNewsAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+  public async findNewsAsync(skip?: number, take?: number, ignoreDeleted = true): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: 'news',
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
       order: {
         signdate: 'DESC',
@@ -160,10 +180,11 @@ export default class BoardRepository {
     });
   }
 
-  public async findNoticeAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+  public async findNoticeAsync(skip?: number, take?: number, ignoreDeleted = true): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: 'notice',
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
       order: {
         signdate: 'DESC',
@@ -173,10 +194,11 @@ export default class BoardRepository {
     });
   }
 
-  public async findStoryAsync(skip?: number, take?: number): Promise<[BoardEntity[], number]> {
+  public async findStoryAsync(skip?: number, take?: number, ignoreDeleted = true): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         forumId: In(['contribution', 'media', 'news', 'notice']),
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
       order: {
         signdate: 'DESC',
@@ -191,11 +213,13 @@ export default class BoardRepository {
     searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
     skip?: number,
     take?: number,
+    ignoreDeleted = true,
   ): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         name: Like(`%${query}%`),
         forumId: this.getForumIdBySearchType(searchType),
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
       order: {
         signdate: 'DESC',
@@ -210,11 +234,13 @@ export default class BoardRepository {
     searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
     skip?: number,
     take?: number,
+    ignoreDeleted = true,
   ): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         subject: Like(`%${query}%`),
         forumId: this.getForumIdBySearchType(searchType),
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
       order: {
         signdate: 'DESC',
@@ -229,11 +255,20 @@ export default class BoardRepository {
     searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
     skip?: number,
     take?: number,
+    ignoreDeleted = true,
   ): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: [
-        { subject: Like(`%${query}%`), forumId: this.getForumIdBySearchType(searchType) },
-        { contents: Like(`%${query}%`), forumId: this.getForumIdBySearchType(searchType) },
+        {
+          subject: Like(`%${query}%`),
+          forumId: this.getForumIdBySearchType(searchType),
+          ...(ignoreDeleted && { isDeleted: 0 }),
+        },
+        {
+          contents: Like(`%${query}%`),
+          forumId: this.getForumIdBySearchType(searchType),
+          ...(ignoreDeleted && { isDeleted: 0 }),
+        },
       ],
       order: {
         signdate: 'DESC',
@@ -248,11 +283,13 @@ export default class BoardRepository {
     searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',
     skip?: number,
     take?: number,
+    ignoreDeleted = true,
   ): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
         contents: Like(`%${query}%`),
         forumId: this.getForumIdBySearchType(searchType),
+        ...(ignoreDeleted && { isDeleted: 0 }),
       },
       order: {
         signdate: 'DESC',

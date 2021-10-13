@@ -253,6 +253,10 @@ export default class BoardEntity {
   @Column({ type: 'int', default: 0 })
   isHero: number;
 
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ type: 'int', default: 0 })
+  isDeleted: number;
+
   @OneToMany('crm_likes', 'board')
   likeEntities: any[];
 
@@ -419,5 +423,10 @@ export default class BoardEntity {
 
   updateHero(isHero: boolean): void {
     this.isHero = isHero ? 1 : 0;
+  }
+
+  setDeleted(): void {
+    this.isDeleted = 1;
+    this.uptodate = DayJS(new Date()).unix();
   }
 }
