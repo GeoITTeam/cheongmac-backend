@@ -106,6 +106,14 @@ export class SignUpInput {
   allowNotificationsEmail: boolean;
 }
 
+export class CheckPasswordInput {
+  @ApiProperty({ type: Number })
+  seq: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  currentPassword: string;
+}
+
 export class FindIdInput {
   @ApiProperty({ type: String, maxLength: 255 })
   name: string;
