@@ -246,7 +246,7 @@ export default class MemberEntity {
   }
 
   updateInfo(
-    userType: string,
+    userType: '1' | '2' | '8' | '9',
     name: string,
     sex: string,
     email = '',
