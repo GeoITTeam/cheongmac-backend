@@ -34,6 +34,25 @@ export default class BoardRepository {
     });
   }
 
+  public async findByForumIdAsync(
+    forumId: 'contribution' | 'media' | 'news' | 'notice' | 'care_postscript',
+    skip?: number,
+    take?: number,
+    ignoreDeleted = true,
+  ): Promise<BoardEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        forumId,
+        ...(ignoreDeleted && { isDeleted: 0 }),
+      },
+      order: {
+        signdate: 'DESC',
+      },
+      skip,
+      take,
+    });
+  }
+
   public async findWithPrevNextAsync(
     seq: number,
   ): Promise<[BoardEntity | undefined, BoardEntity, BoardEntity | undefined]> {
@@ -42,6 +61,12 @@ export default class BoardRepository {
       throw new NotFoundException('BoardRepository.findCursorPagedAsync: Board Not Found');
     }
 
+    // @ts-ignore
+    const sameForumIds = await this.findByForumIdAsync(bySeq.forumId, 0, 100);
+    const existingIndex = sameForumIds.findIndex((item) => item.seq === bySeq.seq);
+    return [sameForumIds[existingIndex + 1], bySeq, sameForumIds[existingIndex - 1]];
+
+    /*
     const queryBuilder = getConnection()
       .getRepository(BoardEntity)
       .createQueryBuilder('crm_board')
@@ -74,6 +99,7 @@ export default class BoardRepository {
       bySeq,
       prevPageResult.data.length > 0 ? prevPageResult.data[0] : undefined,
     ];
+    */
   }
 
   public async findAllAsync(ignoreDeleted = true): Promise<BoardEntity[]> {
