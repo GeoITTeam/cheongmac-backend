@@ -89,6 +89,10 @@ export default class BoardEntity {
   @Column({ name: 'subject_color', type: 'varchar', length: 255, default: '', transformer: stringTransformer })
   subjectColor: string;
 
+  @ApiProperty({ type: String, maxLength: 255, default: '' })
+  @Column({ type: 'varchar', length: 255, default: '', transformer: stringTransformer })
+  patientName: string;
+
   @ApiProperty({ type: String, default: '' })
   @Column({ type: 'longtext', default: '', transformer: stringTransformer })
   contents: string;
@@ -273,6 +277,7 @@ export default class BoardEntity {
     detailImageUrl?: string,
     preview?: string,
     isHero?: boolean,
+    patientName?: string,
     atthacmentUrl1?: string,
     atthacmentName1?: string,
     atthacmentUrl2?: string,
@@ -315,6 +320,9 @@ export default class BoardEntity {
     if (isHero !== undefined) {
       this.isHero = isHero ? 1 : 0;
     }
+    if (patientName && patientName !== '') {
+      this.patientName = patientName;
+    }
     if (atthacmentUrl1 && atthacmentName1) {
       this.savedir1 = getDirectoryFromURL(atthacmentUrl1);
       this.attfilename1 = getFileNameFromURL(atthacmentUrl1);
@@ -345,6 +353,7 @@ export default class BoardEntity {
     detailImageUrl?: string,
     isNew?: boolean,
     isHero?: boolean,
+    patientName?: string,
   ): void {
     this.forumId = forumId;
     this.cate1 = cate1;
@@ -380,6 +389,9 @@ export default class BoardEntity {
     }
     if (isHero !== undefined) {
       this.isHero = isHero ? 1 : 0;
+    }
+    if (patientName && patientName !== '') {
+      this.patientName = patientName;
     }
   }
 
