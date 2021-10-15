@@ -13,6 +13,9 @@ export class BoardDetailDto {
   @ApiProperty({ type: String, maxLength: 255 })
   subject: string;
 
+  @ApiProperty({ type: String, nullable: true })
+  patientName?: string;
+
   @ApiProperty({ type: String })
   contents: string;
 
@@ -169,6 +172,9 @@ export class CreateBoardInput {
   @ApiProperty({ type: String, maxLength: 255 })
   subject: string;
 
+  @ApiProperty({ type: String, nullable: true })
+  patientName?: string;
+
   @ApiProperty({ type: String })
   contents: string;
 
@@ -227,6 +233,9 @@ export class UpdateBoardInput {
 
   @ApiProperty({ type: String })
   contents: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  patientName?: string;
 
   @ApiProperty({ type: String, nullable: true })
   preview?: string;

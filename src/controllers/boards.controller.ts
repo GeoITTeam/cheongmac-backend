@@ -335,6 +335,7 @@ export default class BoardsController {
       data.detailUrl,
       data.preview,
       data.isHero,
+      data.patientName,
       data.atthacmentUrl1,
       data.atthacmentName1,
       data.atthacmentUrl2,
@@ -399,6 +400,7 @@ export default class BoardsController {
       data.detailUrl,
       data.isNew,
       data.isHero,
+      data.patientName,
     );
     await this.boardRepo.updateAsync(board);
 
