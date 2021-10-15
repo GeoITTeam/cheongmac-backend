@@ -29,6 +29,9 @@ export class BoardDetailDto {
   heroUrl?: string;
 
   @ApiProperty({ type: String, nullable: true })
+  heroDescription?: string;
+
+  @ApiProperty({ type: String, nullable: true })
   detailUrl?: string;
 
   @ApiProperty({ type: Number })

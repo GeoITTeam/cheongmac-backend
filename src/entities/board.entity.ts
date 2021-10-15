@@ -425,6 +425,10 @@ export default class BoardEntity {
     this.isHero = isHero ? 1 : 0;
   }
 
+  resetContents(): void {
+    this.contents = '청맥병원';
+  }
+
   setDeleted(): void {
     this.isDeleted = 1;
     this.uptodate = DayJS(new Date()).unix();

@@ -13,6 +13,7 @@ export const toBoardDetail = (entity: BoardEntity): BoardDetailDto => ({
   thumbnailUrl: `${entity.savedir}${entity.attfilename}`,
   thumbnailMobileUrl: `${entity.savedirThumbMobile}${entity.filenameThumbMobile}`,
   heroUrl: `${entity.savedirHero}${entity.filenameHero}`,
+  heroDescription: entity.descriptionHero,
   detailUrl: `${entity.savedirDetail}${entity.filenameDetail}`,
   ref: entity.ref,
   likes: entity.likes,
