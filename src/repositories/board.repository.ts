@@ -34,6 +34,14 @@ export default class BoardRepository {
     });
   }
 
+  public async findBySeqsAsync(seqs: number[]): Promise<BoardEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        seq: In(seqs),
+      },
+    });
+  }
+
   public async findByForumIdAsync(
     forumId: 'contribution' | 'media' | 'news' | 'notice' | 'care_postscript',
     skip?: number,

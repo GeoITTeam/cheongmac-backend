@@ -54,4 +54,19 @@ export default class TestController {
 
     return true;
   }
+
+  @Post('board/reset/content')
+  @ApiOperation({ summary: '게시글 본문 초기화 테스트' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean })
+  async testResetContentAsync(): Promise<boolean> {
+    const seqs = [2619, 2609, 2608, 1331, 1333];
+    const boards = await this.boardRepo.findBySeqsAsync(seqs);
+    boards.forEach(async (board) => {
+      board.resetContents();
+    });
+
+    await this.boardRepo.updateMultipleAsync(boards);
+
+    return true;
+  }
 }
