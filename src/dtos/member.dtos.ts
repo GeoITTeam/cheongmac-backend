@@ -162,8 +162,8 @@ export class UpdateMemberInput {
   @ApiProperty({ type: Number })
   seq: number;
 
-  @ApiProperty({ enum: ['1', '2', '8', '9'] })
-  userType: '1' | '2' | '8' | '9';
+  @ApiProperty({ enum: ['admin', 'manager', 'withdrawal', 'user'] })
+  userType: 'admin' | 'manager' | 'withdrawal' | 'user';
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   newPassword?: string;
