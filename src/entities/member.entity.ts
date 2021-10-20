@@ -2,6 +2,7 @@ import CryptoJS from 'crypto-js';
 import DayJS from 'dayjs';
 import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
+import { valueFromUserType } from '@/extensions';
 import { generateRandomPassword, stringTransformer } from '@/utils';
 
 export type CalendarType = '0' | '1' | '2';
@@ -283,7 +284,7 @@ export default class MemberEntity {
     this.lastlogindate = DayJS(new Date()).unix();
   }
 
-  setUserRank(userType: string): void {
-    this.userType = userType;
+  setUserRank(userType: 'admin' | 'manager' | 'withdrawal' | 'user'): void {
+    this.userType = valueFromUserType(userType);
   }
 }

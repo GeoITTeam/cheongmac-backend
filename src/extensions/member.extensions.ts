@@ -2,7 +2,7 @@ import DayJS from 'dayjs';
 import { MemberDetailDto, MemberPreviewDto } from '../dtos';
 import { MemberEntity } from '../entities';
 
-const convertTypeFromValue = (value: string): string => {
+export const userTypeFromValue = (value: string): string => {
   if (value === '1') {
     return 'admin';
   }
@@ -16,9 +16,23 @@ const convertTypeFromValue = (value: string): string => {
   return 'user';
 };
 
+export const valueFromUserType = (userType: string): string => {
+  if (userType === 'admin') {
+    return '1';
+  }
+  if (userType === 'manager') {
+    return '2';
+  }
+  if (userType === 'withdrawal') {
+    return '8';
+  }
+
+  return '9';
+};
+
 export const toMemberDetail = (entity: MemberEntity): MemberDetailDto => ({
   seq: entity.seq,
-  userType: convertTypeFromValue(entity.userType),
+  userType: userTypeFromValue(entity.userType),
   id: entity.id,
   name: entity.name,
   sex: entity.sex,
@@ -32,7 +46,7 @@ export const toMemberDetail = (entity: MemberEntity): MemberDetailDto => ({
 
 export const toMemberPreview = (entity: MemberEntity): MemberPreviewDto => ({
   seq: entity.seq,
-  userType: convertTypeFromValue(entity.userType),
+  userType: userTypeFromValue(entity.userType),
   id: entity.id,
   name: entity.name,
   hp: entity.hp,

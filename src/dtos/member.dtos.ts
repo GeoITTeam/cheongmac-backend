@@ -191,8 +191,8 @@ export class UpdateRankInput {
   @ApiProperty({ type: Number })
   seq: number;
 
-  @ApiProperty({ enum: ['1', '2', '8', '9'] })
-  userType: string;
+  @ApiProperty({ enum: ['admin', 'manager', 'withdrawal', 'user'] })
+  userType: 'admin' | 'manager' | 'withdrawal' | 'user';
 }
 
 export class UpdateVisitInput {
