@@ -247,7 +247,7 @@ export default class MemberEntity {
   }
 
   updateInfo(
-    userType: '1' | '2' | '8' | '9',
+    userType: 'admin' | 'manager' | 'withdrawal' | 'user',
     name: string,
     sex: string,
     email = '',
@@ -256,7 +256,7 @@ export default class MemberEntity {
     allowNotificationsSMS?: boolean,
     allowNotificationsEmail?: boolean,
   ): void {
-    this.userType = userType;
+    this.userType = valueFromUserType(userType);
     this.name = name;
     this.sex = sex;
     this.emailId = email !== '' ? email.substring(0, email.lastIndexOf('@')) : '';
