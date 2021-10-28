@@ -67,6 +67,35 @@ export default class VerificationsController {
       );
     }
 
+    const generatedCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const smsMessage = `[청맥병원] 인증코드번호는 ${generatedCode} 입니다!`;
+    const remainingCount = await this.smsSvc.sendSMSAsync(data.toHP, smsMessage);
+    if (remainingCount) {
+      await this.smsRepo.createAsync(
+        new SMSSendEntity(
+          '휴대폰 번호 인증',
+          '휴대폰 번호 인증',
+          data.toHP,
+          process.env.CAFE24_SMS_FROM ?? '',
+          smsMessage,
+        ),
+      );
+      await this.verifyingRepo.createAsync(new VerificationEntity(data.toHP, generatedCode));
+    }
+
+    return true;
+  }
+
+  @Post('hp/signUp')
+  @ApiOperation({ summary: 'SMS 로 인증코드 발송 (회원가입 전용)' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 번호로 인증번호가 발송되었습니다.' })
+  async sendVerificationHPForSignUpAsync(@Body() data: SendVerificationHPInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException(
+        'NotificationsController.sendVerificationHPAsync: input 데이터를 찾을 수 없습니다.',
+      );
+    }
+
     const member = await this.memberRepo.findByHPAsync(data.toHP);
     if (member) {
       throw new ForbiddenException(
