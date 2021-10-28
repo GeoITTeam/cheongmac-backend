@@ -22,6 +22,9 @@ export class MemberDetailDto {
   @ApiProperty({ type: String, maxLength: 255 })
   email: string;
 
+  @ApiProperty({ type: Date })
+  birthday: Date;
+
   @ApiProperty({ type: Boolean })
   allowNotificationsSMS: boolean;
 
@@ -81,8 +84,8 @@ export class SignUpInput {
   @ApiProperty({ type: String, maxLength: 255 })
   id: string;
 
-  @ApiProperty({ enum: ['1', '2', '9'], nullable: true })
-  userType?: string;
+  @ApiProperty({ enum: ['admin', 'manager', 'user'], nullable: true })
+  userType?: 'admin' | 'manager' | 'user';
 
   @ApiProperty({ type: String, maxLength: 255 })
   password: string;
@@ -98,6 +101,9 @@ export class SignUpInput {
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   email?: string;
+
+  @ApiProperty({ type: Date })
+  birthday: Date;
 
   @ApiProperty({ type: Boolean, default: false })
   allowNotificationsSMS: boolean;
@@ -150,6 +156,9 @@ export class PatchMemberInput {
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   email?: string;
+
+  @ApiProperty({ type: Date, nullable: true })
+  birthday?: Date;
 
   @ApiProperty({ type: Boolean, nullable: true })
   allowNotificationsSMS?: boolean;

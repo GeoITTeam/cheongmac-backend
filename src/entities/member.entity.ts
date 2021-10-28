@@ -205,7 +205,8 @@ export default class MemberEntity {
     password: string,
     name: string,
     hp: string,
-    userType = '9',
+    birthday: Date,
+    userType = 'user',
     sex = '1',
     email = '',
     allowNotificationsSMS = false,
@@ -215,10 +216,11 @@ export default class MemberEntity {
     this.passwd = password;
     this.name = name;
     this.hp = hp;
-    this.userType = userType;
+    this.userType = valueFromUserType(userType);
     this.sex = sex;
     this.emailId = email !== '' ? email.substring(0, email.lastIndexOf('@')) : '';
     this.emailDomain = email !== '' ? email.substring(email.lastIndexOf('@') + 1) : '';
+    this.birthday = DayJS(birthday).format('YYYY-MM-DD');
     this.chksms = allowNotificationsSMS ? '1' : '2';
     this.chkemail = allowNotificationsEmail ? '1' : '2';
     this.signdate = DayJS(new Date()).unix();
@@ -227,6 +229,7 @@ export default class MemberEntity {
 
   patchInfo(
     email?: string,
+    birthday?: Date,
     newPassword?: string,
     allowNotificationsSMS?: boolean,
     allowNotificationsEmail?: boolean,
@@ -234,6 +237,9 @@ export default class MemberEntity {
     if (email && email !== '') {
       this.emailId = email !== '' ? email.substring(0, email.lastIndexOf('@')) : '';
       this.emailDomain = email !== '' ? email.substring(email.lastIndexOf('@') + 1) : '';
+    }
+    if (birthday) {
+      this.birthday = DayJS(birthday).format('YYYY-MM-DD');
     }
     if (newPassword && newPassword !== '') {
       this.passwd = newPassword;

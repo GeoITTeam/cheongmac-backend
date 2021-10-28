@@ -62,6 +62,7 @@ export default class BoardsController {
     private readonly blobSvc: BlobService,
   ) {}
 
+  /*
   @Get('')
   @ApiOperation({ summary: '모든 게시판 데이터 불러오기' })
   @ApiResponse({ status: HttpStatus.OK, type: [BoardPreviewDto] })
@@ -69,10 +70,15 @@ export default class BoardsController {
     const boards = await this.boardRepo.findAllAsync();
     return toBoardsPreview(boards);
   }
+  */
 
   @Get('seq/:seq')
   @ApiOperation({ summary: '특정 게시글 데이터 불러오기 by seq' })
-  @ApiResponse({ status: HttpStatus.OK, type: BoardDetailDto })
+  @ApiResponse({ status: HttpStatus.OK, type: BoardDetailDto, description: '200. Success. Returns a board' })
+  @ApiResponse({
+    status: HttpStatus.NOT_FOUND,
+    description: '404. NotFoundException. Board was not found',
+  })
   async getBoardBySeqAsync(@Param('seq') seq: number): Promise<BoardDetailDto> {
     const board = await this.boardRepo.findBySeqAsync(seq);
     if (!board) {
