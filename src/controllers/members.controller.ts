@@ -302,6 +302,7 @@ export default class MembersController {
       data.password,
       data.name,
       data.hp,
+      data.birthday,
       data.userType,
       data.sex,
       data.email,
@@ -398,7 +399,13 @@ export default class MembersController {
       throw new ForbiddenException('MembersController.patchMemberAsync: 현재 비밀번호와 일치하지 않습니다.');
     }
 
-    member.patchInfo(data.email, data.newPassword, data.allowNotificationsSMS, data.allowNotificationsEmail);
+    member.patchInfo(
+      data.email,
+      data.birthday,
+      data.newPassword,
+      data.allowNotificationsSMS,
+      data.allowNotificationsEmail,
+    );
     await this.memberRepo.updateAsync(member);
 
     return toMemberDetail(member);
