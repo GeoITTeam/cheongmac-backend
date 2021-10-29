@@ -257,7 +257,7 @@ export default class MembersController {
     if (!member) {
       throw new NotFoundException('MembersController.signInAsync: 해당 아이디의 유저를 찾을 수 없습니다.');
     }
-    if (member.passwd !== data.passwd) {
+    if (member.passwd !== data.password) {
       throw new UnauthorizedException('MembersController.signInAsync: 비밀번호가 올바르지 않습니다.');
     }
 
@@ -326,23 +326,25 @@ export default class MembersController {
       throw new BadRequestException('MembersController.findIdAsync: input 데이터를 찾을 수 없습니다.');
     }
 
-    const member = await this.memberRepo.findByNameAndHPAsync(data.name, data.hp);
-    if (!member) {
+    const members = await this.memberRepo.findMultipleByNameAndHPAsync(data.name, data.hp);
+    if (members.length < 1) {
       throw new NotFoundException('MembersController.findIdAsync: 해당 유저정보를 찾을 수 없습니다.');
     }
 
-    const smsMessage = `[청맥병원] 회원님의 아이디는 ${member.id} 입니다!`;
-    const remainingCount = await this.smsSvc.sendSMSAsync(data.hp, smsMessage);
-    if (remainingCount) {
-      const newEntity = new SMSSendEntity(
-        '아이디 찾기',
-        data.name,
-        data.hp,
-        process.env.CAFE24_SMS_FROM ?? '',
-        smsMessage,
-      );
-      await this.smsRepo.createAsync(newEntity);
-    }
+    members.forEach(async (member): Promise<void> => {
+      const smsMessage = this.getFindIdMessage(member);
+      const remainingCount = await this.smsSvc.sendSMSAsync(data.hp, smsMessage);
+      if (remainingCount) {
+        const newEntity = new SMSSendEntity(
+          '아이디 찾기',
+          data.name,
+          data.hp,
+          process.env.CAFE24_SMS_FROM ?? '',
+          smsMessage,
+        );
+        await this.smsRepo.createAsync(newEntity);
+      }
+    });
 
     return true;
   }
@@ -476,4 +478,15 @@ export default class MembersController {
 
     return toMemberPreview(member);
   }
+
+  private getFindIdMessage = (member: MemberEntity): string => {
+    if (member.id.startsWith('naver_')) {
+      return '[청맥병원] 네이버 계정으로 가입된 아이디가 있습니다';
+    }
+    if (member.id.startsWith('kakao_')) {
+      return '[청맥병원] 카카오 계정으로 가입된 아이디가 있습니다';
+    }
+
+    return `[청맥병원] 회원님의 아이디는 ${member.id} 입니다!`;
+  };
 }
