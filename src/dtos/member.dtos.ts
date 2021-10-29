@@ -66,7 +66,7 @@ export class SignInInput {
   id: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
-  passwd: string;
+  password: string;
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   userIp?: string;
