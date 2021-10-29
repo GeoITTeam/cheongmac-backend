@@ -73,6 +73,15 @@ export default class MemberRepository {
     });
   }
 
+  public async findMultipleByNameAndHPAsync(name: string, hp: string): Promise<MemberEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        name,
+        hp,
+      },
+    });
+  }
+
   public async findAllAsync(skip?: number, take?: number): Promise<[MemberEntity[], number]> {
     return await this.entityRepo.findAndCount({
       order: {
