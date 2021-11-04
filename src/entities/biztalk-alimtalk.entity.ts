@@ -3,7 +3,7 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import { stringTransformer } from '@/utils';
 
-const getValidNameByCode = (code: '01' | '02' | '004' | '005' | '07' | '08'): string => {
+const getValidNameByCode = (code: '01' | '02' | '004' | '005' | '07' | '08' | '09'): string => {
   if (code === '02') {
     return '예약안내';
   }
@@ -18,6 +18,9 @@ const getValidNameByCode = (code: '01' | '02' | '004' | '005' | '07' | '08'): st
   }
   if (code === '08') {
     return '부경맘 관계';
+  }
+  if (code === '09') {
+    return '부산맘 카페 회원';
   }
 
   return '예약';
@@ -70,7 +73,7 @@ export default class BizTalkAlimTalkEntity {
   to: string;
 
   constructor(
-    code: '01' | '02' | '004' | '005' | '07' | '08',
+    code: '01' | '02' | '004' | '005' | '07' | '08' | '09',
     content: string,
     btnAttach: 'AL' | 'WL',
     to: string,
