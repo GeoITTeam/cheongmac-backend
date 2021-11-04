@@ -125,6 +125,21 @@ export class SendAlimTalk08Input {
   relation: string;
 }
 
+export class SendAlimTalk09Input {
+  @ApiProperty({ type: String })
+  @IsPhoneNumber('KR')
+  to: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  patientName: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  treatment: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  relation: string;
+}
+
 export class AlimTalkReceiverData {
   @ApiProperty({ type: String, maxLength: 255 })
   receiverUsername: string;
