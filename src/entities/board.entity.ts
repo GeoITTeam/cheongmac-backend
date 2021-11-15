@@ -390,9 +390,7 @@ export default class BoardEntity {
     if (isHero !== undefined) {
       this.isHero = isHero ? 1 : 0;
     }
-    if (patientName && patientName !== '') {
-      this.patientName = patientName;
-    }
+    this.patientName = patientName || '';
   }
 
   increaseHit(): void {
