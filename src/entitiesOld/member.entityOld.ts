@@ -2,7 +2,7 @@ import CryptoJS from 'crypto-js';
 import DayJS from 'dayjs';
 import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
-import { valueFromUserType } from '@/extensions';
+import { valueFromUserTypeOld } from '@/extensions';
 import { generateRandomPassword, stringTransformer } from '@/utils';
 
 export type CalendarType = '0' | '1' | '2';
@@ -216,7 +216,7 @@ export default class MemberEntity {
     this.passwd = password;
     this.name = name;
     this.hp = hp;
-    this.userType = valueFromUserType(userType);
+    this.userType = valueFromUserTypeOld(userType);
     this.sex = sex;
     this.emailId = email !== '' ? email.substring(0, email.lastIndexOf('@')) : '';
     this.emailDomain = email !== '' ? email.substring(email.lastIndexOf('@') + 1) : '';
@@ -262,7 +262,7 @@ export default class MemberEntity {
     allowNotificationsSMS?: boolean,
     allowNotificationsEmail?: boolean,
   ): void {
-    this.userType = valueFromUserType(userType);
+    this.userType = valueFromUserTypeOld(userType);
     this.name = name;
     this.sex = sex;
     this.emailId = email !== '' ? email.substring(0, email.lastIndexOf('@')) : '';
@@ -291,6 +291,6 @@ export default class MemberEntity {
   }
 
   setUserRank(userType: 'admin' | 'manager' | 'withdrawal' | 'user'): void {
-    this.userType = valueFromUserType(userType);
+    this.userType = valueFromUserTypeOld(userType);
   }
 }

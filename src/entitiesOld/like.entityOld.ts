@@ -1,7 +1,7 @@
 import DayJS from 'dayjs';
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
-import BoardEntity from './board.entity';
+import BoardEntity from './board.entityOld';
 
 @Entity('crm_likes')
 export default class LikeEntity {

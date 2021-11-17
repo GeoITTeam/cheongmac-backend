@@ -148,7 +148,7 @@ const allSchedules = [TasksSchedule];
       database: process.env.DB_NAME,
       username: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
-      entities: ['dist/**/*.entity{.ts,.js}'],
+      entities: ['dist/**/*.entityOld{.ts,.js}'],
       ssl: process.env.NODE_ENV === 'development' ? {} : false,
     }),
     TypeOrmModule.forFeature([...allEntities]),
