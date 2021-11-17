@@ -2,7 +2,7 @@ import { Controller, Get, HttpStatus } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CategoryPreviewDto } from '../dtos';
 import { toCategoriesPreview } from '../extensions';
-import { CategoryRepository } from '../repositories';
+import { CategoryRepository } from '../repositoriesOld';
 
 @Controller('Categories')
 @ApiTags('Categories')

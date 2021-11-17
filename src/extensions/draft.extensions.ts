@@ -1,6 +1,6 @@
 import DayJS from 'dayjs';
 import { DraftDetailDto } from '../dtos';
-import { BoardDraftEntity } from '../entities';
+import { BoardDraftEntity } from '../entitiesOld';
 
 export const toDraftDetail = (entity: BoardDraftEntity): DraftDetailDto => ({
   seq: entity.seq,

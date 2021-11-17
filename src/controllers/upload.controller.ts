@@ -21,7 +21,7 @@ import {
   DeletePopupImageInput,
   UploadFileDto,
 } from '../dtos';
-import { BoardRepository } from '../repositories';
+import { BoardRepository } from '../repositoriesOld';
 import { getFileNameFromURL, getFileNamesFromURLs, getKeyByValue } from '../utils';
 
 @ApiTags('Upload')

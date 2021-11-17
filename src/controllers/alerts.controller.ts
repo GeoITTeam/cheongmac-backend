@@ -2,7 +2,7 @@ import { BadRequestException, Body, Controller, Get, HttpStatus, NotFoundExcepti
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AlertPreviewDto, PaginatedItemsViewModel, UpdateAlertCheckInput } from '../dtos';
 import { toAlertsPreview } from '../extensions';
-import { AlertRepository } from '../repositories';
+import { AlertRepository } from '../repositoriesOld';
 
 @Controller('Alerts')
 @ApiTags('Alerts')

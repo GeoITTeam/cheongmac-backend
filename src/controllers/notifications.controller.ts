@@ -30,9 +30,9 @@ import {
   SendMultipleSMSInput,
   SentSMSPreviewDto,
 } from '../dtos';
-import { BizTalkAlimTalkEntity, SMSSendEntity } from '../entities';
+import { BizTalkAlimTalkEntity, SMSSendEntity } from '../entitiesOld';
 import { toSentAlimTalksPreview, toSentSMSsPreview } from '../extensions';
-import { BizTalkAlimTalkRepository, SMSSendRepository } from '../repositories';
+import { BizTalkAlimTalkRepository, SMSSendRepository } from '../repositoriesOld';
 import { BiztalkService, Cafe24SMSService } from '../shared/services';
 import { getTemplateByCode } from '../shared/biztalk/helpers';
 

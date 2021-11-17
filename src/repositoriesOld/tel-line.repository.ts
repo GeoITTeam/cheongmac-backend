@@ -1,7 +1,7 @@
 import { Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { TelLineEntity } from '../entities';
+import { TelLineEntity } from '../entitiesOld';
 
 @Injectable()
 export default class TelLineRepository {

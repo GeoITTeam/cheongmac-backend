@@ -32,8 +32,8 @@ import {
   UpdateMemberInput,
 } from '../dtos';
 import { toMemberDetail, toMemberPreview, toMembersPreview } from '../extensions';
-import { MemberRepository, MemLoginRepository, SMSSendRepository } from '../repositories';
-import { MemberEntity, MemLoginEntity, SMSSendEntity } from '../entities';
+import { MemberRepository, MemLoginRepository, SMSSendRepository } from '../repositoriesOld';
+import { MemberEntity, MemLoginEntity, SMSSendEntity } from '../entitiesOld';
 import { Cafe24SMSService } from '../shared/services';
 
 @Controller('Members')

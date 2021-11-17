@@ -1,9 +1,9 @@
 import { BadRequestException, Body, Controller, Get, HttpStatus, Put } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { TelLinePreviewDto, UpdateTelLinesInput } from '../dtos';
-import { TelLineEntity } from '../entities';
+import { TelLineEntity } from '../entitiesOld';
 import { toTelLinesPreview } from '../extensions';
-import { TelLineRepository } from '../repositories';
+import { TelLineRepository } from '../repositoriesOld';
 
 @Controller('TelLines')
 @ApiTags('TelLines')

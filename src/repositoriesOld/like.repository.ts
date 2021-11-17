@@ -1,7 +1,7 @@
 import { Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { LikeEntity } from '../entities';
+import { LikeEntity } from '../entitiesOld';
 
 @Injectable()
 export default class LikeRepository {

@@ -1,7 +1,7 @@
 import DayJS from 'dayjs';
 import { getPreviewFromHTML } from '@/utils';
 import { BoardDetailDto, BoardHeroDto, BoardPreviewDto } from '../dtos';
-import { BoardEntity } from '../entities';
+import { BoardEntity } from '../entitiesOld';
 
 export const toBoardDetail = (entity: BoardEntity): BoardDetailDto => ({
   seq: entity.seq,

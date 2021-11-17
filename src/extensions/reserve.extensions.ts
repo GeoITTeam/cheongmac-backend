@@ -1,6 +1,6 @@
 import DayJS from 'dayjs';
 import { ReserveDetailDto, ReserveDetailWithCounselDto, ReservePreviewDto, ReserveTelPreviewDto } from '../dtos';
-import { ReserveEntity, ReserveCounselEntity } from '../entities';
+import { ReserveEntity, ReserveCounselEntity } from '../entitiesOld';
 import { toReserveCounselPreview } from './reserve-counsel.extensions';
 
 export const toReserveDetail = (entity: ReserveEntity): ReserveDetailDto => ({

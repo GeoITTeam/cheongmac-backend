@@ -1,6 +1,6 @@
 import DayJS from 'dayjs';
 import { MemberDetailDto, MemberPreviewDto } from '../dtos';
-import { MemberEntity } from '../entities';
+import { MemberEntity } from '../entitiesOld';
 
 export const userTypeFromValue = (value: string): string => {
   if (value === '1') {

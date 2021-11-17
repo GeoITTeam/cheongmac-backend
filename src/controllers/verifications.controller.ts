@@ -10,8 +10,8 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CheckVerificationHPInput, SendVerificationHPInput } from '../dtos';
-import { SMSSendEntity, VerificationEntity } from '../entities';
-import { MemberRepository, SMSSendRepository, VerificationRepository } from '../repositories';
+import { SMSSendEntity, VerificationEntity } from '../entitiesOld';
+import { MemberRepository, SMSSendRepository, VerificationRepository } from '../repositoriesOld';
 import { Cafe24SMSService } from '../shared/services';
 
 @Controller('Verifications')

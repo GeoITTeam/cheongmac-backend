@@ -1,7 +1,7 @@
 import DayJS from 'dayjs';
 import { Injectable } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
-import { BoardRepository, VerificationRepository } from '@/repositories';
+import { BoardRepository, VerificationRepository } from '@/repositoriesOld';
 
 @Injectable()
 export class TasksSchedule {

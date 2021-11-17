@@ -2,7 +2,7 @@ import DayJS from 'dayjs';
 import { Between, Like, Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { ScheduleEventEntity } from '../entities';
+import { ScheduleEventEntity } from '../entitiesOld';
 
 @Injectable()
 export default class ScheduleEventRepository {

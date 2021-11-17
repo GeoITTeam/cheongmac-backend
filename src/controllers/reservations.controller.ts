@@ -28,7 +28,7 @@ import {
   ReserveTelPreviewDto,
   UpdateReserveCheckStateInput,
 } from '../dtos';
-import { AlertEntity, ReserveEntity, SMSSendEntity } from '../entities';
+import { AlertEntity, ReserveEntity, SMSSendEntity } from '../entitiesOld';
 import { toReserveDetail, toReservesPreview, toReservesTelPreview, toReserveDetailWithCounsel } from '../extensions';
 import {
   AlertRepository,
@@ -36,7 +36,7 @@ import {
   ReserveCounselRepository,
   SMSSendRepository,
   TelLineRepository,
-} from '../repositories';
+} from '../repositoriesOld';
 import { Cafe24SMSService, PusherService } from '../shared/services';
 import { getDayType, getNeedReserve, getReserveDate } from '../utils';
 

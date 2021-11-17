@@ -17,9 +17,9 @@ import {
   ReserveCounselPreviewDto,
   UpdateReserveCounselInput,
 } from '../dtos';
-import { ReserveCounselEntity } from '../entities';
+import { ReserveCounselEntity } from '../entitiesOld';
 import { toReserveCounselPreview, toReserveCounselsPreview } from '../extensions';
-import { MemberRepository, ReserveCounselRepository, ReserveRepository } from '../repositories';
+import { MemberRepository, ReserveCounselRepository, ReserveRepository } from '../repositoriesOld';
 
 @Controller('Counsels')
 @ApiTags('Counsels')

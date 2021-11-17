@@ -32,7 +32,7 @@ import {
   UpdateBoardTempInput,
   WithPrevNext,
 } from '../dtos';
-import { BoardEntity, BoardTempEntity } from '../entities';
+import { BoardEntity, BoardTempEntity } from '../entitiesOld';
 import {
   toBoardDetail,
   toBoardsHero,
@@ -47,7 +47,7 @@ import {
   BoardTempRepository,
   LikeRepository,
   MemberRepository,
-} from '../repositories';
+} from '../repositoriesOld';
 import { BlobService } from '../shared/services';
 
 @Controller('Boards')
