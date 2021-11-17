@@ -22,9 +22,9 @@ import {
   UpdatePopupInput,
   UpdatePopupActiveInput,
 } from '../dtos';
-import { PopupEntity } from '../entities';
+import { PopupEntity } from '../entitiesOld';
 import { toPopupDetail, toPopupPreview, toPopupsPreview } from '../extensions';
-import { PopupRepository } from '../repositories';
+import { PopupRepository } from '../repositoriesOld';
 
 @Controller('Popups')
 @ApiTags('Popups')

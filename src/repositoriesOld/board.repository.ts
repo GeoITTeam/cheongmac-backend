@@ -4,7 +4,7 @@ import { buildPaginator } from 'typeorm-cursor-pagination';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { encodeSeq } from '@/utils';
-import { BoardEntity } from '../entities';
+import { BoardEntity } from '../entitiesOld';
 
 @Injectable()
 export default class BoardRepository {

@@ -1,5 +1,5 @@
 import { CategoryPreviewDto } from '../dtos';
-import { CategoryEntity } from '../entities';
+import { CategoryEntity } from '../entitiesOld';
 
 export const toCategoryPreview = (entity: CategoryEntity): CategoryPreviewDto => ({
   level0: entity.level0,

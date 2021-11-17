@@ -45,7 +45,7 @@ import {
   SMSSendEntity,
   TelLineEntity,
   VerificationEntity,
-} from './entities';
+} from './entitiesOld';
 import {
   AlertRepository,
   BizTalkAlimTalkRepository,
@@ -67,7 +67,7 @@ import {
   SMSSendRepository,
   TelLineRepository,
   VerificationRepository,
-} from './repositories';
+} from './repositoriesOld';
 import SharedModule from './shared/shared.module';
 
 const allControllers = [

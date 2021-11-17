@@ -1,6 +1,6 @@
 import DayJS from 'dayjs';
 import { LikeWithBoardDto } from '../dtos';
-import { LikeEntity } from '../entities';
+import { LikeEntity } from '../entitiesOld';
 import { toBoardPreview } from './board.extensions';
 
 export const toLikeWithBoard = (entity: LikeEntity): LikeWithBoardDto => ({

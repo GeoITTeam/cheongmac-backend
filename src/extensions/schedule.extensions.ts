@@ -1,5 +1,5 @@
 import { EventPreviewDto, EventsViewModel } from '../dtos';
-import { ScheduleEventEntity } from '../entities';
+import { ScheduleEventEntity } from '../entitiesOld';
 
 export const toEventPreview = (entity: ScheduleEventEntity): EventPreviewDto => ({
   seq: entity.seq,

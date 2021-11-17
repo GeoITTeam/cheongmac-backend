@@ -1,6 +1,6 @@
 import DayJS from 'dayjs';
 import { PopupDetailDto, PopupPreviewDto } from '../dtos';
-import { PopupEntity } from '../entities';
+import { PopupEntity } from '../entitiesOld';
 
 export const toPopupDetail = (entity: PopupEntity): PopupDetailDto => ({
   seq: entity.seq,

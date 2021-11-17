@@ -1,9 +1,9 @@
 import { BadRequestException, Body, Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AutoSaveDraftInput, DraftDetailDto } from '../dtos';
-import { BoardDraftEntity } from '../entities';
+import { BoardDraftEntity } from '../entitiesOld';
 import { toDraftDetail } from '../extensions';
-import { BoardDraftRepository } from '../repositories';
+import { BoardDraftRepository } from '../repositoriesOld';
 
 @Controller('Drafts')
 @ApiTags('Drafts')

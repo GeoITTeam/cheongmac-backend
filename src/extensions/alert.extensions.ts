@@ -1,6 +1,6 @@
 import DayJS from 'dayjs';
 import { AlertPreviewDto } from '../dtos';
-import { AlertEntity } from '../entities';
+import { AlertEntity } from '../entitiesOld';
 
 export const toAlertPreview = (entity: AlertEntity): AlertPreviewDto => ({
   seq: entity.seq,

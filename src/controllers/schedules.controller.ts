@@ -20,9 +20,9 @@ import {
   UpdateEventDateInput,
   UpdateEventInput,
 } from '../dtos';
-import { ScheduleEventEntity } from '../entities';
+import { ScheduleEventEntity } from '../entitiesOld';
 import { toEventPreview, toEventsPreview, toViewModel } from '../extensions';
-import { ScheduleEventRepository } from '../repositories';
+import { ScheduleEventRepository } from '../repositoriesOld';
 
 @Controller('Schedules')
 @ApiTags('Schedules')

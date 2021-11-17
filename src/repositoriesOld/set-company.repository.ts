@@ -1,7 +1,7 @@
 import { Repository } from 'typeorm';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { SetCompnayEntity } from '../entities';
+import { SetCompnayEntity } from '../entitiesOld';
 
 @Injectable()
 export default class SetCompnayRepository {

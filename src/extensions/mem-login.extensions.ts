@@ -1,5 +1,5 @@
 import { MemLoginPreviewDto } from '../dtos';
-import { MemLoginEntity } from '../entities';
+import { MemLoginEntity } from '../entitiesOld';
 
 export const toMemLoginPreview = (entity: MemLoginEntity): MemLoginPreviewDto => ({
   seq: entity.seq,

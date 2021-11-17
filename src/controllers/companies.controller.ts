@@ -2,7 +2,7 @@ import { BadRequestException, Body, Controller, Get, HttpStatus, NotFoundExcepti
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CompanyDetailDto, UpdateCompanyInput } from '../dtos';
 import { toCompanyDetail } from '../extensions';
-import { SetCompnayRepository } from '../repositories';
+import { SetCompnayRepository } from '../repositoriesOld';
 
 @Controller('Companies')
 @ApiTags('Companies')

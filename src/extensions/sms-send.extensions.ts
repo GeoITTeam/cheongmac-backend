@@ -1,6 +1,6 @@
 import DayJS from 'dayjs';
 import { SentAlimTalkPreviewDto, SentSMSPreviewDto } from '../dtos';
-import { BizTalkAlimTalkEntity, SMSSendEntity } from '../entities';
+import { BizTalkAlimTalkEntity, SMSSendEntity } from '../entitiesOld';
 
 export const toSentAlimTalkPreview = (entity: BizTalkAlimTalkEntity): SentAlimTalkPreviewDto => ({
   seq: entity.seq,
