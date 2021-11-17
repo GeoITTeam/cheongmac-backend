@@ -2,7 +2,7 @@ import DayJS from 'dayjs';
 import { MemberDetailDto, MemberPreviewDto } from '../dtos';
 import { MemberEntity } from '../entitiesOld';
 
-export const userTypeFromValue = (value: string): string => {
+export const userTypeFromValueOld = (value: string): string => {
   if (value === '1') {
     return 'admin';
   }
@@ -16,7 +16,7 @@ export const userTypeFromValue = (value: string): string => {
   return 'user';
 };
 
-export const valueFromUserType = (userType: string): string => {
+export const valueFromUserTypeOld = (userType: string): string => {
   if (userType === 'admin') {
     return '1';
   }
@@ -30,9 +30,37 @@ export const valueFromUserType = (userType: string): string => {
   return '9';
 };
 
+export const rankFromValue = (value: 0 | 1 | 2 | 3): 'withdrawal' | 'admin' | 'manager' | 'user' => {
+  if (value === 0) {
+    return 'withdrawal';
+  }
+  if (value === 1) {
+    return 'admin';
+  }
+  if (value === 2) {
+    return 'manager';
+  }
+
+  return 'user';
+};
+
+export const valueFromRank = (userType: 'withdrawal' | 'admin' | 'manager' | 'user'): 0 | 1 | 2 | 3 => {
+  if (userType === 'withdrawal') {
+    return 0;
+  }
+  if (userType === 'admin') {
+    return 1;
+  }
+  if (userType === 'manager') {
+    return 2;
+  }
+
+  return 3;
+};
+
 export const toMemberDetail = (entity: MemberEntity): MemberDetailDto => ({
   seq: entity.seq,
-  userType: userTypeFromValue(entity.userType),
+  userType: userTypeFromValueOld(entity.userType),
   id: entity.id,
   name: entity.name,
   sex: entity.sex,
@@ -47,7 +75,7 @@ export const toMemberDetail = (entity: MemberEntity): MemberDetailDto => ({
 
 export const toMemberPreview = (entity: MemberEntity): MemberPreviewDto => ({
   seq: entity.seq,
-  userType: userTypeFromValue(entity.userType),
+  userType: userTypeFromValueOld(entity.userType),
   id: entity.id,
   name: entity.name,
   hp: entity.hp,
