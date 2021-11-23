@@ -6,7 +6,7 @@ import { LikeEntity } from '../entitiesOld';
 @Injectable()
 export default class LikeRepository {
   constructor(
-    @InjectRepository(LikeEntity)
+    @InjectRepository(LikeEntity, 'old')
     private readonly entityRepo: Repository<LikeEntity>,
   ) {}
 

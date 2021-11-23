@@ -1,4 +1,6 @@
 export * from './alert.extensions';
+export * from './artist.extensions';
+export * from './artist-work.extensions';
 export * from './board-temp.extensions';
 export * from './board.extensions';
 export * from './category.extensions';

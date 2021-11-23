@@ -6,7 +6,7 @@ import { PopupEntity } from '../entitiesOld';
 @Injectable()
 export default class PopupRepository {
   constructor(
-    @InjectRepository(PopupEntity)
+    @InjectRepository(PopupEntity, 'old')
     private readonly entityRepo: Repository<PopupEntity>,
   ) {}
 

@@ -1,5 +1,7 @@
 export * from './alert.dtos';
 export * from './analytics.dtos';
+export * from './artist.dtos';
+export * from './artist-work.dtos';
 export * from './board-temp.dtos';
 export * from './board.dtos';
 export * from './category.dtos';

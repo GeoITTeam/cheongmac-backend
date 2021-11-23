@@ -6,7 +6,7 @@ import { TelLineEntity } from '../entitiesOld';
 @Injectable()
 export default class TelLineRepository {
   constructor(
-    @InjectRepository(TelLineEntity)
+    @InjectRepository(TelLineEntity, 'old')
     private readonly entityRepo: Repository<TelLineEntity>,
   ) {}
 

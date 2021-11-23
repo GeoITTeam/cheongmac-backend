@@ -6,7 +6,7 @@ import { MemLoginEntity } from '../entitiesOld';
 @Injectable()
 export default class MemLoginRepository {
   constructor(
-    @InjectRepository(MemLoginEntity)
+    @InjectRepository(MemLoginEntity, 'old')
     private readonly entityRepo: Repository<MemLoginEntity>,
   ) {}
 
