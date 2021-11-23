@@ -256,6 +256,7 @@ export default class MemberEntity {
     userType: 'admin' | 'manager' | 'withdrawal' | 'user',
     name: string,
     sex: string,
+    birthday: Date,
     email = '',
     hp = '',
     password?: string,
@@ -268,6 +269,7 @@ export default class MemberEntity {
     this.emailId = email !== '' ? email.substring(0, email.lastIndexOf('@')) : '';
     this.emailDomain = email !== '' ? email.substring(email.lastIndexOf('@') + 1) : '';
     this.hp = hp !== '' ? hp : '';
+    this.birthday = DayJS(birthday).format('YYYY-MM-DD');
     if (password) {
       this.passwd = password;
     }

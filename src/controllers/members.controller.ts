@@ -430,6 +430,7 @@ export default class MembersController {
       data.userType,
       data.name,
       data.sex,
+      data.birthday,
       data.email,
       data.hp,
       data.newPassword,
