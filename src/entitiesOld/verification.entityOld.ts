@@ -31,4 +31,8 @@ export default class VerificationEntity {
     this.signdate = DayJS(new Date()).unix();
     this.uptodate = DayJS(new Date()).unix();
   }
+
+  setCode(code: string): void {
+    this.code = code;
+  }
 }

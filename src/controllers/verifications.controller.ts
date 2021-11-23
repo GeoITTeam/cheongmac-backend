@@ -80,7 +80,7 @@ export default class VerificationsController {
           smsMessage,
         ),
       );
-      await this.verifyingRepo.createAsync(new VerificationEntity(data.toHP, generatedCode));
+      await this.createVerificationEntity(data.toHP, generatedCode);
     }
 
     return true;
@@ -116,9 +116,21 @@ export default class VerificationsController {
           smsMessage,
         ),
       );
-      await this.verifyingRepo.createAsync(new VerificationEntity(data.toHP, generatedCode));
+      await this.createVerificationEntity(data.toHP, generatedCode);
     }
 
     return true;
+  }
+
+  private async createVerificationEntity(hp: string, code: string): Promise<void> {
+    const existing = await this.verifyingRepo.findByHPAsync(hp);
+    if (existing) {
+      // 이미 해당번호로 row 추가되어 있을 시, 기존 row 의 code 만 업데이트
+      existing.setCode(code);
+      await this.verifyingRepo.updateAsync(existing);
+    } else {
+      // 없을 시 새롭게 생성
+      await this.verifyingRepo.createAsync(new VerificationEntity(hp, code));
+    }
   }
 }

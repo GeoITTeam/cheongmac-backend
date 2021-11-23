@@ -1,0 +1,35 @@
+import { ApiProperty } from '@nestjs/swagger';
+
+export class ArtistDetailDto {
+  @ApiProperty({ type: Number })
+  id: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  name: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  nameEnglish: string;
+
+  @ApiProperty({ type: String })
+  description: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  info: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  imageUrl: string;
+}
+
+export class ArtistPreviewDto {
+  @ApiProperty({ type: Number })
+  id: number;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  name: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  nameEnglish: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  imageUrl: string;
+}

@@ -8,6 +8,7 @@ import { AppService } from './app.service';
 import {
   AlertsController,
   AnalyticsController,
+  ArtistsController,
   BaseController,
   BoardsController,
   CategoriesController,
@@ -23,7 +24,24 @@ import {
   TestController,
   UploadController,
   VerificationsController,
+  WorksController,
 } from './controllers';
+import {
+  ArtistEntity,
+  ArtistWorkEntity,
+  CompanyEntity,
+  CounselAnswerEntity,
+  CounselEntity,
+  PopupEntity,
+  ReviewDraftEntity,
+  ReviewLikeEntity,
+  ReviewEntity,
+  StoryAttachmentEntity,
+  StoryDraftEntity,
+  StoryEntity,
+  TelLineEntity,
+  UserEntity,
+} from './entities';
 import {
   AlertEntity,
   BizTalkAlimTalkEntity,
@@ -37,15 +55,16 @@ import {
   LogRecommendationEntity,
   MemberEntity,
   MemLoginEntity,
-  PopupEntity,
+  PopupEntity as PopupEntityOld,
   ReserveCounselEntity,
   ReserveEntity,
   ScheduleEventEntity,
   SetCompnayEntity,
   SMSSendEntity,
-  TelLineEntity,
+  TelLineEntity as TelLineEntityOld,
   VerificationEntity,
 } from './entitiesOld';
+import { ArtistRepository, ArtistWorkRepository } from './repositories';
 import {
   AlertRepository,
   BizTalkAlimTalkRepository,
@@ -73,6 +92,7 @@ import SharedModule from './shared/shared.module';
 const allControllers = [
   AlertsController,
   AnalyticsController,
+  ArtistsController,
   BaseController,
   BoardsController,
   CategoriesController,
@@ -88,8 +108,25 @@ const allControllers = [
   TestController,
   UploadController,
   VerificationsController,
+  WorksController,
 ];
 const allEntities = [
+  ArtistEntity,
+  ArtistWorkEntity,
+  CompanyEntity,
+  CounselAnswerEntity,
+  CounselEntity,
+  PopupEntity,
+  ReviewDraftEntity,
+  ReviewLikeEntity,
+  ReviewEntity,
+  StoryAttachmentEntity,
+  StoryDraftEntity,
+  StoryEntity,
+  TelLineEntity,
+  UserEntity,
+];
+const allOldEntities = [
   AlertEntity,
   BizTalkAlimTalkEntity,
   BoardDraftEntity,
@@ -102,16 +139,17 @@ const allEntities = [
   LogRecommendationEntity,
   MemberEntity,
   MemLoginEntity,
-  PopupEntity,
+  PopupEntityOld,
   ReserveCounselEntity,
   ReserveEntity,
   ScheduleEventEntity,
   SetCompnayEntity,
   SMSSendEntity,
-  TelLineEntity,
+  TelLineEntityOld,
   VerificationEntity,
 ];
-const allRepositories = [
+const allRepositories = [ArtistRepository, ArtistWorkRepository];
+const allOldRepositories = [
   AlertRepository,
   BizTalkAlimTalkRepository,
   BoardDraftRepository,
@@ -142,20 +180,33 @@ const allSchedules = [TasksSchedule];
       isGlobal: true,
     }),
     TypeOrmModule.forRoot({
-      type: 'mariadb',
+      name: 'default',
+      type: 'mysql',
       host: process.env.DB_HOST,
       port: process.env.DB_PORT as unknown as number,
       database: process.env.DB_NAME,
       username: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
+      entities: ['dist/**/*.entity{.ts,.js}'],
+      ssl: {},
+    }),
+    TypeOrmModule.forRoot({
+      name: 'old',
+      type: 'mariadb',
+      host: process.env.DB_HOST_OLD,
+      port: process.env.DB_PORT_OLD as unknown as number,
+      database: process.env.DB_NAME_OLD,
+      username: process.env.DB_USER_OLD,
+      password: process.env.DB_PASSWORD_OLD,
       entities: ['dist/**/*.entityOld{.ts,.js}'],
       ssl: process.env.NODE_ENV === 'development' ? {} : false,
     }),
-    TypeOrmModule.forFeature([...allEntities]),
+    TypeOrmModule.forFeature([...allEntities], 'default'),
+    TypeOrmModule.forFeature([...allOldEntities], 'old'),
     ScheduleModule.forRoot(),
     SharedModule,
   ],
   controllers: [AppController, ...allControllers],
-  providers: [AppService, ...allRepositories, ...allSchedules],
+  providers: [AppService, ...allRepositories, ...allOldRepositories, ...allSchedules],
 })
 export class AppModule {}

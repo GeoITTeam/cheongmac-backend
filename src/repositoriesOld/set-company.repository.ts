@@ -6,7 +6,7 @@ import { SetCompnayEntity } from '../entitiesOld';
 @Injectable()
 export default class SetCompnayRepository {
   constructor(
-    @InjectRepository(SetCompnayEntity)
+    @InjectRepository(SetCompnayEntity, 'old')
     private readonly entityRepo: Repository<SetCompnayEntity>,
   ) {}
 

@@ -7,7 +7,7 @@ import { ScheduleEventEntity } from '../entitiesOld';
 @Injectable()
 export default class ScheduleEventRepository {
   constructor(
-    @InjectRepository(ScheduleEventEntity)
+    @InjectRepository(ScheduleEventEntity, 'old')
     private readonly entityRepo: Repository<ScheduleEventEntity>,
   ) {}
 

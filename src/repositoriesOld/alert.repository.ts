@@ -6,7 +6,7 @@ import { AlertEntity } from '../entitiesOld';
 @Injectable()
 export default class AlertRepository {
   constructor(
-    @InjectRepository(AlertEntity)
+    @InjectRepository(AlertEntity, 'old')
     private readonly entityRepo: Repository<AlertEntity>,
   ) {}
 

@@ -9,7 +9,7 @@ import { BoardEntity } from '../entitiesOld';
 @Injectable()
 export default class BoardRepository {
   constructor(
-    @InjectRepository(BoardEntity)
+    @InjectRepository(BoardEntity, 'old')
     private readonly entityRepo: Repository<BoardEntity>,
   ) {}
 

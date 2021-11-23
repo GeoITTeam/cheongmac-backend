@@ -6,7 +6,7 @@ import { BizTalkAlimTalkEntity } from '../entitiesOld';
 @Injectable()
 export default class BizTalkAlimTalkRepository {
   constructor(
-    @InjectRepository(BizTalkAlimTalkEntity)
+    @InjectRepository(BizTalkAlimTalkEntity, 'old')
     private readonly entityRepo: Repository<BizTalkAlimTalkEntity>,
   ) {}
 

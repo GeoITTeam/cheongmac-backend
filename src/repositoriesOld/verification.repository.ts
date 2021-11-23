@@ -6,7 +6,7 @@ import { VerificationEntity } from '../entitiesOld';
 @Injectable()
 export default class VerificationRepository {
   constructor(
-    @InjectRepository(VerificationEntity)
+    @InjectRepository(VerificationEntity, 'old')
     private readonly entityRepo: Repository<VerificationEntity>,
   ) {}
 

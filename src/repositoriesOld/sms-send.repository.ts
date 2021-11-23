@@ -6,7 +6,7 @@ import { SMSSendEntity } from '../entitiesOld';
 @Injectable()
 export default class SMSSendRepository {
   constructor(
-    @InjectRepository(SMSSendEntity)
+    @InjectRepository(SMSSendEntity, 'old')
     private readonly entityRepo: Repository<SMSSendEntity>,
   ) {}
 

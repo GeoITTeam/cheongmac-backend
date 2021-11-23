@@ -6,7 +6,7 @@ import { LogRecommendationEntity } from '../entitiesOld';
 @Injectable()
 export default class LogRecommendationRepository {
   constructor(
-    @InjectRepository(LogRecommendationEntity)
+    @InjectRepository(LogRecommendationEntity, 'old')
     private readonly entityRepo: Repository<LogRecommendationEntity>,
   ) {}
 
