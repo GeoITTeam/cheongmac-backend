@@ -1,4 +1,4 @@
-import { Global, HttpModule, Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { BiztalkService, BlobService, Cafe24SMSService, IPLoopUpService, PusherService } from './services';
 
 const providers = [BiztalkService, BlobService, Cafe24SMSService, IPLoopUpService, PusherService];
@@ -6,12 +6,6 @@ const providers = [BiztalkService, BlobService, Cafe24SMSService, IPLoopUpServic
 @Global()
 @Module({
   providers,
-  imports: [
-    HttpModule.register({
-      timeout: 5000,
-      maxRedirects: 5,
-    }),
-  ],
-  exports: [...providers, HttpModule],
+  exports: [...providers],
 })
 export default class SharedModule {}
