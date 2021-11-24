@@ -1,5 +1,5 @@
 import { WorkDetailDto, WorkPreviewDto } from '../dtos';
-import { ArtistWorkEntity } from '../entities';
+import { ArtistEntity, ArtistWorkEntity } from '../entities';
 import { toArtistDetail } from './artist.extensions';
 
 export const toWorkDetail = (entity: ArtistWorkEntity): WorkDetailDto => ({
@@ -18,4 +18,16 @@ export const toWorkPreview = (entity: ArtistWorkEntity): WorkPreviewDto => ({
   artist: entity.artist ? toArtistDetail(entity.artist) : undefined,
 });
 
+export const toWorkPreviewWithArtist = (entityWo: ArtistWorkEntity, entityAr: ArtistEntity): WorkPreviewDto => ({
+  id: entityWo.id,
+  name: entityWo.name,
+  imageUrl: `${entityWo.imageDomain}${entityWo.imageFilename}`,
+  artist: toArtistDetail(entityAr),
+});
+
 export const toWorksPreview = (entities: ArtistWorkEntity[]): WorkPreviewDto[] => entities.map((e) => toWorkPreview(e));
+
+export const toWorksPreviewWithArtist = (
+  entitiesWo: ArtistWorkEntity[],
+  entitiesAr: ArtistEntity[],
+): WorkPreviewDto[] => entitiesWo.map((e, index) => toWorkPreviewWithArtist(e, entitiesAr[index]));

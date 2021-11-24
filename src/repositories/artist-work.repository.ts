@@ -66,9 +66,9 @@ export default class ArtistWorkRepository {
 
   public async findByArtistIdAsync(
     artistId: number,
-    includeArtist = false,
     skip?: number,
     take?: number,
+    includeArtist = false,
   ): Promise<[ArtistWorkEntity[], number]> {
     if (includeArtist) {
       return await this.entityRepo.findAndCount({
