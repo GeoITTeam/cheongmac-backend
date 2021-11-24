@@ -38,7 +38,13 @@ export default class ArtistRepository {
     });
   }
 
-  public async findAllAsync(): Promise<[ArtistEntity[], number]> {
+  public async findAllAsync(includeWorks = false): Promise<[ArtistEntity[], number]> {
+    if (includeWorks) {
+      return await this.entityRepo.findAndCount({
+        relations: ['works'],
+      });
+    }
+
     return await this.entityRepo.findAndCount();
   }
 
