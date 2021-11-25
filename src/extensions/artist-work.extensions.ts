@@ -14,6 +14,7 @@ export const toWorkDetail = (entity: ArtistWorkEntity): WorkDetailDto => ({
 export const toWorkPreview = (entity: ArtistWorkEntity): WorkPreviewDto => ({
   id: entity.id,
   name: entity.name,
+  info: entity.info,
   imageUrl: `${entity.imageDomain}${entity.imageFilename}`,
   artist: entity.artist ? toArtistDetail(entity.artist) : undefined,
 });
@@ -21,6 +22,7 @@ export const toWorkPreview = (entity: ArtistWorkEntity): WorkPreviewDto => ({
 export const toWorkPreviewWithArtist = (entityWo: ArtistWorkEntity, entityAr: ArtistEntity): WorkPreviewDto => ({
   id: entityWo.id,
   name: entityWo.name,
+  info: entityWo.info,
   imageUrl: `${entityWo.imageDomain}${entityWo.imageFilename}`,
   artist: toArtistDetail(entityAr),
 });
