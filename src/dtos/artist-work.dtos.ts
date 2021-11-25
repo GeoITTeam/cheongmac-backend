@@ -15,6 +15,9 @@ export class WorkDetailDto {
   info: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
+  location: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
   imageUrl: string;
 
   @ApiProperty({ type: ArtistDetailDto, nullable: true })
@@ -30,6 +33,9 @@ export class WorkPreviewDto {
 
   @ApiProperty({ type: String, maxLength: 255 })
   info: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  location: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   imageUrl: string;
