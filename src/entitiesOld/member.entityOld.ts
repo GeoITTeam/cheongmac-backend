@@ -2,8 +2,7 @@ import CryptoJS from 'crypto-js';
 import DayJS from 'dayjs';
 import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
-import { valueFromUserTypeOld } from '@/extensions';
-import { generateRandomPassword, stringTransformer } from '@/utils';
+import { generateRandomPassword, stringTransformer, valueFromUserTypeOld } from '@/utils';
 
 export type CalendarType = '0' | '1' | '2';
 export type CheckEmailType = '0' | '1' | '2';

@@ -1,7 +1,6 @@
 import { Column, Entity } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
-import { valueFromRank } from '@/extensions';
-import { generateRandomPassword } from '@/utils';
+import { generateRandomPassword, valueFromRank } from '@/utils';
 import BaseEntity from './base.entity';
 
 @Entity('users')
