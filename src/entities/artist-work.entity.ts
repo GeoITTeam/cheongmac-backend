@@ -22,6 +22,9 @@ export default class ArtistWorkEntity extends BaseEntity {
   @Column({ type: 'varchar', length: 255 })
   info: string;
 
+  @Column({ type: 'varchar', length: 255 })
+  location: string;
+
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'image_domain', type: 'varchar', length: 255 })
   imageDomain: string;
@@ -34,19 +37,21 @@ export default class ArtistWorkEntity extends BaseEntity {
   @JoinColumn({ name: 'artist_id' })
   artist: ArtistEntity;
 
-  constructor(artistId: number, name: string, description: string, info: string, imageUrl: string) {
+  constructor(artistId: number, name: string, description: string, info: string, location: string, imageUrl: string) {
     super();
     this.artistId = artistId;
     this.name = name;
     this.description = description;
     this.info = info;
+    this.location = location;
 
     this.updateImageUrl(imageUrl);
   }
 
-  updateInfo(description: string, info: string, imageUrl: string): void {
+  updateInfo(description: string, info: string, location: string, imageUrl: string): void {
     this.description = description;
     this.info = info;
+    this.location = location;
 
     this.updateImageUrl(imageUrl);
   }
