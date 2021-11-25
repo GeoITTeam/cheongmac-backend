@@ -5,7 +5,10 @@ import { BoardDraftEntity } from '../entitiesOld';
 import { toDraftDetail } from '../extensions';
 import { BoardDraftRepository } from '../repositoriesOld';
 
-@Controller('Drafts')
+@Controller({
+  path: 'Drafts',
+  version: '1',
+})
 @ApiTags('Drafts')
 export default class DraftsController {
   constructor(private readonly draftRepo: BoardDraftRepository) {}

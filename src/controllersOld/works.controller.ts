@@ -4,7 +4,10 @@ import { WorkDetailDto, WorkPreviewDto } from '../dtos';
 import { toWorkDetail, toWorksPreview, toWorksPreviewWithArtist } from '../extensions';
 import { ArtistRepository, ArtistWorkRepository } from '../repositories';
 
-@Controller('Works')
+@Controller({
+  path: 'Works',
+  version: '1',
+})
 @ApiTags('Works')
 export default class WorksController {
   constructor(private readonly artistRepo: ArtistRepository, private readonly workRepo: ArtistWorkRepository) {}

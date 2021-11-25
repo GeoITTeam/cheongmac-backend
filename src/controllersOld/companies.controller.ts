@@ -4,7 +4,10 @@ import { CompanyDetailDto, UpdateCompanyInput } from '../dtos';
 import { toCompanyDetail } from '../extensions';
 import { SetCompnayRepository } from '../repositoriesOld';
 
-@Controller('Companies')
+@Controller({
+  path: 'Companies',
+  version: '1',
+})
 @ApiTags('Companies')
 export default class CompaniesController {
   constructor(private readonly companyRepo: SetCompnayRepository) {}

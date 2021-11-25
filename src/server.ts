@@ -3,7 +3,7 @@ import FastifyHelmet from 'fastify-helmet';
 import FastifyMultipart from 'fastify-multipart';
 import FastifyRateLimiter from 'fastify-rate-limit';
 import { join } from 'path';
-import { ValidationPipe } from '@nestjs/common';
+import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -44,6 +44,9 @@ async function bootstrap() {
     methods: ['GET', 'PUT', 'PATCH', 'POST', 'DELETE'],
     */
     origin: true,
+  });
+  app.enableVersioning({
+    type: VersioningType.URI,
   });
 
   const options = new DocumentBuilder()

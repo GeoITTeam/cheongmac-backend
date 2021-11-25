@@ -14,7 +14,10 @@ import { SMSSendEntity, VerificationEntity } from '../entitiesOld';
 import { MemberRepository, SMSSendRepository, VerificationRepository } from '../repositoriesOld';
 import { Cafe24SMSService } from '../shared/services';
 
-@Controller('Verifications')
+@Controller({
+  path: 'Verifications',
+  version: '1',
+})
 @ApiTags('Verifications')
 export default class VerificationsController {
   constructor(

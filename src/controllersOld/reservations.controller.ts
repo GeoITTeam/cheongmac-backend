@@ -43,7 +43,10 @@ import { getDayType, getNeedReserve, getReserveDate } from '../utils';
 DayJS.extend(Timezonelugin);
 DayJS.extend(UTCPlugin);
 
-@Controller('Reservations')
+@Controller({
+  path: 'Reservations',
+  version: '1',
+})
 @ApiTags('Reservations')
 export default class ReservationsController {
   constructor(

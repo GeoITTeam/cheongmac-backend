@@ -50,7 +50,10 @@ import {
 } from '../repositoriesOld';
 import { BlobService } from '../shared/services';
 
-@Controller('Boards')
+@Controller({
+  path: 'Boards',
+  version: '1',
+})
 @ApiTags('Boards')
 export default class BoardsController {
   constructor(

@@ -24,7 +24,10 @@ import { ScheduleEventEntity } from '../entitiesOld';
 import { toEventPreview, toEventsPreview, toViewModel } from '../extensions';
 import { ScheduleEventRepository } from '../repositoriesOld';
 
-@Controller('Schedules')
+@Controller({
+  path: 'Schedules',
+  version: '1',
+})
 @ApiTags('Schedules')
 export default class SchedulesController {
   constructor(private readonly eventRepo: ScheduleEventRepository) {}

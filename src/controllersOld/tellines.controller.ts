@@ -5,7 +5,10 @@ import { TelLineEntity } from '../entitiesOld';
 import { toTelLinesPreview } from '../extensions';
 import { TelLineRepository } from '../repositoriesOld';
 
-@Controller('TelLines')
+@Controller({
+  path: 'TelLines',
+  version: '1',
+})
 @ApiTags('TelLines')
 export default class TelLinesController {
   constructor(private readonly telRepo: TelLineRepository) {}

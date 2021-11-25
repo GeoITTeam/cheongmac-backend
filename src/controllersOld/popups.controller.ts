@@ -26,7 +26,10 @@ import { PopupEntity } from '../entitiesOld';
 import { toPopupDetail, toPopupPreview, toPopupsPreview } from '../extensions';
 import { PopupRepository } from '../repositoriesOld';
 
-@Controller('Popups')
+@Controller({
+  path: 'Popups',
+  version: '1',
+})
 @ApiTags('Popups')
 export default class PopupsController {
   constructor(private readonly popupRepo: PopupRepository) {}

@@ -5,7 +5,10 @@ import { LogEntranceEntity, LogEntrancePowerEntity, LogRecommendationEntity } fr
 import { LogEntranceRepository, LogEntrancePowerRepository, LogRecommendationRepository } from '../repositoriesOld';
 import { IPLoopUpService } from '../shared/services';
 
-@Controller('Analytics')
+@Controller({
+  path: 'Analytics',
+  version: '1',
+})
 @ApiTags('Analytics')
 export default class AnalyticsController {
   constructor(
