@@ -22,6 +22,10 @@ export default class ArtistEntity extends BaseEntity {
   info: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ type: 'varchar', length: 255 })
+  about: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'image_domain', type: 'varchar', length: 255 })
   imageDomain: string;
 
@@ -32,18 +36,20 @@ export default class ArtistEntity extends BaseEntity {
   @OneToMany('artists_works', 'artist')
   works: any[];
 
-  constructor(name: string, description: string, info: string, imageUrl: string) {
+  constructor(name: string, description: string, info: string, about: string, imageUrl: string) {
     super();
     this.name = name;
     this.description = description;
     this.info = info;
+    this.about = about;
 
     this.updateImageUrl(imageUrl);
   }
 
-  updateInfo(description: string, info: string, imageUrl: string): void {
+  updateInfo(description: string, info: string, about: string, imageUrl: string): void {
     this.description = description;
     this.info = info;
+    this.about = about;
 
     this.updateImageUrl(imageUrl);
   }
