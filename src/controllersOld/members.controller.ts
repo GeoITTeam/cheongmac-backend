@@ -36,7 +36,10 @@ import { MemberRepository, MemLoginRepository, SMSSendRepository } from '../repo
 import { MemberEntity, MemLoginEntity, SMSSendEntity } from '../entitiesOld';
 import { Cafe24SMSService } from '../shared/services';
 
-@Controller('Members')
+@Controller({
+  path: 'Members',
+  version: '1',
+})
 @ApiTags('Members')
 export default class MembersController {
   constructor(

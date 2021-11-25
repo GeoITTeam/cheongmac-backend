@@ -4,7 +4,10 @@ import { CategoryPreviewDto } from '../dtos';
 import { toCategoriesPreview } from '../extensions';
 import { CategoryRepository } from '../repositoriesOld';
 
-@Controller('Categories')
+@Controller({
+  path: 'Categories',
+  version: '1',
+})
 @ApiTags('Categories')
 export default class CategoriesController {
   constructor(private readonly categoryRepo: CategoryRepository) {}

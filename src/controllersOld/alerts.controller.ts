@@ -4,7 +4,10 @@ import { AlertPreviewDto, PaginatedItemsViewModel, UpdateAlertCheckInput } from 
 import { toAlertsPreview } from '../extensions';
 import { AlertRepository } from '../repositoriesOld';
 
-@Controller('Alerts')
+@Controller({
+  path: 'Alerts',
+  version: '1',
+})
 @ApiTags('Alerts')
 export default class AlertsController {
   constructor(private readonly alertRepo: AlertRepository) {}

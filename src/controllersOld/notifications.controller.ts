@@ -36,7 +36,10 @@ import { BizTalkAlimTalkRepository, SMSSendRepository } from '../repositoriesOld
 import { BiztalkService, Cafe24SMSService } from '../shared/services';
 import { getTemplateByCode } from '../shared/biztalk/helpers';
 
-@Controller('Notifications')
+@Controller({
+  path: 'Notifications',
+  version: '1',
+})
 @ApiTags('Notifications')
 export default class NotificationsController {
   constructor(

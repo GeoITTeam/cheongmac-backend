@@ -2,7 +2,10 @@ import { Controller, Get, HttpStatus } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { checkHoliday } from '@/utils';
 
-@Controller('Base')
+@Controller({
+  path: 'Base',
+  version: '1',
+})
 @ApiTags('Base')
 export default class BaseController {
   @Get('check/holiday')

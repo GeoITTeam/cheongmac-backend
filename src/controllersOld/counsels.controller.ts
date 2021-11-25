@@ -21,7 +21,10 @@ import { ReserveCounselEntity } from '../entitiesOld';
 import { toReserveCounselPreview, toReserveCounselsPreview } from '../extensions';
 import { MemberRepository, ReserveCounselRepository, ReserveRepository } from '../repositoriesOld';
 
-@Controller('Counsels')
+@Controller({
+  path: 'Counsels',
+  version: '1',
+})
 @ApiTags('Counsels')
 export default class CounselsController {
   constructor(

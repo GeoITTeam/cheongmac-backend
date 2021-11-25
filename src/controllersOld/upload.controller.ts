@@ -24,8 +24,11 @@ import {
 import { BoardRepository } from '../repositoriesOld';
 import { getFileNameFromURL, getFileNamesFromURLs, getKeyByValue } from '../utils';
 
+@Controller({
+  path: 'Upload',
+  version: '1',
+})
 @ApiTags('Upload')
-@Controller('Upload')
 export default class UploadController {
   constructor(private readonly boardRepo: BoardRepository, private readonly blobSvc: BlobService) {}
 
