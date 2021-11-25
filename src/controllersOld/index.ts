@@ -1,6 +1,5 @@
 export { default as AlertsControllerOld } from './alerts.controller';
 export { default as AnalyticsControllerOld } from './analytics.controller';
-export { default as ArtistsControllerOld } from './artists.contoller';
 export { default as BaseControllerOld } from './base.controller';
 export { default as BoardsControllerOld } from './boards.controller';
 export { default as CategoriesControllerOld } from './categories.controller';
@@ -16,4 +15,3 @@ export { default as TelLinesControllerOld } from './tellines.controller';
 export { default as TestControllerOld } from './test.controller';
 export { default as UploadControllerOld } from './upload.controller';
 export { default as VerificationsControllerOld } from './verifications.controller';
-export { default as WorksControllerOld } from './works.controller';

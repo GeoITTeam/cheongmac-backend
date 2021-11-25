@@ -257,8 +257,10 @@ export default class MemberEntity {
     name: string,
     sex: string,
     birthday: Date,
+    /* eslint-disable default-param-last */
     email = '',
     hp = '',
+    /* eslint-enable */
     password?: string,
     allowNotificationsSMS?: boolean,
     allowNotificationsEmail?: boolean,

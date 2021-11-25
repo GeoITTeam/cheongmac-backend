@@ -6,7 +6,7 @@ import { ArtistRepository, ArtistWorkRepository } from '../repositories';
 
 @Controller({
   path: 'Works',
-  version: '1',
+  version: '2',
 })
 @ApiTags('Works')
 export default class WorksController {

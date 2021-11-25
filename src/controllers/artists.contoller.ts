@@ -6,7 +6,7 @@ import { ArtistRepository } from '../repositories';
 
 @Controller({
   path: 'Artists',
-  version: '1',
+  version: '2',
 })
 @ApiTags('Artists')
 export default class ArtistsController {
@@ -38,7 +38,7 @@ export default class ArtistsController {
   }
 
   @Get('preview')
-  @ApiOperation({ summary: '모든 작가의 메인 preview 데이터 불러오기' })
+  @ApiOperation({ summary: '모든 작가의 preview 데이터 불러오기' })
   @ApiResponse({ status: HttpStatus.OK, type: [ArtistDetailDto], description: '200. Success. Returns a artists' })
   async getArtistsPreviewAsync(): Promise<ArtistPreviewDto[]> {
     const [artists, count] = await this.artistRepo.findAllAsync();

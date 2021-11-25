@@ -31,6 +31,9 @@ export class WorkPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   name: string;
 
+  @ApiProperty({ type: String })
+  description: string;
+
   @ApiProperty({ type: String, maxLength: 255 })
   info: string;
 
