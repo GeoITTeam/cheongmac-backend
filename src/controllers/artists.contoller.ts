@@ -1,5 +1,5 @@
 import { Controller, Get, HttpStatus, NotFoundException, Param } from '@nestjs/common';
-import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { ArtistDetailDto, ArtistPreviewDto, ArtistWithWorksDto } from '../dtos';
 import { toArtistDetail, toArtistsPreview, toArtistsWithWorks } from '../extensions';
 import { ArtistRepository } from '../repositories';
