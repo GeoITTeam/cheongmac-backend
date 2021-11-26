@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
+import { TerminusModule } from '@nestjs/terminus';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { TasksSchedule } from './infrastructure/schedules';
 import { AppController } from './app.controller';
@@ -177,6 +178,7 @@ const allSchedules = [TasksSchedule];
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    TerminusModule,
     TypeOrmModule.forRoot({
       name: 'default',
       type: 'mysql',
