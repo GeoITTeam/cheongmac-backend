@@ -20,7 +20,7 @@ async function bootstrap() {
       .setAutoCollectPerformance(true, true)
       .setAutoCollectExceptions(true)
       .setAutoCollectDependencies(true)
-      .setAutoCollectConsole(true)
+      .setAutoCollectConsole(true, true)
       .setUseDiskRetryCaching(true)
       .setSendLiveMetrics(true)
       .setDistributedTracingMode(appInsights.DistributedTracingModes.AI)
@@ -66,9 +66,9 @@ async function bootstrap() {
   });
 
   const options = new DocumentBuilder()
-    .setTitle('Api v1.09.06')
+    .setTitle('Api v1.09.07')
     .setDescription('청맥병원 API 문서')
-    .setVersion('1.09.06')
+    .setVersion('1.09.07')
     .build();
   const document = SwaggerModule.createDocument(app, options);
   SwaggerModule.setup('docs', app, document);
