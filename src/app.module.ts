@@ -6,7 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { TasksSchedule } from './infrastructure/schedules';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ArtistsController, WorksController } from './controllers';
+import { ArtistsController, HealthController, WorksController } from './controllers';
 import {
   AlertsControllerOld,
   AnalyticsControllerOld,
@@ -89,7 +89,7 @@ import {
 } from './repositoriesOld';
 import SharedModule from './shared/shared.module';
 
-const controllers = [ArtistsController, WorksController];
+const controllers = [ArtistsController, HealthController, WorksController];
 const allControllers = [
   AlertsControllerOld,
   AnalyticsControllerOld,
