@@ -8,6 +8,7 @@ export default class HealthController {
   @Get()
   @HealthCheck()
   async check(): Promise<HealthCheckResult> {
+    console.log('Health Test');
     return await this.health.check([() => this.http.pingCheck('main', 'https://cheongmacbackend.azurewebsites.net')]);
   }
 }

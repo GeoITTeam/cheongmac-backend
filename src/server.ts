@@ -22,7 +22,7 @@ async function bootstrap() {
       .setAutoCollectDependencies(true)
       .setAutoCollectConsole(true)
       .setUseDiskRetryCaching(true)
-      .setSendLiveMetrics(false)
+      .setSendLiveMetrics(true)
       .setDistributedTracingMode(appInsights.DistributedTracingModes.AI)
       .start();
   }
