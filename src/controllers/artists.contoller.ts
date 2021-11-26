@@ -1,7 +1,7 @@
 import { Controller, Get, HttpStatus, NotFoundException, Param } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { ArtistDetailDto, ArtistPreviewDto } from '../dtos';
-import { toArtistDetail, toArtistsPreview } from '../extensions';
+import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ArtistDetailDto, ArtistPreviewDto, ArtistWithWorksDto } from '../dtos';
+import { toArtistDetail, toArtistsPreview, toArtistsWithWorks } from '../extensions';
 import { ArtistRepository } from '../repositories';
 
 @Controller({
@@ -44,5 +44,14 @@ export default class ArtistsController {
     const [artists, count] = await this.artistRepo.findAllAsync();
 
     return toArtistsPreview(artists);
+  }
+
+  @Get('preview/withWorks')
+  @ApiOperation({ summary: '모든 작가의 preview 데이터 불러오기 with works' })
+  @ApiResponse({ status: HttpStatus.OK, type: [ArtistWithWorksDto], description: '200. Success. Returns a artists' })
+  async getArtistsWithWorksAsync(): Promise<ArtistWithWorksDto[]> {
+    const [artists, count] = await this.artistRepo.findAllAsync(true);
+
+    return toArtistsWithWorks(artists);
   }
 }
