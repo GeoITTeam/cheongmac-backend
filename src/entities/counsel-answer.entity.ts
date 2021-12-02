@@ -3,7 +3,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import BaseEntity from './base.entity';
 
 @Entity('counsels_answer')
-export default class CounselAnswerEntity extends BaseEntity {
+export class CounselAnswerEntity extends BaseEntity {
   @ApiProperty({ type: Number })
   @Column({ name: 'counsel_id', type: 'int' })
   counselId: number;

@@ -30,8 +30,8 @@ import {
   UpdateRankInput,
   UpdateVisitInput,
   UpdateMemberInput,
-} from '../dtos';
-import { toMemberDetail, toMemberPreview, toMembersPreview } from '../extensions';
+} from '../dtosOld';
+import { toMemberDetail, toMemberPreview, toMembersPreview } from '../extensionsOld';
 import { MemberRepository, MemLoginRepository, SMSSendRepository } from '../repositoriesOld';
 import { MemberEntity, MemLoginEntity, SMSSendEntity } from '../entitiesOld';
 import { Cafe24SMSService } from '../shared/services';

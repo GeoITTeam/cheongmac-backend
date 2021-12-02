@@ -16,9 +16,9 @@ import {
   DeleteReserveCounselInput,
   ReserveCounselPreviewDto,
   UpdateReserveCounselInput,
-} from '../dtos';
+} from '../dtosOld';
 import { ReserveCounselEntity } from '../entitiesOld';
-import { toReserveCounselPreview, toReserveCounselsPreview } from '../extensions';
+import { toReserveCounselPreview, toReserveCounselsPreview } from '../extensionsOld';
 import { MemberRepository, ReserveCounselRepository, ReserveRepository } from '../repositoriesOld';
 
 @Controller({

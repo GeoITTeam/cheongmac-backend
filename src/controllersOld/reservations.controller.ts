@@ -27,9 +27,9 @@ import {
   ReservePreviewDto,
   ReserveTelPreviewDto,
   UpdateReserveCheckStateInput,
-} from '../dtos';
+} from '../dtosOld';
 import { AlertEntity, ReserveEntity, SMSSendEntity } from '../entitiesOld';
-import { toReserveDetail, toReservesPreview, toReservesTelPreview, toReserveDetailWithCounsel } from '../extensions';
+import { toReserveDetail, toReservesPreview, toReservesTelPreview, toReserveDetailWithCounsel } from '../extensionsOld';
 import {
   AlertRepository,
   ReserveRepository,

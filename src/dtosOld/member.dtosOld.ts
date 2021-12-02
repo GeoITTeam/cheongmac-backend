@@ -84,8 +84,8 @@ export class SignUpInput {
   @ApiProperty({ type: String, maxLength: 255 })
   id: string;
 
-  @ApiProperty({ enum: ['admin', 'manager', 'user'], nullable: true })
-  userType?: 'admin' | 'manager' | 'user';
+  @ApiProperty({ enum: ['admin', 'manager', 'member'], nullable: true })
+  userType?: 'admin' | 'manager' | 'member';
 
   @ApiProperty({ type: String, maxLength: 255 })
   password: string;
@@ -171,8 +171,8 @@ export class UpdateMemberInput {
   @ApiProperty({ type: Number })
   seq: number;
 
-  @ApiProperty({ enum: ['admin', 'manager', 'withdrawal', 'user'] })
-  userType: 'admin' | 'manager' | 'withdrawal' | 'user';
+  @ApiProperty({ enum: ['admin', 'manager', 'withdrawal', 'member'] })
+  userType: 'admin' | 'manager' | 'withdrawal' | 'member';
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   newPassword?: string;
@@ -203,8 +203,8 @@ export class UpdateRankInput {
   @ApiProperty({ type: Number })
   seq: number;
 
-  @ApiProperty({ enum: ['admin', 'manager', 'withdrawal', 'user'] })
-  userType: 'admin' | 'manager' | 'withdrawal' | 'user';
+  @ApiProperty({ enum: ['admin', 'manager', 'withdrawal', 'member'] })
+  userType: 'admin' | 'manager' | 'withdrawal' | 'member';
 }
 
 export class UpdateVisitInput {

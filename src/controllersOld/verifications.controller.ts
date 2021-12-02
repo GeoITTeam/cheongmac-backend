@@ -9,7 +9,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CheckVerificationHPInput, SendVerificationHPInput } from '../dtos';
+import { CheckVerificationHPInput, SendVerificationHPInput } from '../dtosOld';
 import { SMSSendEntity, VerificationEntity } from '../entitiesOld';
 import { MemberRepository, SMSSendRepository, VerificationRepository } from '../repositoriesOld';
 import { Cafe24SMSService } from '../shared/services';

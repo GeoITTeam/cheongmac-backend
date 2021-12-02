@@ -1,6 +1,6 @@
 import { IsPhoneNumber } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { ReserveCounselPreviewDto } from './reserve-counsel.dtos';
+import { ReserveCounselPreviewDto } from './reserve-counsel.dtosOld';
 
 export class ReserveDetailDto {
   @ApiProperty({ type: Number })

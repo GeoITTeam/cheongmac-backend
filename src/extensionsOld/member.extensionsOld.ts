@@ -1,6 +1,6 @@
 import DayJS from 'dayjs';
 import { userTypeFromValueOld } from '@/utils';
-import { MemberDetailDto, MemberPreviewDto } from '../dtos';
+import { MemberDetailDto, MemberPreviewDto } from '../dtosOld';
 import { MemberEntity } from '../entitiesOld';
 
 export const toMemberDetail = (entity: MemberEntity): MemberDetailDto => ({

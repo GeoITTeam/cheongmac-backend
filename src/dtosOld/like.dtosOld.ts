@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { BoardPreviewDto } from './board.dtos';
+import { BoardPreviewDto } from './board.dtosOld';
 
 export class LikeWithBoardDto {
   @ApiProperty({ type: Number })

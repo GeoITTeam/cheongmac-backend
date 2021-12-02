@@ -2,10 +2,10 @@ import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import { getDirectoryFromURL, getFileNameFromURL } from '@/utils';
 import BaseEntity from './base.entity';
-import ArtistEntity from './artist.entity';
+import { ArtistEntity } from './artist.entity';
 
 @Entity('artists_works')
-export default class ArtistWorkEntity extends BaseEntity {
+export class ArtistWorkEntity extends BaseEntity {
   @ApiProperty({ type: Number })
   @Column({ name: 'artist_id', type: 'int' })
   artistId: number;

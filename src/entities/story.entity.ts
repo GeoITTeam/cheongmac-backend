@@ -4,7 +4,7 @@ import { getDirectoryFromURL, getFileNameFromURL } from '@/utils';
 import BaseEntity from './base.entity';
 
 @Entity('stories')
-export default class StoryEntity extends BaseEntity {
+export class StoryEntity extends BaseEntity {
   /** 청맥이야기 타입
    * 1: 공지사항
    * 2: 연구/학회

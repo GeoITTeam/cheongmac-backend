@@ -44,31 +44,3 @@ export const valueFromUserTypeOld = (userType: string): string => {
 
   return '9';
 };
-
-export const rankFromValue = (value: 0 | 1 | 2 | 3): 'withdrawal' | 'admin' | 'manager' | 'user' => {
-  if (value === 0) {
-    return 'withdrawal';
-  }
-  if (value === 1) {
-    return 'admin';
-  }
-  if (value === 2) {
-    return 'manager';
-  }
-
-  return 'user';
-};
-
-export const valueFromRank = (userType: 'withdrawal' | 'admin' | 'manager' | 'user'): 0 | 1 | 2 | 3 => {
-  if (userType === 'withdrawal') {
-    return 0;
-  }
-  if (userType === 'admin') {
-    return 1;
-  }
-  if (userType === 'manager') {
-    return 2;
-  }
-
-  return 3;
-};

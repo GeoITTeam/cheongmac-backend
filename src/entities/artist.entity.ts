@@ -4,7 +4,7 @@ import { getDirectoryFromURL, getFileNameFromURL } from '@/utils';
 import BaseEntity from './base.entity';
 
 @Entity('artists')
-export default class ArtistEntity extends BaseEntity {
+export class ArtistEntity extends BaseEntity {
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255 })
   name: string;

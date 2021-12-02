@@ -5,7 +5,7 @@ import { toWorkDetail, toWorksPreview, toWorksPreviewWithArtist } from '../exten
 import { ArtistRepository, ArtistWorkRepository } from '../repositories';
 
 @Controller({
-  path: 'Works',
+  path: 'works',
   version: '2',
 })
 @ApiTags('Works')

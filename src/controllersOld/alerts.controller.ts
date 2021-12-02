@@ -1,7 +1,7 @@
 import { BadRequestException, Body, Controller, Get, HttpStatus, NotFoundException, Put, Query } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { AlertPreviewDto, PaginatedItemsViewModel, UpdateAlertCheckInput } from '../dtos';
-import { toAlertsPreview } from '../extensions';
+import { AlertPreviewDto, PaginatedItemsViewModel, UpdateAlertCheckInput } from '../dtosOld';
+import { toAlertsPreview } from '../extensionsOld';
 import { AlertRepository } from '../repositoriesOld';
 
 @Controller({

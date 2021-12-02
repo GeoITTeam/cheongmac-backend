@@ -31,7 +31,7 @@ import {
   UpdateBoardLikesInput,
   UpdateBoardTempInput,
   WithPrevNext,
-} from '../dtos';
+} from '../dtosOld';
 import { BoardEntity, BoardTempEntity } from '../entitiesOld';
 import {
   toBoardDetail,
@@ -40,7 +40,7 @@ import {
   toBoardTempDetail,
   toBoardsTempPreview,
   toLikesWithBoard,
-} from '../extensions';
+} from '../extensionsOld';
 import {
   BoardRepository,
   BoardDraftRepository,

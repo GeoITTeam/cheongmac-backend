@@ -1,4 +1,4 @@
-import { TelLinePreviewDto } from '../dtos';
+import { TelLinePreviewDto } from '../dtosOld';
 import { TelLineEntity } from '../entitiesOld';
 
 export const toTelLinePreview = (entity: TelLineEntity): TelLinePreviewDto => ({

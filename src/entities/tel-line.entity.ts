@@ -2,7 +2,7 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 
 @Entity('tel_lines')
-export default class TelLineEntity {
+export class TelLineEntity {
   @ApiProperty({ type: Number })
   @PrimaryGeneratedColumn()
   id: number;
