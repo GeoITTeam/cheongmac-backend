@@ -114,6 +114,8 @@ export class UserEntity extends BaseEntity {
     name: string,
     phoneNumber: string,
     birthday: Date,
+    socialType: 0 | 1 | 2,
+    socialId = '',
     rank: 'withdrawal' | 'admin' | 'manager' | 'member' = 'member',
     isFemale = true,
     email = '',
@@ -129,6 +131,8 @@ export class UserEntity extends BaseEntity {
     this.gender = isFemale ? 2 : 1;
     this.email = email;
     this.birthday = birthday;
+    this.socialType = socialType;
+    this.socialId = socialId;
     this.receiveSms = allowNotificationsSMS === true ? 1 : 0;
     this.receiveEmail = allowNotificationsEmail === true ? 1 : 0;
   }
@@ -193,5 +197,9 @@ export class UserEntity extends BaseEntity {
 
   setUserRank(userType: 'admin' | 'manager' | 'withdrawal' | 'member'): void {
     this.rank = valueFromRank(userType);
+  }
+
+  updateSignInedAt(): void {
+    this.signInedAt = new Date();
   }
 }

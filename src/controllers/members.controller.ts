@@ -290,6 +290,8 @@ export default class MembersController {
       data.name,
       data.hp,
       data.birthday,
+      this.getParsedSocial(data.id)[0],
+      this.getParsedSocial(data.id)[1],
       data.userType,
       data.sex === '2',
       data.email,
@@ -460,10 +462,24 @@ export default class MembersController {
     if (!user) {
       throw new NotFoundException('MembersController.updateVisitAsync: 해당 아이디의 유저를 찾을 수 없습니다.');
     }
+
+    user.updateSignInedAt();
+    await this.userRepo.updateAsync(user);
     // Deprecated: 이제 사용되지 않음
 
     return toUserPreview(user);
   }
+
+  private getParsedSocial = (username: string): [0 | 1 | 2, string | undefined] => {
+    if (username.startsWith('naver_')) {
+      return [1, username.split('_')[1]];
+    }
+    if (username.startsWith('kakao_')) {
+      return [2, username.split('_')[1]];
+    }
+
+    return [0, undefined];
+  };
 
   private getFindIdMessage = (member: UserEntity): string => {
     if (member.username.startsWith('naver_')) {
