@@ -1,10 +1,46 @@
 import { Column, Entity } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
-import { generateRandomPassword, valueFromRank } from '@/utils';
+import { generateRandomPassword } from '@/utils';
 import BaseEntity from './base.entity';
 
+export const genderFromValue = (value: 1 | 2): 'male' | 'female' => {
+  if (value === 2) {
+    return 'female';
+  }
+
+  return 'male';
+};
+
+export const rankFromValue = (value: 0 | 1 | 2 | 3): 'withdrawal' | 'admin' | 'manager' | 'member' => {
+  if (value === 0) {
+    return 'withdrawal';
+  }
+  if (value === 1) {
+    return 'admin';
+  }
+  if (value === 2) {
+    return 'manager';
+  }
+
+  return 'member';
+};
+
+export const valueFromRank = (userType: 'withdrawal' | 'admin' | 'manager' | 'member'): 0 | 1 | 2 | 3 => {
+  if (userType === 'withdrawal') {
+    return 0;
+  }
+  if (userType === 'admin') {
+    return 1;
+  }
+  if (userType === 'manager') {
+    return 2;
+  }
+
+  return 3;
+};
+
 @Entity('users')
-export default class UserEntity extends BaseEntity {
+export class UserEntity extends BaseEntity {
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
   username: string;
@@ -17,7 +53,7 @@ export default class UserEntity extends BaseEntity {
    * 0: Withdrawl
    * 1: Admin
    * 2: Manager
-   * 3: User
+   * 3: Member
    */
   @ApiProperty({ type: Number })
   @Column({ type: 'smallint', default: 0 })
@@ -68,14 +104,18 @@ export default class UserEntity extends BaseEntity {
   @Column({ name: 'receive_email', type: 'tinyint', default: 0 })
   receiveEmail: number;
 
+  @ApiProperty({ type: Date })
+  @Column({ name: 'signined_at', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  signInedAt: Date;
+
   constructor(
     username: string,
     passwordHash: string,
     name: string,
     phoneNumber: string,
     birthday: Date,
-    rank: 'withdrawal' | 'admin' | 'manager' | 'user' = 'user',
-    isMale = true,
+    rank: 'withdrawal' | 'admin' | 'manager' | 'member' = 'member',
+    isFemale = true,
     email = '',
     allowNotificationsSMS = false,
     allowNotificationsEmail = false,
@@ -86,7 +126,7 @@ export default class UserEntity extends BaseEntity {
     this.name = name;
     this.phoneNumber = phoneNumber;
     this.rank = valueFromRank(rank);
-    this.gender = isMale ? 1 : 2;
+    this.gender = isFemale ? 2 : 1;
     this.email = email;
     this.birthday = birthday;
     this.receiveSms = allowNotificationsSMS === true ? 1 : 0;
@@ -118,20 +158,22 @@ export default class UserEntity extends BaseEntity {
   }
 
   updateInfo(
-    userType: 'withdrawal' | 'admin' | 'manager' | 'user',
+    userType: 'withdrawal' | 'admin' | 'manager' | 'member',
     name: string,
-    gender: 1 | 2,
-    email: string,
-    phoneNumber: string,
+    isFemale: boolean,
+    birthday: Date,
     passwordHash?: string,
     allowNotificationsSMS?: boolean,
     allowNotificationsEmail?: boolean,
+    email = '',
+    phoneNumber = '',
   ): void {
     this.rank = valueFromRank(userType);
     this.name = name;
-    this.gender = gender;
-    this.email = email;
+    this.gender = isFemale ? 2 : 1;
+    this.email = email !== '' ? email : '';
     this.phoneNumber = phoneNumber !== '' ? phoneNumber : '';
+    this.birthday = birthday;
     if (passwordHash) {
       this.passwordHash = passwordHash;
     }
@@ -149,7 +191,7 @@ export default class UserEntity extends BaseEntity {
     return newPassword;
   }
 
-  setUserRank(userType: 'admin' | 'manager' | 'withdrawal' | 'user'): void {
+  setUserRank(userType: 'admin' | 'manager' | 'withdrawal' | 'member'): void {
     this.rank = valueFromRank(userType);
   }
 }

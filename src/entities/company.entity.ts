@@ -3,7 +3,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import BaseEntity from './base.entity';
 
 @Entity('companies')
-export default class CompanyEntity extends BaseEntity {
+export class CompanyEntity extends BaseEntity {
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255 })
   name: string;

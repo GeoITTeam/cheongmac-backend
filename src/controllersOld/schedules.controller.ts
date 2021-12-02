@@ -19,9 +19,9 @@ import {
   EventsViewModel,
   UpdateEventDateInput,
   UpdateEventInput,
-} from '../dtos';
+} from '../dtosOld';
 import { ScheduleEventEntity } from '../entitiesOld';
-import { toEventPreview, toEventsPreview, toViewModel } from '../extensions';
+import { toEventPreview, toEventsPreview, toViewModel } from '../extensionsOld';
 import { ScheduleEventRepository } from '../repositoriesOld';
 
 @Controller({

@@ -21,9 +21,9 @@ import {
   PopupPreviewDto,
   UpdatePopupInput,
   UpdatePopupActiveInput,
-} from '../dtos';
+} from '../dtosOld';
 import { PopupEntity } from '../entitiesOld';
-import { toPopupDetail, toPopupPreview, toPopupsPreview } from '../extensions';
+import { toPopupDetail, toPopupPreview, toPopupsPreview } from '../extensionsOld';
 import { PopupRepository } from '../repositoriesOld';
 
 @Controller({

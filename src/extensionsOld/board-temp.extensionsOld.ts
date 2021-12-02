@@ -1,5 +1,5 @@
 import DayJS from 'dayjs';
-import { BoardTempDetailDto, BoardTempPreviewDto } from '../dtos';
+import { BoardTempDetailDto, BoardTempPreviewDto } from '../dtosOld';
 import { BoardTempEntity } from '../entitiesOld';
 
 export const toBoardTempDetail = (entity: BoardTempEntity): BoardTempDetailDto => ({

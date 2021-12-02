@@ -252,7 +252,7 @@ export default class MemberEntity {
   }
 
   updateInfo(
-    userType: 'admin' | 'manager' | 'withdrawal' | 'user',
+    userType: 'admin' | 'manager' | 'withdrawal' | 'member',
     name: string,
     sex: string,
     birthday: Date,
@@ -293,7 +293,7 @@ export default class MemberEntity {
     this.lastlogindate = DayJS(new Date()).unix();
   }
 
-  setUserRank(userType: 'admin' | 'manager' | 'withdrawal' | 'user'): void {
+  setUserRank(userType: 'admin' | 'manager' | 'withdrawal' | 'member'): void {
     this.userType = valueFromUserTypeOld(userType);
   }
 }

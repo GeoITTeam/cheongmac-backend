@@ -1,4 +1,4 @@
-import { CompanyDetailDto } from '../dtos';
+import { CompanyDetailDto } from '../dtosOld';
 import { SetCompnayEntity } from '../entitiesOld';
 
 export const toCompanyDetail = (entity: SetCompnayEntity): CompanyDetailDto => ({

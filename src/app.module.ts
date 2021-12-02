@@ -6,7 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { TasksSchedule } from './infrastructure/schedules';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ArtistsController, HealthController, WorksController } from './controllers';
+import { ArtistsController, HealthController, MembersController, WorksController } from './controllers';
 import {
   AlertsControllerOld,
   AnalyticsControllerOld,
@@ -64,7 +64,7 @@ import {
   TelLineEntity as TelLineEntityOld,
   VerificationEntity,
 } from './entitiesOld';
-import { ArtistRepository, ArtistWorkRepository } from './repositories';
+import { ArtistRepository, ArtistWorkRepository, UserRepository } from './repositories';
 import {
   AlertRepository,
   BizTalkAlimTalkRepository,
@@ -89,7 +89,7 @@ import {
 } from './repositoriesOld';
 import SharedModule from './shared/shared.module';
 
-const controllers = [ArtistsController, HealthController, WorksController];
+const controllers = [ArtistsController, HealthController, MembersController, WorksController];
 const allControllers = [
   AlertsControllerOld,
   AnalyticsControllerOld,
@@ -147,7 +147,7 @@ const allOldEntities = [
   TelLineEntityOld,
   VerificationEntity,
 ];
-const allRepositories = [ArtistRepository, ArtistWorkRepository];
+const allRepositories = [ArtistRepository, ArtistWorkRepository, UserRepository];
 const allOldRepositories = [
   AlertRepository,
   BizTalkAlimTalkRepository,

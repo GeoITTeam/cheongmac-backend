@@ -20,7 +20,7 @@ import {
   DeleteEditorImagesInput,
   DeletePopupImageInput,
   UploadFileDto,
-} from '../dtos';
+} from '../dtosOld';
 import { BoardRepository } from '../repositoriesOld';
 import { getFileNameFromURL, getFileNamesFromURLs, getKeyByValue } from '../utils';
 

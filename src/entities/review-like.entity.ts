@@ -1,10 +1,10 @@
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import BaseEntity from './base.entity';
-import ReviewEntity from './review.entity';
+import { ReviewEntity } from './review.entity';
 
 @Entity('reviews_likes')
-export default class ReviewLikeEntity extends BaseEntity {
+export class ReviewLikeEntity extends BaseEntity {
   @ApiProperty({ type: Number })
   @Column({ name: 'review_id', type: 'int' })
   reviewId: number;

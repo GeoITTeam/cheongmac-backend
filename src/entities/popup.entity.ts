@@ -4,7 +4,7 @@ import { getDirectoryFromURL, getFileNameFromURL } from '@/utils';
 import BaseEntity from './base.entity';
 
 @Entity('popups')
-export default class PopupEntity extends BaseEntity {
+export class PopupEntity extends BaseEntity {
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255, default: '' })
   title: string;

@@ -1,6 +1,6 @@
 import { BadRequestException, Body, Controller, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CreateLogEntranceInput, CreateLogEntrancePowerLinkInput, CreateLogRecommendationInput } from '../dtos';
+import { CreateLogEntranceInput, CreateLogEntrancePowerLinkInput, CreateLogRecommendationInput } from '../dtosOld';
 import { LogEntranceEntity, LogEntrancePowerEntity, LogRecommendationEntity } from '../entitiesOld';
 import { LogEntranceRepository, LogEntrancePowerRepository, LogRecommendationRepository } from '../repositoriesOld';
 import { IPLoopUpService } from '../shared/services';

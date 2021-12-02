@@ -5,7 +5,7 @@ import { toArtistDetail, toArtistsPreview, toArtistsWithWorks } from '../extensi
 import { ArtistRepository } from '../repositories';
 
 @Controller({
-  path: 'Artists',
+  path: 'artists',
   version: '2',
 })
 @ApiTags('Artists')

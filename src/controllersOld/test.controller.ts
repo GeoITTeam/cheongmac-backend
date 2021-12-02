@@ -1,7 +1,7 @@
 import { Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { BoardDetailDto, WithPrevNext } from '../dtos';
-import { toBoardDetail } from '../extensions';
+import { BoardDetailDto, WithPrevNext } from '../dtosOld';
+import { toBoardDetail } from '../extensionsOld';
 import { BoardRepository } from '../repositoriesOld';
 import { IPLoopUpService, MelissaRecord, NaverGeoResultType } from '../shared/services';
 
