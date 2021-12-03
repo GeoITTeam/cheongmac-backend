@@ -19,7 +19,7 @@ import {
 } from '../dtosOld';
 import { ReserveCounselEntity } from '../entitiesOld';
 import { toReserveCounselPreview, toReserveCounselsPreview } from '../extensionsOld';
-import { MemberRepository, ReserveCounselRepository, ReserveRepository } from '../repositoriesOld';
+import { MemberRepositoryOld, ReserveCounselRepositoryOld, ReserveRepositoryOld } from '../repositoriesOld';
 
 @Controller({
   path: 'Counsels',
@@ -28,9 +28,9 @@ import { MemberRepository, ReserveCounselRepository, ReserveRepository } from '.
 @ApiTags('Counsels')
 export default class CounselsController {
   constructor(
-    private readonly counselRepo: ReserveCounselRepository,
-    private readonly memberRepo: MemberRepository,
-    private readonly reserveRepo: ReserveRepository,
+    private readonly counselRepo: ReserveCounselRepositoryOld,
+    private readonly memberRepo: MemberRepositoryOld,
+    private readonly reserveRepo: ReserveRepositoryOld,
   ) {}
 
   @Get('')

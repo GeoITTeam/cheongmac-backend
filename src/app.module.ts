@@ -6,7 +6,13 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { TasksSchedule } from './infrastructure/schedules';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ArtistsController, HealthController, MembersController, WorksController } from './controllers';
+import {
+  ArtistsController,
+  HealthController,
+  MembersController,
+  PopupsController,
+  WorksController,
+} from './controllers';
 import {
   AlertsControllerOld,
   AnalyticsControllerOld,
@@ -64,32 +70,32 @@ import {
   TelLineEntity as TelLineEntityOld,
   VerificationEntity,
 } from './entitiesOld';
-import { ArtistRepository, ArtistWorkRepository, UserRepository } from './repositories';
+import { ArtistRepository, ArtistWorkRepository, PopupRepository, UserRepository } from './repositories';
 import {
-  AlertRepository,
-  BizTalkAlimTalkRepository,
-  BoardDraftRepository,
-  BoardRepository,
-  BoardTempRepository,
-  CategoryRepository,
-  LikeRepository,
-  LogEntranceRepository,
-  LogEntrancePowerRepository,
-  LogRecommendationRepository,
-  MemberRepository,
-  MemLoginRepository,
-  PopupRepository,
-  ReserveCounselRepository,
-  ReserveRepository,
-  ScheduleEventRepository,
-  SetCompnayRepository,
-  SMSSendRepository,
-  TelLineRepository,
-  VerificationRepository,
+  AlertRepositoryOld,
+  BizTalkAlimTalkRepositoryOld,
+  BoardDraftRepositoryOld,
+  BoardRepositoryOld,
+  BoardTempRepositoryOld,
+  CategoryRepositoryOld,
+  LikeRepositoryOld,
+  LogEntranceRepositoryOld,
+  LogEntrancePowerRepositoryOld,
+  LogRecommendationRepositoryOld,
+  MemberRepositoryOld,
+  MemLoginRepositoryOld,
+  PopupRepositoryOld,
+  ReserveCounselRepositoryOld,
+  ReserveRepositoryOld,
+  ScheduleEventRepositoryOld,
+  SetCompnayRepositoryOld,
+  SMSSendRepositoryOld,
+  TelLineRepositoryOld,
+  VerificationRepositoryOld,
 } from './repositoriesOld';
 import SharedModule from './shared/shared.module';
 
-const controllers = [ArtistsController, HealthController, MembersController, WorksController];
+const controllers = [ArtistsController, HealthController, MembersController, PopupsController, WorksController];
 const allControllers = [
   AlertsControllerOld,
   AnalyticsControllerOld,
@@ -147,28 +153,28 @@ const allOldEntities = [
   TelLineEntityOld,
   VerificationEntity,
 ];
-const allRepositories = [ArtistRepository, ArtistWorkRepository, UserRepository];
+const allRepositories = [ArtistRepository, ArtistWorkRepository, PopupRepository, UserRepository];
 const allOldRepositories = [
-  AlertRepository,
-  BizTalkAlimTalkRepository,
-  BoardDraftRepository,
-  BoardRepository,
-  BoardTempRepository,
-  CategoryRepository,
-  LikeRepository,
-  LogEntranceRepository,
-  LogEntrancePowerRepository,
-  LogRecommendationRepository,
-  MemberRepository,
-  MemLoginRepository,
-  PopupRepository,
-  ReserveCounselRepository,
-  ReserveRepository,
-  ScheduleEventRepository,
-  SetCompnayRepository,
-  SMSSendRepository,
-  TelLineRepository,
-  VerificationRepository,
+  AlertRepositoryOld,
+  BizTalkAlimTalkRepositoryOld,
+  BoardDraftRepositoryOld,
+  BoardRepositoryOld,
+  BoardTempRepositoryOld,
+  CategoryRepositoryOld,
+  LikeRepositoryOld,
+  LogEntranceRepositoryOld,
+  LogEntrancePowerRepositoryOld,
+  LogRecommendationRepositoryOld,
+  MemberRepositoryOld,
+  MemLoginRepositoryOld,
+  PopupRepositoryOld,
+  ReserveCounselRepositoryOld,
+  ReserveRepositoryOld,
+  ScheduleEventRepositoryOld,
+  SetCompnayRepositoryOld,
+  SMSSendRepositoryOld,
+  TelLineRepositoryOld,
+  VerificationRepositoryOld,
 ];
 
 const allSchedules = [TasksSchedule];

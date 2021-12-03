@@ -32,7 +32,7 @@ import {
 } from '../dtosOld';
 import { BizTalkAlimTalkEntity, SMSSendEntity } from '../entitiesOld';
 import { toSentAlimTalksPreview, toSentSMSsPreview } from '../extensionsOld';
-import { BizTalkAlimTalkRepository, SMSSendRepository } from '../repositoriesOld';
+import { BizTalkAlimTalkRepositoryOld, SMSSendRepositoryOld } from '../repositoriesOld';
 import { BiztalkService, Cafe24SMSService } from '../shared/services';
 import { getTemplateByCode } from '../shared/biztalk/helpers';
 
@@ -43,8 +43,8 @@ import { getTemplateByCode } from '../shared/biztalk/helpers';
 @ApiTags('Notifications')
 export default class NotificationsController {
   constructor(
-    private readonly alimRepo: BizTalkAlimTalkRepository,
-    private readonly smsRepo: SMSSendRepository,
+    private readonly alimRepo: BizTalkAlimTalkRepositoryOld,
+    private readonly smsRepo: SMSSendRepositoryOld,
     private readonly bizSvc: BiztalkService,
     private readonly smsSvc: Cafe24SMSService,
   ) {}

@@ -22,7 +22,7 @@ import {
 } from '../dtosOld';
 import { ScheduleEventEntity } from '../entitiesOld';
 import { toEventPreview, toEventsPreview, toViewModel } from '../extensionsOld';
-import { ScheduleEventRepository } from '../repositoriesOld';
+import { ScheduleEventRepositoryOld } from '../repositoriesOld';
 
 @Controller({
   path: 'Schedules',
@@ -30,7 +30,7 @@ import { ScheduleEventRepository } from '../repositoriesOld';
 })
 @ApiTags('Schedules')
 export default class SchedulesController {
-  constructor(private readonly eventRepo: ScheduleEventRepository) {}
+  constructor(private readonly eventRepo: ScheduleEventRepositoryOld) {}
 
   @Get('events/by/day/:date')
   @ApiOperation({ summary: '특정 일의 이벤트 데이터 불러오기' })

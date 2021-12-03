@@ -2,7 +2,7 @@ import { BadRequestException, Body, Controller, Get, HttpStatus, NotFoundExcepti
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AlertPreviewDto, PaginatedItemsViewModel, UpdateAlertCheckInput } from '../dtosOld';
 import { toAlertsPreview } from '../extensionsOld';
-import { AlertRepository } from '../repositoriesOld';
+import { AlertRepositoryOld } from '../repositoriesOld';
 
 @Controller({
   path: 'Alerts',
@@ -10,7 +10,7 @@ import { AlertRepository } from '../repositoriesOld';
 })
 @ApiTags('Alerts')
 export default class AlertsController {
-  constructor(private readonly alertRepo: AlertRepository) {}
+  constructor(private readonly alertRepo: AlertRepositoryOld) {}
 
   @Get('paginated')
   @ApiOperation({ summary: '알림 데이터 불러오기' })

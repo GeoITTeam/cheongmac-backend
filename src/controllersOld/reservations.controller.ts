@@ -31,11 +31,11 @@ import {
 import { AlertEntity, ReserveEntity, SMSSendEntity } from '../entitiesOld';
 import { toReserveDetail, toReservesPreview, toReservesTelPreview, toReserveDetailWithCounsel } from '../extensionsOld';
 import {
-  AlertRepository,
-  ReserveRepository,
-  ReserveCounselRepository,
-  SMSSendRepository,
-  TelLineRepository,
+  AlertRepositoryOld,
+  ReserveRepositoryOld,
+  ReserveCounselRepositoryOld,
+  SMSSendRepositoryOld,
+  TelLineRepositoryOld,
 } from '../repositoriesOld';
 import { Cafe24SMSService, PusherService } from '../shared/services';
 import { getDayType, getNeedReserve, getReserveDate } from '../utils';
@@ -50,11 +50,11 @@ DayJS.extend(UTCPlugin);
 @ApiTags('Reservations')
 export default class ReservationsController {
   constructor(
-    private readonly alertRepo: AlertRepository,
-    private readonly counselRepo: ReserveCounselRepository,
-    private readonly reserveRepo: ReserveRepository,
-    private readonly smsRepo: SMSSendRepository,
-    private readonly telRepo: TelLineRepository,
+    private readonly alertRepo: AlertRepositoryOld,
+    private readonly counselRepo: ReserveCounselRepositoryOld,
+    private readonly reserveRepo: ReserveRepositoryOld,
+    private readonly smsRepo: SMSSendRepositoryOld,
+    private readonly telRepo: TelLineRepositoryOld,
     private readonly smsSvc: Cafe24SMSService,
     private readonly pusherSvc: PusherService,
   ) {}

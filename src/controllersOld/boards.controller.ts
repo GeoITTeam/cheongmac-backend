@@ -42,11 +42,11 @@ import {
   toLikesWithBoard,
 } from '../extensionsOld';
 import {
-  BoardRepository,
-  BoardDraftRepository,
-  BoardTempRepository,
-  LikeRepository,
-  MemberRepository,
+  BoardRepositoryOld,
+  BoardDraftRepositoryOld,
+  BoardTempRepositoryOld,
+  LikeRepositoryOld,
+  MemberRepositoryOld,
 } from '../repositoriesOld';
 import { BlobService } from '../shared/services';
 
@@ -57,11 +57,11 @@ import { BlobService } from '../shared/services';
 @ApiTags('Boards')
 export default class BoardsController {
   constructor(
-    private readonly boardRepo: BoardRepository,
-    private readonly draftRepo: BoardDraftRepository,
-    private readonly memberRepo: MemberRepository,
-    private readonly tempRepo: BoardTempRepository,
-    private readonly likeRepo: LikeRepository,
+    private readonly boardRepo: BoardRepositoryOld,
+    private readonly draftRepo: BoardDraftRepositoryOld,
+    private readonly memberRepo: MemberRepositoryOld,
+    private readonly tempRepo: BoardTempRepositoryOld,
+    private readonly likeRepo: LikeRepositoryOld,
     private readonly blobSvc: BlobService,
   ) {}
 

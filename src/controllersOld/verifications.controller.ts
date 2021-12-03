@@ -11,7 +11,7 @@ import {
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CheckVerificationHPInput, SendVerificationHPInput } from '../dtosOld';
 import { SMSSendEntity, VerificationEntity } from '../entitiesOld';
-import { MemberRepository, SMSSendRepository, VerificationRepository } from '../repositoriesOld';
+import { MemberRepositoryOld, SMSSendRepositoryOld, VerificationRepositoryOld } from '../repositoriesOld';
 import { Cafe24SMSService } from '../shared/services';
 
 @Controller({
@@ -21,9 +21,9 @@ import { Cafe24SMSService } from '../shared/services';
 @ApiTags('Verifications')
 export default class VerificationsController {
   constructor(
-    private readonly memberRepo: MemberRepository,
-    private readonly smsRepo: SMSSendRepository,
-    private readonly verifyingRepo: VerificationRepository,
+    private readonly memberRepo: MemberRepositoryOld,
+    private readonly smsRepo: SMSSendRepositoryOld,
+    private readonly verifyingRepo: VerificationRepositoryOld,
     private readonly smsSvc: Cafe24SMSService,
   ) {}
 
