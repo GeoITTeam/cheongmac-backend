@@ -418,7 +418,7 @@ export default class MembersController {
     user.updateInfo(
       data.userType,
       data.name,
-      data.sex === '2',
+      data.sex === 'female',
       data.birthday,
       data.newPassword,
       data.allowNotificationsSMS,
@@ -465,7 +465,6 @@ export default class MembersController {
 
     user.updateSignInedAt();
     await this.userRepo.updateAsync(user);
-    // Deprecated: 이제 사용되지 않음
 
     return toUserPreview(user);
   }
