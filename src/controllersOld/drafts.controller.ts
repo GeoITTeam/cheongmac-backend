@@ -3,7 +3,7 @@ import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AutoSaveDraftInput, DraftDetailDto } from '../dtosOld';
 import { BoardDraftEntity } from '../entitiesOld';
 import { toDraftDetail } from '../extensionsOld';
-import { BoardDraftRepository } from '../repositoriesOld';
+import { BoardDraftRepositoryOld } from '../repositoriesOld';
 
 @Controller({
   path: 'Drafts',
@@ -11,7 +11,7 @@ import { BoardDraftRepository } from '../repositoriesOld';
 })
 @ApiTags('Drafts')
 export default class DraftsController {
-  constructor(private readonly draftRepo: BoardDraftRepository) {}
+  constructor(private readonly draftRepo: BoardDraftRepositoryOld) {}
 
   @Get('story/member/:seq')
   @ApiOperation({ summary: '청맥이야기 자동저장된 게시글 불러오기 by member seq' })

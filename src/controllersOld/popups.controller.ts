@@ -24,7 +24,7 @@ import {
 } from '../dtosOld';
 import { PopupEntity } from '../entitiesOld';
 import { toPopupDetail, toPopupPreview, toPopupsPreview } from '../extensionsOld';
-import { PopupRepository } from '../repositoriesOld';
+import { PopupRepositoryOld } from '../repositoriesOld';
 
 @Controller({
   path: 'Popups',
@@ -32,7 +32,7 @@ import { PopupRepository } from '../repositoriesOld';
 })
 @ApiTags('Popups')
 export default class PopupsController {
-  constructor(private readonly popupRepo: PopupRepository) {}
+  constructor(private readonly popupRepo: PopupRepositoryOld) {}
 
   @Get('')
   @ApiOperation({ summary: '모든 팝업 데이터 불러오기' })

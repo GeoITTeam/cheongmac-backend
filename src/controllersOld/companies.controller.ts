@@ -2,7 +2,7 @@ import { BadRequestException, Body, Controller, Get, HttpStatus, NotFoundExcepti
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CompanyDetailDto, UpdateCompanyInput } from '../dtosOld';
 import { toCompanyDetail } from '../extensionsOld';
-import { SetCompnayRepository } from '../repositoriesOld';
+import { SetCompnayRepositoryOld } from '../repositoriesOld';
 
 @Controller({
   path: 'Companies',
@@ -10,7 +10,7 @@ import { SetCompnayRepository } from '../repositoriesOld';
 })
 @ApiTags('Companies')
 export default class CompaniesController {
-  constructor(private readonly companyRepo: SetCompnayRepository) {}
+  constructor(private readonly companyRepo: SetCompnayRepositoryOld) {}
 
   @Get('first')
   @ApiOperation({ summary: '회사정보 첫번째 데이터 불러오기' })

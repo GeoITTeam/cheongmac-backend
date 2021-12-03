@@ -1,11 +1,14 @@
 import DayJS from 'dayjs';
 import { Injectable } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
-import { BoardRepository, VerificationRepository } from '@/repositoriesOld';
+import { BoardRepositoryOld, VerificationRepositoryOld } from '@/repositoriesOld';
 
 @Injectable()
 export class TasksSchedule {
-  constructor(private readonly boardRepo: BoardRepository, private readonly verifyingRepo: VerificationRepository) {}
+  constructor(
+    private readonly boardRepo: BoardRepositoryOld,
+    private readonly verifyingRepo: VerificationRepositoryOld,
+  ) {}
 
   @Cron(CronExpression.EVERY_DAY_AT_1AM, {
     name: 'checkBoardNew',

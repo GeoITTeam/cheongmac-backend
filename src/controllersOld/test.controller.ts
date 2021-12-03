@@ -2,13 +2,13 @@ import { Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { BoardDetailDto, WithPrevNext } from '../dtosOld';
 import { toBoardDetail } from '../extensionsOld';
-import { BoardRepository } from '../repositoriesOld';
+import { BoardRepositoryOld } from '../repositoriesOld';
 import { IPLoopUpService, MelissaRecord, NaverGeoResultType } from '../shared/services';
 
 @Controller('Test/geo')
 @ApiTags('Test/geo')
 export default class TestController {
-  constructor(private readonly lookUpSvc: IPLoopUpService, private readonly boardRepo: BoardRepository) {}
+  constructor(private readonly lookUpSvc: IPLoopUpService, private readonly boardRepo: BoardRepositoryOld) {}
 
   @Get('lookup/ip/:ip')
   @ApiOperation({ summary: 'IP Lookup 테스트' })

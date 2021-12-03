@@ -21,7 +21,7 @@ import {
   DeletePopupImageInput,
   UploadFileDto,
 } from '../dtosOld';
-import { BoardRepository } from '../repositoriesOld';
+import { BoardRepositoryOld } from '../repositoriesOld';
 import { getFileNameFromURL, getFileNamesFromURLs, getKeyByValue } from '../utils';
 
 @Controller({
@@ -30,7 +30,7 @@ import { getFileNameFromURL, getFileNamesFromURLs, getKeyByValue } from '../util
 })
 @ApiTags('Upload')
 export default class UploadController {
-  constructor(private readonly boardRepo: BoardRepository, private readonly blobSvc: BlobService) {}
+  constructor(private readonly boardRepo: BoardRepositoryOld, private readonly blobSvc: BlobService) {}
 
   @Delete('attachment')
   @ApiOperation({ summary: 'Blob 에서 게시글 첨부파일 삭제 (Single)' })

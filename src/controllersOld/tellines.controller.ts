@@ -3,7 +3,7 @@ import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { TelLinePreviewDto, UpdateTelLinesInput } from '../dtosOld';
 import { TelLineEntity } from '../entitiesOld';
 import { toTelLinesPreview } from '../extensionsOld';
-import { TelLineRepository } from '../repositoriesOld';
+import { TelLineRepositoryOld } from '../repositoriesOld';
 
 @Controller({
   path: 'TelLines',
@@ -11,7 +11,7 @@ import { TelLineRepository } from '../repositoriesOld';
 })
 @ApiTags('TelLines')
 export default class TelLinesController {
-  constructor(private readonly telRepo: TelLineRepository) {}
+  constructor(private readonly telRepo: TelLineRepositoryOld) {}
 
   @Get('all')
   @ApiOperation({ summary: '온라인상담 알림 수신 전화번호 데이터 불러오기' })

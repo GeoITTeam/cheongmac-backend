@@ -53,7 +53,7 @@ export class CreatePopupInput {
   @ApiProperty({ type: String, maxLength: 255 })
   title: string;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  @ApiProperty({ type: String, maxLength: 255, nullable: true, required: false })
   subject?: string;
 
   @ApiProperty({ type: String })
@@ -78,7 +78,7 @@ export class UpdatePopupInput {
   @ApiProperty({ type: String, maxLength: 255 })
   title: string;
 
-  @ApiProperty({ type: String, maxLength: 255, nullable: true })
+  @ApiProperty({ type: String, maxLength: 255, nullable: true, required: false })
   subject?: string;
 
   @ApiProperty({ type: String })

@@ -34,7 +34,7 @@ import {
 import { UserEntity } from '../entities';
 import { toUserDetail, toUserPreview, toUsersPreview } from '../extensions';
 import { UserRepository } from '../repositories';
-import { MemLoginRepository, SMSSendRepository } from '../repositoriesOld';
+import { MemLoginRepositoryOld, SMSSendRepositoryOld } from '../repositoriesOld';
 import { MemLoginEntity, SMSSendEntity } from '../entitiesOld';
 import { Cafe24SMSService } from '../shared/services';
 
@@ -46,8 +46,8 @@ import { Cafe24SMSService } from '../shared/services';
 export default class MembersController {
   constructor(
     private readonly userRepo: UserRepository,
-    private readonly memLoginRepo: MemLoginRepository,
-    private readonly smsRepo: SMSSendRepository,
+    private readonly memLoginRepo: MemLoginRepositoryOld,
+    private readonly smsRepo: SMSSendRepositoryOld,
     private readonly smsSvc: Cafe24SMSService,
   ) {}
 
@@ -293,7 +293,7 @@ export default class MembersController {
       this.getParsedSocial(data.id)[0],
       this.getParsedSocial(data.id)[1],
       data.userType,
-      data.sex === '2',
+      data.sex === 'female',
       data.email,
       data.allowNotificationsSMS,
       data.allowNotificationsEmail,

@@ -32,7 +32,7 @@ import {
   UpdateMemberInput,
 } from '../dtosOld';
 import { toMemberDetail, toMemberPreview, toMembersPreview } from '../extensionsOld';
-import { MemberRepository, MemLoginRepository, SMSSendRepository } from '../repositoriesOld';
+import { MemberRepositoryOld, MemLoginRepositoryOld, SMSSendRepositoryOld } from '../repositoriesOld';
 import { MemberEntity, MemLoginEntity, SMSSendEntity } from '../entitiesOld';
 import { Cafe24SMSService } from '../shared/services';
 
@@ -43,9 +43,9 @@ import { Cafe24SMSService } from '../shared/services';
 @ApiTags('Members')
 export default class MembersController {
   constructor(
-    private readonly memberRepo: MemberRepository,
-    private readonly memLoginRepo: MemLoginRepository,
-    private readonly smsRepo: SMSSendRepository,
+    private readonly memberRepo: MemberRepositoryOld,
+    private readonly memLoginRepo: MemLoginRepositoryOld,
+    private readonly smsRepo: SMSSendRepositoryOld,
     private readonly smsSvc: Cafe24SMSService,
   ) {}
 

@@ -2,7 +2,11 @@ import { BadRequestException, Body, Controller, HttpStatus, Post } from '@nestjs
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateLogEntranceInput, CreateLogEntrancePowerLinkInput, CreateLogRecommendationInput } from '../dtosOld';
 import { LogEntranceEntity, LogEntrancePowerEntity, LogRecommendationEntity } from '../entitiesOld';
-import { LogEntranceRepository, LogEntrancePowerRepository, LogRecommendationRepository } from '../repositoriesOld';
+import {
+  LogEntranceRepositoryOld,
+  LogEntrancePowerRepositoryOld,
+  LogRecommendationRepositoryOld,
+} from '../repositoriesOld';
 import { IPLoopUpService } from '../shared/services';
 
 @Controller({
@@ -13,9 +17,9 @@ import { IPLoopUpService } from '../shared/services';
 export default class AnalyticsController {
   constructor(
     private readonly lookUpSvc: IPLoopUpService,
-    private readonly entranceRepo: LogEntranceRepository,
-    private readonly entrancePoRepo: LogEntrancePowerRepository,
-    private readonly recomRepo: LogRecommendationRepository,
+    private readonly entranceRepo: LogEntranceRepositoryOld,
+    private readonly entrancePoRepo: LogEntrancePowerRepositoryOld,
+    private readonly recomRepo: LogRecommendationRepositoryOld,
   ) {}
 
   @Post('entrance')
