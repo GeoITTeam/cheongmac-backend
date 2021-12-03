@@ -13,8 +13,8 @@ export class MemberDetailDto {
   @ApiProperty({ type: String, maxLength: 255 })
   name: string;
 
-  @ApiProperty({ type: String, maxLength: 3 })
-  sex: string;
+  @ApiProperty({ enum: ['male', 'female'] })
+  sex: 'male' | 'female';
 
   @ApiProperty({ type: String, maxLength: 255 })
   hp: string;
@@ -180,8 +180,8 @@ export class UpdateMemberInput {
   @ApiProperty({ type: String, maxLength: 255 })
   name: string;
 
-  @ApiProperty({ type: String, maxLength: 3 })
-  sex: '1' | '2';
+  @ApiProperty({ enum: ['male', 'female'] })
+  sex: 'male' | 'female';
 
   @ApiProperty({ type: String, maxLength: 255 })
   hp: string;

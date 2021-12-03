@@ -8,7 +8,7 @@ export const toMemberDetail = (entity: MemberEntity): MemberDetailDto => ({
   userType: userTypeFromValueOld(entity.userType),
   id: entity.id,
   name: entity.name,
-  sex: entity.sex,
+  sex: entity.sex === '2' ? 'female' : 'male',
   hp: entity.hp,
   email: entity.emailId !== '' ? `${entity.emailId}@${entity.emailDomain}` : '',
   birthday: entity.birthday !== '' ? DayJS(entity.birthday).toDate() : new Date(0, 0),
