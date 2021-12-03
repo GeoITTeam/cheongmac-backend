@@ -293,7 +293,7 @@ export default class MembersController {
       this.getParsedSocial(data.id)[0],
       this.getParsedSocial(data.id)[1],
       data.userType,
-      data.sex === '2',
+      data.sex === 'female',
       data.email,
       data.allowNotificationsSMS,
       data.allowNotificationsEmail,
