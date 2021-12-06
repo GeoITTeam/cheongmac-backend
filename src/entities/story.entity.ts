@@ -3,6 +3,34 @@ import { ApiProperty } from '@nestjs/swagger';
 import { getDirectoryFromURL, getFileNameFromURL } from '@/utils';
 import BaseEntity from './base.entity';
 
+export const convertOldType = (type: 1 | 2 | 3 | 4): 'notice' | 'news' | 'media' | 'contribution' => {
+  if (type === 2) {
+    return 'news';
+  }
+  if (type === 3) {
+    return 'media';
+  }
+  if (type === 4) {
+    return 'contribution';
+  }
+
+  return 'notice';
+};
+
+export const convertTypeFromValue = (value: 'notices' | 'studies' | 'media' | 'contribution'): 1 | 2 | 3 | 4 => {
+  if (value === 'studies') {
+    return 2;
+  }
+  if (value === 'media') {
+    return 3;
+  }
+  if (value === 'contribution') {
+    return 4;
+  }
+
+  return 1;
+};
+
 @Entity('stories')
 export class StoryEntity extends BaseEntity {
   /** 청맥이야기 타입

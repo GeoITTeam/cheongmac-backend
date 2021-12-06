@@ -1,0 +1,50 @@
+import { ReserveCounselPreviewDto, ReserveDetailDto, ReserveDetailWithCounselDto, ReservePreviewDto } from '../dtosOld';
+import { CounselAnswerEntity, CounselEntity } from '../entities';
+
+const toAnswerPreview = (entity: CounselAnswerEntity): ReserveCounselPreviewDto => ({
+  seq: entity.id,
+  contents: entity.contents,
+  adminName: '청맥병원',
+  createdAt: entity.createdAt,
+});
+
+export const toCounselDetail = (entity: CounselEntity): ReserveDetailDto => ({
+  seq: entity.id,
+  uid: entity.id.toString(),
+  subject: entity.title,
+  contents: entity.contents,
+  userName: entity.userName,
+  userTel: entity.userPhoneNumber,
+  hits: entity.hits,
+  isPublic: entity.passwordHash === '',
+  updatedAt: entity.updatedAt,
+});
+
+export const toCounselDetailWithAnswer = (entity: CounselEntity): ReserveDetailWithCounselDto => ({
+  seq: entity.id,
+  uid: entity.id.toString(),
+  subject: entity.title,
+  contents: entity.contents,
+  userName: entity.userName,
+  userTel: entity.userPhoneNumber,
+  hits: entity.hits,
+  isPublic: entity.passwordHash === '',
+  updatedAt: entity.updatedAt,
+  hasCounsel: entity.hasAnswer === 1,
+  counsel: entity.answers.length > 0 ? toAnswerPreview(entity.answers[0]) : undefined,
+});
+
+export const toCounselPreview = (entity: CounselEntity): ReservePreviewDto => ({
+  seq: entity.id,
+  uid: entity.id.toString(),
+  subject: entity.title,
+  userName: entity.userName,
+  userTel: entity.userPhoneNumber,
+  hits: entity.hits,
+  isPublic: entity.passwordHash === '',
+  hasComments: entity.hasAnswer === 1,
+  updatedAt: entity.updatedAt,
+});
+
+export const toCounselsPreview = (entities: CounselEntity[]): ReservePreviewDto[] =>
+  entities.map((e) => toCounselPreview(e));

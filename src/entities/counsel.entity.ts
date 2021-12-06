@@ -1,4 +1,4 @@
-import { Column, Entity } from 'typeorm';
+import { Column, Entity, OneToMany } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import BaseEntity from './base.entity';
 
@@ -31,6 +31,9 @@ export class CounselEntity extends BaseEntity {
   @ApiProperty({ type: Number })
   @Column({ type: 'int', default: 0 })
   hits: number;
+
+  @OneToMany('counsels_answer', 'counsel')
+  answers: any[];
 
   constructor(userName: string, userPhoneNumber: string, title: string, contents: string, passwordHash = '') {
     super();

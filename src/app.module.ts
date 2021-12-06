@@ -8,9 +8,11 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import {
   ArtistsController,
+  CounselsController,
   HealthController,
   MembersController,
   PopupsController,
+  ReservationsController,
   WorksController,
 } from './controllers';
 import {
@@ -70,7 +72,18 @@ import {
   TelLineEntity as TelLineEntityOld,
   VerificationEntity,
 } from './entitiesOld';
-import { ArtistRepository, ArtistWorkRepository, PopupRepository, UserRepository } from './repositories';
+import {
+  ArtistRepository,
+  ArtistWorkRepository,
+  CounselAnswerRepository,
+  CounselRepository,
+  PopupRepository,
+  ReviewLikeRepository,
+  ReviewRepository,
+  StoryRepository,
+  TelLineRepository,
+  UserRepository,
+} from './repositories';
 import {
   AlertRepositoryOld,
   BizTalkAlimTalkRepositoryOld,
@@ -95,7 +108,15 @@ import {
 } from './repositoriesOld';
 import SharedModule from './shared/shared.module';
 
-const controllers = [ArtistsController, HealthController, MembersController, PopupsController, WorksController];
+const controllers = [
+  ArtistsController,
+  CounselsController,
+  HealthController,
+  MembersController,
+  PopupsController,
+  ReservationsController,
+  WorksController,
+];
 const allControllers = [
   AlertsControllerOld,
   AnalyticsControllerOld,
@@ -153,7 +174,18 @@ const allOldEntities = [
   TelLineEntityOld,
   VerificationEntity,
 ];
-const allRepositories = [ArtistRepository, ArtistWorkRepository, PopupRepository, UserRepository];
+const allRepositories = [
+  ArtistRepository,
+  ArtistWorkRepository,
+  CounselAnswerRepository,
+  CounselRepository,
+  PopupRepository,
+  ReviewLikeRepository,
+  ReviewRepository,
+  StoryRepository,
+  TelLineRepository,
+  UserRepository,
+];
 const allOldRepositories = [
   AlertRepositoryOld,
   BizTalkAlimTalkRepositoryOld,
