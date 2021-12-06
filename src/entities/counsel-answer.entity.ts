@@ -1,6 +1,7 @@
-import { Column, Entity } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import BaseEntity from './base.entity';
+import { CounselEntity } from './counsel.entity';
 
 @Entity('counsels_answer')
 export class CounselAnswerEntity extends BaseEntity {
@@ -8,18 +9,17 @@ export class CounselAnswerEntity extends BaseEntity {
   @Column({ name: 'counsel_id', type: 'int' })
   counselId: number;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  @Column({ name: 'user_name', type: 'varchar', length: 255 })
-  userName: string;
-
   @ApiProperty({ type: String })
   @Column({ type: 'longtext' })
   contents: string;
 
-  constructor(counselId: number, userName: string, contents: string) {
+  @ManyToOne('counsels', 'answers')
+  @JoinColumn({ name: 'counsel_id' })
+  counsel: CounselEntity;
+
+  constructor(counselId: number, contents: string) {
     super();
     this.counselId = counselId;
-    this.userName = userName;
     this.contents = contents;
   }
 

@@ -1,4 +1,10 @@
 export { default as ArtistRepository } from './artist.repository';
 export { default as ArtistWorkRepository } from './artist-work.repository';
+export { default as CounselAnswerRepository } from './counsel-answer.repository';
+export { default as CounselRepository } from './counsel.repository';
 export { default as PopupRepository } from './popup.repository';
+export { default as ReviewLikeRepository } from './review-like.repository';
+export { default as ReviewRepository } from './review.repository';
+export { default as StoryRepository } from './story.repository';
+export { default as TelLineRepository } from './tel-line.repository';
 export { default as UserRepository } from './user.repository';
