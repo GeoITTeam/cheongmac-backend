@@ -13,6 +13,7 @@ import {
   MembersController,
   PopupsController,
   ReservationsController,
+  TelLinesController,
   WorksController,
 } from './controllers';
 import {
@@ -115,6 +116,7 @@ const controllers = [
   MembersController,
   PopupsController,
   ReservationsController,
+  TelLinesController,
   WorksController,
 ];
 const allControllers = [
