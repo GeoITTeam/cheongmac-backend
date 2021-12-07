@@ -17,6 +17,9 @@ export class ArtistEntity extends BaseEntity {
   @Column({ type: 'longtext' })
   description: string;
 
+  @Column({ name: 'description_preview', type: 'longtext' })
+  descriptionPreview: string;
+
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255 })
   info: string;
@@ -36,20 +39,29 @@ export class ArtistEntity extends BaseEntity {
   @OneToMany('artists_works', 'artist')
   works: any[];
 
-  constructor(name: string, description: string, info: string, about: string, imageUrl: string) {
+  constructor(
+    name: string,
+    description: string,
+    info: string,
+    about: string,
+    imageUrl: string,
+    descriptionPreview?: string,
+  ) {
     super();
     this.name = name;
     this.description = description;
     this.info = info;
     this.about = about;
+    this.descriptionPreview = descriptionPreview || '';
 
     this.updateImageUrl(imageUrl);
   }
 
-  updateInfo(description: string, info: string, about: string, imageUrl: string): void {
+  updateInfo(description: string, info: string, about: string, imageUrl: string, descriptionPreview?: string): void {
     this.description = description;
     this.info = info;
     this.about = about;
+    this.descriptionPreview = descriptionPreview || '';
 
     this.updateImageUrl(imageUrl);
   }

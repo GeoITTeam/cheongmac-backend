@@ -13,6 +13,9 @@ export class ArtistDetailDto {
   @ApiProperty({ type: String })
   description: string;
 
+  @ApiProperty({ type: String })
+  descriptionPreview: string;
+
   @ApiProperty({ type: String, maxLength: 255 })
   info: string;
 
@@ -81,6 +84,9 @@ export class ArtistWithWorksDto {
 
   @ApiProperty({ type: String })
   description: string;
+
+  @ApiProperty({ type: String })
+  descriptionPreview: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
   info: string;
