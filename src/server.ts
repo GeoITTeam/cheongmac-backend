@@ -66,9 +66,9 @@ async function bootstrap() {
   });
 
   const options = new DocumentBuilder()
-    .setTitle('Api v1.09.15')
+    .setTitle('Api v1.09.16')
     .setDescription('청맥병원 API 문서')
-    .setVersion('1.09.15')
+    .setVersion('1.09.16')
     .build();
   const document = SwaggerModule.createDocument(app, options);
   SwaggerModule.setup('docs', app, document);
