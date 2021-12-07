@@ -54,6 +54,9 @@ export default class CounselRepository {
 
   public async findPaginaedAsync(skip?: number, take?: number): Promise<[CounselEntity[], number]> {
     return await this.entityRepo.findAndCount({
+      order: {
+        createdAt: 'DESC',
+      },
       skip,
       take,
     });
