@@ -7,7 +7,6 @@ import {
   Delete,
   Get,
   HttpStatus,
-  NotAcceptableException,
   NotFoundException,
   Post,
   Query,
@@ -30,10 +29,13 @@ import {
   SendMultipleSMSInput,
   SentSMSPreviewDto,
 } from '../dtosOld';
-import { BizTalkAlimTalkEntity, SMSSendEntity } from '../entitiesOld';
-import { toSentAlimTalksPreview, toSentSMSsPreview } from '../extensionsOld';
-import { BizTalkAlimTalkRepositoryOld, SMSSendRepositoryOld } from '../repositoriesOld';
-import { BiztalkService, Cafe24SMSService } from '../shared/services';
+import { BizTalkAlimTalkEntity } from '../entitiesOld';
+import { toSMSsPreview } from '../extensionsLog';
+import { toSentAlimTalksPreview } from '../extensionsOld';
+import { NotificationSMSRepository } from '../repositoriesLog';
+import { BizTalkAlimTalkRepositoryOld } from '../repositoriesOld';
+import { RecieverData, SMSService } from '../services';
+import { BiztalkService } from '../shared/services';
 import { getTemplateByCode } from '../shared/biztalk/helpers';
 
 @Controller({
@@ -44,9 +46,9 @@ import { getTemplateByCode } from '../shared/biztalk/helpers';
 export default class NotificationsController {
   constructor(
     private readonly alimRepo: BizTalkAlimTalkRepositoryOld,
-    private readonly smsRepo: SMSSendRepositoryOld,
+    private readonly smsRepo: NotificationSMSRepository,
     private readonly bizSvc: BiztalkService,
-    private readonly smsSvc: Cafe24SMSService,
+    private readonly smsSvc: SMSService,
   ) {}
 
   @Get('sms')
@@ -54,7 +56,7 @@ export default class NotificationsController {
   @ApiResponse({ status: HttpStatus.OK, type: [SentSMSPreviewDto] })
   async getAllSMSsAsync(): Promise<SentSMSPreviewDto[]> {
     const smses = await this.smsRepo.findAllAsync();
-    return toSentSMSsPreview(smses);
+    return toSMSsPreview(smses);
   }
 
   @Get('alimTalk/pagination')
@@ -79,8 +81,8 @@ export default class NotificationsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<SentSMSPreviewDto>> {
-    const [data, totalItems] = await this.smsRepo.findByDescAsync(pageIndex * pageSize, pageSize);
-    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toSentSMSsPreview(data));
+    const [data, totalItems] = await this.smsRepo.findPaginaedAsync(pageIndex * pageSize, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toSMSsPreview(data));
   }
 
   @Post('alimTalk/01')
@@ -318,19 +320,7 @@ export default class NotificationsController {
       throw new BadRequestException('NotificationsController.sendSMSAsync: SMS 전송 데이터를 찾을 수 없습니다.');
     }
 
-    const remainingCount = await this.smsSvc.sendSMSAsync(data.toHP, data.msg, data.reserveDate);
-    if (remainingCount) {
-      const newEntity = new SMSSendEntity(
-        data.fromName,
-        data.toName,
-        data.toHP,
-        process.env.CAFE24_SMS_FROM ?? '',
-        data.msg,
-      );
-      await this.smsRepo.createAsync(newEntity);
-    }
-
-    return remainingCount;
+    return await this.smsSvc.sendSMSAsync(data.toName, data.toHP, data.msg, data.reserveDate);
   }
 
   @Post('sms/multiple')
@@ -343,31 +333,11 @@ export default class NotificationsController {
       );
     }
 
-    let totalRemainingCount = -1;
-    for await (const receiver of data.toData) {
-      const remainingCount = await this.smsSvc.sendSMSAsync(receiver.toHP, data.msg, data.reserveDate);
-      if (remainingCount) {
-        if (remainingCount < 1) {
-          throw new NotAcceptableException(
-            // eslint-disable-next-line max-len
-            `NotificationsController.sendMultipleSMSAsync: 잔여량 부족으로 ${receiver.toName}/${receiver.toHP} 에게 SMS 발송할 수 없습니다.`,
-          );
-        }
-
-        const newEntity = new SMSSendEntity(
-          data.fromName,
-          receiver.toName,
-          receiver.toHP,
-          process.env.CAFE24_SMS_FROM ?? '',
-          data.msg,
-        );
-        await this.smsRepo.createAsync(newEntity);
-
-        totalRemainingCount = remainingCount;
-      }
-    }
-
-    return totalRemainingCount;
+    return await this.smsSvc.sendMultipleSMSAsync(
+      data.toData.map((d) => ({ receiver: d.toName, phoneNumber: d.toHP } as RecieverData)),
+      data.msg,
+      data.reserveDate,
+    );
   }
 
   @Delete('alimTalk')
@@ -396,7 +366,7 @@ export default class NotificationsController {
       throw new BadRequestException('NotificationsController.deleteSMSAsync: SMS삭제 데이터를 찾을 수 없습니다.');
     }
 
-    const sent = await this.smsRepo.findBySeqAsync(data.seq);
+    const sent = await this.smsRepo.findByIdAsync(data.seq);
     if (!sent) {
       throw new NotFoundException('NotificationsController.deleteSMSAsync: 해당 발송정보를 찾을 수 없습니다.');
     }

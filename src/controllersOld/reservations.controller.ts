@@ -28,16 +28,16 @@ import {
   ReserveTelPreviewDto,
   UpdateReserveCheckStateInput,
 } from '../dtosOld';
-import { AlertEntity, ReserveEntity, SMSSendEntity } from '../entitiesOld';
+import { AlertEntity, ReserveEntity } from '../entitiesOld';
 import { toReserveDetail, toReservesPreview, toReservesTelPreview, toReserveDetailWithCounsel } from '../extensionsOld';
 import {
   AlertRepositoryOld,
   ReserveRepositoryOld,
   ReserveCounselRepositoryOld,
-  SMSSendRepositoryOld,
   TelLineRepositoryOld,
 } from '../repositoriesOld';
-import { Cafe24SMSService, PusherService } from '../shared/services';
+import { RecieverData, SMSService } from '../services';
+import { PusherService } from '../shared/services';
 import { getDayType, getNeedReserve, getReserveDate } from '../utils';
 
 DayJS.extend(Timezonelugin);
@@ -53,9 +53,8 @@ export default class ReservationsController {
     private readonly alertRepo: AlertRepositoryOld,
     private readonly counselRepo: ReserveCounselRepositoryOld,
     private readonly reserveRepo: ReserveRepositoryOld,
-    private readonly smsRepo: SMSSendRepositoryOld,
     private readonly telRepo: TelLineRepositoryOld,
-    private readonly smsSvc: Cafe24SMSService,
+    private readonly smsSvc: SMSService,
     private readonly pusherSvc: PusherService,
   ) {}
 
@@ -346,32 +345,8 @@ export default class ReservationsController {
   @Post('tel')
   @ApiOperation({ summary: '전화상담 등록' })
   @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '새로운 전화상담이 등록되었습니다.' })
-  async createReservationTelAsync(@Body() data: CreateReserveTelInput): Promise<boolean> {
-    if (!data) {
-      throw new BadRequestException(
-        'ReservationsController.createReservationTelAsync: 상담생성 데이터를 찾을 수 없습니다.',
-      );
-    }
-
-    const newEntity = new ReserveEntity(
-      '새로운 전화상담이 등록되었습니다.',
-      data.userName,
-      '',
-      'reserve_tel',
-      data.userHP,
-      '',
-      `${data.category.toString()}${data.subCategory.toString()}`,
-    );
-    const newReserve = await this.reserveRepo.createAsync(newEntity);
-    if (!newReserve) {
-      return false;
-    }
-
-    await this.sendTelReserveAlarmAsync(data.userName);
-    await this.sendConfirmMessageAsync(data.userName, data.userHP);
-    await this.sendPushTelAsync(newReserve.uid, data.userName);
-
-    return true;
+  async createReservationTelAsync(@Body() data: CreateReserveTelInput): Promise<string> {
+    return 'deprecated API';
   }
 
   @Delete('')
@@ -465,74 +440,18 @@ export default class ReservationsController {
     const needReserve = getNeedReserve(currentKoreaHour, dayType);
     const reserveDate = getReserveDate(currentKoreaHour, dayType);
 
-    for await (const toHP of lines) {
-      const msg = `${userName}님께서 온라인상담을 신청하셨습니다.`;
-      const remainingCount = await this.smsSvc.sendSMSAsync(
-        toHP.tel,
-        msg,
-        needReserve ? new Date(reserveDate) : undefined,
-      );
-      if (remainingCount) {
-        const newEntity = new SMSSendEntity(
-          '온라인상담발송',
-          userName,
-          toHP.tel,
-          process.env.CAFE24_SMS_FROM ?? '',
-          msg,
-        );
-        await this.smsRepo.createAsync(newEntity);
-      }
-    }
-  }
-
-  private async sendTelReserveAlarmAsync(userName: string): Promise<void> {
-    const lines = await this.telRepo.findByTelAsync();
-    if (lines.length === 0) {
-      return;
-    }
-
-    const currentKoreaDate = DayJS().tz('Asia/Seoul');
-    const currentKoreaHour = currentKoreaDate.hour();
-    const currentKoreaDay = currentKoreaDate.day();
-    const dayType = getDayType(currentKoreaDay);
-
-    const needReserve = getNeedReserve(currentKoreaHour, dayType);
-    const reserveDate = getReserveDate(currentKoreaHour, dayType);
-
-    for await (const toHP of lines) {
-      const msg = `${userName}님께서 전화상담을 신청하셨습니다.`;
-      const remainingCount = await this.smsSvc.sendSMSAsync(
-        toHP.tel,
-        msg,
-        needReserve ? new Date(reserveDate) : undefined,
-      );
-      if (remainingCount) {
-        const newEntity = new SMSSendEntity('전화상담발송', userName, toHP.tel, process.env.CAFE24_SMS_FROM ?? '', msg);
-        await this.smsRepo.createAsync(newEntity);
-      }
-    }
-  }
-
-  private async sendConfirmMessageAsync(userName: string, userHP: string): Promise<void> {
-    const msg = `${userName}님의 전화상담이 신청되었습니다. 빠른 연락 드리도록 하겠습니다. 감사합니다`;
-    const remainingCount = await this.smsSvc.sendSMSAsync(userHP, msg);
-    if (remainingCount) {
-      const newEntity = new SMSSendEntity('전화상담확인', userName, userHP, process.env.CAFE24_SMS_FROM ?? '', msg);
-      await this.smsRepo.createAsync(newEntity);
-    }
+    await this.smsSvc.sendMultipleSMSAsync(
+      lines.map((l) => ({ receiver: l.name, phoneNumber: l.tel } as RecieverData)),
+      `${userName}님께서 온라인상담을 신청하셨습니다.`,
+      needReserve ? new Date(reserveDate) : undefined,
+      1,
+    );
   }
 
   private async sendPushOnlineAsync(uid: string, userName: string): Promise<void> {
     await this.pusherSvc.sendCounselOnlineAsync(uid, userName);
 
     const newAlert = new AlertEntity(0, userName, uid);
-    await this.alertRepo.createAsync(newAlert);
-  }
-
-  private async sendPushTelAsync(uid: string, userName: string): Promise<void> {
-    await this.pusherSvc.sendCounselTelAsync(uid, userName);
-
-    const newAlert = new AlertEntity(1, userName, uid);
     await this.alertRepo.createAsync(newAlert);
   }
 }

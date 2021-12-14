@@ -32,9 +32,9 @@ import {
   UpdateMemberInput,
 } from '../dtosOld';
 import { toMemberDetail, toMemberPreview, toMembersPreview } from '../extensionsOld';
-import { MemberRepositoryOld, MemLoginRepositoryOld, SMSSendRepositoryOld } from '../repositoriesOld';
-import { MemberEntity, MemLoginEntity, SMSSendEntity } from '../entitiesOld';
-import { Cafe24SMSService } from '../shared/services';
+import { MemberRepositoryOld, MemLoginRepositoryOld } from '../repositoriesOld';
+import { MemberEntity, MemLoginEntity } from '../entitiesOld';
+import { SMSService } from '../services';
 
 @Controller({
   path: 'Members',
@@ -45,8 +45,7 @@ export default class MembersController {
   constructor(
     private readonly memberRepo: MemberRepositoryOld,
     private readonly memLoginRepo: MemLoginRepositoryOld,
-    private readonly smsRepo: SMSSendRepositoryOld,
-    private readonly smsSvc: Cafe24SMSService,
+    private readonly smsSvc: SMSService,
   ) {}
 
   @Get('seq/:seq')
@@ -335,18 +334,7 @@ export default class MembersController {
     }
 
     members.forEach(async (member): Promise<void> => {
-      const smsMessage = this.getFindIdMessage(member);
-      const remainingCount = await this.smsSvc.sendSMSAsync(data.hp, smsMessage);
-      if (remainingCount) {
-        const newEntity = new SMSSendEntity(
-          '아이디 찾기',
-          data.name,
-          data.hp,
-          process.env.CAFE24_SMS_FROM ?? '',
-          smsMessage,
-        );
-        await this.smsRepo.createAsync(newEntity);
-      }
+      await this.smsSvc.sendSMSAsync(data.name, data.hp, this.getFindIdMessage(member), undefined, 3);
     });
 
     return true;
@@ -372,18 +360,13 @@ export default class MembersController {
     const newPassword = member.resetPassword();
     await this.memberRepo.updateAsync(member);
 
-    const smsMessage = `[청맥병원] 회원님의 임시 비밀번호는 ${newPassword} 입니다!`;
-    const remainingCount = await this.smsSvc.sendSMSAsync(data.hp, smsMessage);
-    if (remainingCount) {
-      const newEntity = new SMSSendEntity(
-        '비밀번호 찾기',
-        data.name,
-        data.hp,
-        process.env.CAFE24_SMS_FROM ?? '',
-        smsMessage,
-      );
-      await this.smsRepo.createAsync(newEntity);
-    }
+    await this.smsSvc.sendSMSAsync(
+      data.name,
+      data.hp,
+      `[청맥병원] 회원님의 임시 비밀번호는 ${newPassword} 입니다!`,
+      undefined,
+      4,
+    );
 
     return true;
   }
