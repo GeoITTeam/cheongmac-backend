@@ -75,7 +75,7 @@ export default class VerificationsController {
       data.toHP,
       `[청맥병원] 인증코드번호는 ${generatedCode} 입니다!`,
       undefined,
-      5,
+      2,
     );
     if (remainingCount) {
       await this.createVerificationEntity(data.toHP, generatedCode);
@@ -107,7 +107,7 @@ export default class VerificationsController {
       data.toHP,
       `[청맥병원] 인증코드번호는 ${generatedCode} 입니다!`,
       undefined,
-      5,
+      3,
     );
     if (remainingCount) {
       await this.createVerificationEntity(data.toHP, generatedCode);

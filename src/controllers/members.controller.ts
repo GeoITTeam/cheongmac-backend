@@ -320,7 +320,7 @@ export default class MembersController {
     }
 
     users.forEach(async (user): Promise<void> => {
-      await this.smsSvc.sendSMSAsync(data.name, data.hp, this.getFindIdMessage(user), undefined, 3);
+      await this.smsSvc.sendSMSAsync(data.name, data.hp, this.getFindIdMessage(user), undefined, 4);
     });
 
     return true;
@@ -351,7 +351,7 @@ export default class MembersController {
       data.hp,
       `[청맥병원] 회원님의 임시 비밀번호는 ${newPassword} 입니다!`,
       undefined,
-      4,
+      5,
     );
 
     return true;

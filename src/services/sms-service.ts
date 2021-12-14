@@ -39,7 +39,7 @@ export class SMSService {
     recievers: RecieverData[],
     message: string,
     reservationDate?: Date,
-    type: 0 | 1 | 2 | 3 | 4 = 0,
+    type: 0 | 1 | 2 | 3 | 4 | 5 = 0,
   ): Promise<number> {
     let totalRemainingCount = -1;
     for await (const receiver of recievers) {
