@@ -28,11 +28,12 @@ import {
   UpdateReserveCheckStateInput,
 } from '../dtosOld';
 import { CounselEntity } from '../entities';
-import { AlertEntity, SMSSendEntity } from '../entitiesOld';
+import { AlertEntity } from '../entitiesOld';
 import { toCounselDetail, toCounselDetailWithAnswer, toCounselsPreview } from '../extensions';
 import { CounselAnswerRepository, CounselRepository, TelLineRepository } from '../repositories';
-import { AlertRepositoryOld, SMSSendRepositoryOld } from '../repositoriesOld';
-import { Cafe24SMSService, PusherService } from '../shared/services';
+import { AlertRepositoryOld } from '../repositoriesOld';
+import { RecieverData, SMSService } from '../services';
+import { PusherService } from '../shared/services';
 import { getDayType, getNeedReserve, getReserveDate } from '../utils';
 
 DayJS.extend(Timezonelugin);
@@ -49,9 +50,8 @@ export default class ReservationsController {
     private readonly counselRepo: CounselRepository,
     private readonly telRepo: TelLineRepository,
     private readonly alertRepo: AlertRepositoryOld,
-    private readonly smsRepo: SMSSendRepositoryOld,
-    private readonly smsSvc: Cafe24SMSService,
     private readonly pusherSvc: PusherService,
+    private readonly smsSvc: SMSService,
   ) {}
 
   @Get('uid/:uid')
@@ -410,24 +410,12 @@ export default class ReservationsController {
     const needReserve = getNeedReserve(currentKoreaHour, dayType);
     const reserveDate = getReserveDate(currentKoreaHour, dayType);
 
-    for await (const toHP of lines) {
-      const msg = `${userName}님께서 온라인상담을 신청하셨습니다.`;
-      const remainingCount = await this.smsSvc.sendSMSAsync(
-        toHP.phoneNumber,
-        msg,
-        needReserve ? new Date(reserveDate) : undefined,
-      );
-      if (remainingCount) {
-        const newEntity = new SMSSendEntity(
-          '온라인상담 알림',
-          userName,
-          toHP.phoneNumber,
-          process.env.CAFE24_SMS_FROM ?? '',
-          msg,
-        );
-        await this.smsRepo.createAsync(newEntity);
-      }
-    }
+    await this.smsSvc.sendMultipleSMSAsync(
+      lines.map((l) => ({ receiver: l.name, phoneNumber: l.phoneNumber } as RecieverData)),
+      `${userName}님께서 온라인상담을 신청하셨습니다.`,
+      needReserve ? new Date(reserveDate) : undefined,
+      1,
+    );
   }
 
   private async sendPushOnlineAsync(counselId: number, userName: string): Promise<void> {

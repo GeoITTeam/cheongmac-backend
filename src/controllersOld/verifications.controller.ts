@@ -10,9 +10,9 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CheckVerificationHPInput, SendVerificationHPInput } from '../dtosOld';
-import { SMSSendEntity, VerificationEntity } from '../entitiesOld';
-import { MemberRepositoryOld, SMSSendRepositoryOld, VerificationRepositoryOld } from '../repositoriesOld';
-import { Cafe24SMSService } from '../shared/services';
+import { VerificationEntity } from '../entitiesOld';
+import { MemberRepositoryOld, VerificationRepositoryOld } from '../repositoriesOld';
+import { SMSService } from '../services';
 
 @Controller({
   path: 'Verifications',
@@ -22,9 +22,8 @@ import { Cafe24SMSService } from '../shared/services';
 export default class VerificationsController {
   constructor(
     private readonly memberRepo: MemberRepositoryOld,
-    private readonly smsRepo: SMSSendRepositoryOld,
     private readonly verifyingRepo: VerificationRepositoryOld,
-    private readonly smsSvc: Cafe24SMSService,
+    private readonly smsSvc: SMSService,
   ) {}
 
   @Post('check/hp')
@@ -71,18 +70,14 @@ export default class VerificationsController {
     }
 
     const generatedCode = Math.floor(100000 + Math.random() * 900000).toString();
-    const smsMessage = `[청맥병원] 인증코드번호는 ${generatedCode} 입니다!`;
-    const remainingCount = await this.smsSvc.sendSMSAsync(data.toHP, smsMessage);
+    const remainingCount = await this.smsSvc.sendSMSAsync(
+      '',
+      data.toHP,
+      `[청맥병원] 인증코드번호는 ${generatedCode} 입니다!`,
+      undefined,
+      5,
+    );
     if (remainingCount) {
-      await this.smsRepo.createAsync(
-        new SMSSendEntity(
-          '휴대폰 번호 인증',
-          '휴대폰 번호 인증',
-          data.toHP,
-          process.env.CAFE24_SMS_FROM ?? '',
-          smsMessage,
-        ),
-      );
       await this.createVerificationEntity(data.toHP, generatedCode);
     }
 
@@ -107,18 +102,14 @@ export default class VerificationsController {
     }
 
     const generatedCode = Math.floor(100000 + Math.random() * 900000).toString();
-    const smsMessage = `[청맥병원] 인증코드번호는 ${generatedCode} 입니다!`;
-    const remainingCount = await this.smsSvc.sendSMSAsync(data.toHP, smsMessage);
+    const remainingCount = await this.smsSvc.sendSMSAsync(
+      '',
+      data.toHP,
+      `[청맥병원] 인증코드번호는 ${generatedCode} 입니다!`,
+      undefined,
+      5,
+    );
     if (remainingCount) {
-      await this.smsRepo.createAsync(
-        new SMSSendEntity(
-          '휴대폰 번호 인증',
-          '휴대폰 번호 인증',
-          data.toHP,
-          process.env.CAFE24_SMS_FROM ?? '',
-          smsMessage,
-        ),
-      );
       await this.createVerificationEntity(data.toHP, generatedCode);
     }
 

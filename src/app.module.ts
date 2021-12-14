@@ -11,6 +11,7 @@ import {
   CounselsController,
   HealthController,
   MembersController,
+  NotificationsController,
   PopupsController,
   ReservationsController,
   TelLinesController,
@@ -51,6 +52,7 @@ import {
   TelLineEntity,
   UserEntity,
 } from './entities';
+import { NotificationSMSEntity } from './entitiesLog';
 import {
   AlertEntity,
   BizTalkAlimTalkEntity,
@@ -85,6 +87,7 @@ import {
   TelLineRepository,
   UserRepository,
 } from './repositories';
+import { NotificationSMSRepository } from './repositoriesLog';
 import {
   AlertRepositoryOld,
   BizTalkAlimTalkRepositoryOld,
@@ -107,19 +110,21 @@ import {
   TelLineRepositoryOld,
   VerificationRepositoryOld,
 } from './repositoriesOld';
+import { SMSService } from './services';
 import SharedModule from './shared/shared.module';
 
-const controllers = [
+const allControllers = [
   ArtistsController,
   CounselsController,
   HealthController,
   MembersController,
+  NotificationsController,
   PopupsController,
   ReservationsController,
   TelLinesController,
   WorksController,
 ];
-const allControllers = [
+const allOldControllers = [
   AlertsControllerOld,
   AnalyticsControllerOld,
   BaseControllerOld,
@@ -154,6 +159,7 @@ const allEntities = [
   TelLineEntity,
   UserEntity,
 ];
+const allLogEntities = [NotificationSMSEntity];
 const allOldEntities = [
   AlertEntity,
   BizTalkAlimTalkEntity,
@@ -188,6 +194,7 @@ const allRepositories = [
   TelLineRepository,
   UserRepository,
 ];
+const allLogRepositories = [NotificationSMSRepository];
 const allOldRepositories = [
   AlertRepositoryOld,
   BizTalkAlimTalkRepositoryOld,
@@ -210,7 +217,7 @@ const allOldRepositories = [
   TelLineRepositoryOld,
   VerificationRepositoryOld,
 ];
-
+const allServices = [SMSService];
 const allSchedules = [TasksSchedule];
 
 @Module({
@@ -241,12 +248,19 @@ const allSchedules = [TasksSchedule];
       entities: ['dist/**/*.entityOld{.ts,.js}'],
       ssl: process.env.NODE_ENV === 'development' ? {} : false,
     }),
-    TypeOrmModule.forFeature([...allEntities], 'default'),
+    TypeOrmModule.forFeature([...allEntities, ...allLogEntities], 'default'),
     TypeOrmModule.forFeature([...allOldEntities], 'old'),
     ScheduleModule.forRoot(),
     SharedModule,
   ],
-  controllers: [AppController, ...controllers, ...allControllers],
-  providers: [AppService, ...allRepositories, ...allOldRepositories, ...allSchedules],
+  controllers: [AppController, ...allControllers, ...allOldControllers],
+  providers: [
+    AppService,
+    ...allRepositories,
+    ...allLogRepositories,
+    ...allOldRepositories,
+    ...allServices,
+    ...allSchedules,
+  ],
 })
 export class AppModule {}
