@@ -39,7 +39,7 @@ import { MemLoginEntity } from '../entitiesOld';
 import { SMSService } from '../services';
 
 @Controller({
-  path: 'Members',
+  path: 'members',
   version: '2',
 })
 @ApiTags('Members')
