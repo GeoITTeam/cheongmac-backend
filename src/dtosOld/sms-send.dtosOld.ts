@@ -5,8 +5,8 @@ export class SentAlimTalkPreviewDto {
   @ApiProperty({ type: Number })
   seq: number;
 
-  @ApiProperty({ type: String, maxLength: 255 })
-  code: '01' | '02';
+  @ApiProperty({ enum: ['01', '02', '004', '005', '07', '08', '09'] })
+  code: '01' | '02' | '004' | '005' | '07' | '08' | '09';
 
   @ApiProperty({ type: String, maxLength: 255 })
   content: string;
