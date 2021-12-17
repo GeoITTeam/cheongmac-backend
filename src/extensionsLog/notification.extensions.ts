@@ -1,5 +1,16 @@
-import { SentSMSPreviewDto } from '../dtosOld';
-import { NotificationSMSEntity } from '../entitiesLog';
+import { SentAlimTalkPreviewDto, SentSMSPreviewDto } from '../dtosOld';
+import { NotificationAlimtalkEntity, NotificationSMSEntity } from '../entitiesLog';
+
+export const toAlimTalkPreview = (entity: NotificationAlimtalkEntity): SentAlimTalkPreviewDto => ({
+  seq: entity.id,
+  code: entity.code,
+  content: entity.message,
+  to: entity.to,
+  createdAt: entity.createdAt,
+});
+
+export const toAlimTalksPreview = (entities: NotificationAlimtalkEntity[]): SentAlimTalkPreviewDto[] =>
+  entities.map((e) => toAlimTalkPreview(e));
 
 export const toSMSPreview = (entity: NotificationSMSEntity): SentSMSPreviewDto => ({
   seq: entity.id,

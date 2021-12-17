@@ -30,6 +30,10 @@ export default class BizTalkAlimTalkRepository {
     });
   }
 
+  public async findAllAsync(): Promise<BizTalkAlimTalkEntity[]> {
+    return await this.entityRepo.find();
+  }
+
   public async findByDescAsync(skip?: number, take?: number): Promise<[BizTalkAlimTalkEntity[], number]> {
     return await this.entityRepo.findAndCount({
       order: {

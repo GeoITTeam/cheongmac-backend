@@ -52,7 +52,7 @@ import {
   TelLineEntity,
   UserEntity,
 } from './entities';
-import { NotificationSMSEntity } from './entitiesLog';
+import { NotificationAlimtalkEntity, NotificationSMSEntity } from './entitiesLog';
 import {
   AlertEntity,
   BizTalkAlimTalkEntity,
@@ -87,7 +87,7 @@ import {
   TelLineRepository,
   UserRepository,
 } from './repositories';
-import { NotificationSMSRepository } from './repositoriesLog';
+import { NotificationAlimtalkRepository, NotificationSMSRepository } from './repositoriesLog';
 import {
   AlertRepositoryOld,
   BizTalkAlimTalkRepositoryOld,
@@ -110,7 +110,7 @@ import {
   TelLineRepositoryOld,
   VerificationRepositoryOld,
 } from './repositoriesOld';
-import { SMSService } from './services';
+import { BiztalkCoreService, SMSService } from './services';
 import SharedModule from './shared/shared.module';
 
 const allControllers = [
@@ -159,7 +159,7 @@ const allEntities = [
   TelLineEntity,
   UserEntity,
 ];
-const allLogEntities = [NotificationSMSEntity];
+const allLogEntities = [NotificationAlimtalkEntity, NotificationSMSEntity];
 const allOldEntities = [
   AlertEntity,
   BizTalkAlimTalkEntity,
@@ -194,7 +194,7 @@ const allRepositories = [
   TelLineRepository,
   UserRepository,
 ];
-const allLogRepositories = [NotificationSMSRepository];
+const allLogRepositories = [NotificationAlimtalkRepository, NotificationSMSRepository];
 const allOldRepositories = [
   AlertRepositoryOld,
   BizTalkAlimTalkRepositoryOld,
@@ -217,7 +217,7 @@ const allOldRepositories = [
   TelLineRepositoryOld,
   VerificationRepositoryOld,
 ];
-const allServices = [SMSService];
+const allServices = [BiztalkCoreService, SMSService];
 const allSchedules = [TasksSchedule];
 
 @Module({

@@ -1,14 +1,38 @@
+import DayJS from 'dayjs';
 import { Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { BoardDetailDto, WithPrevNext } from '../dtosOld';
+import { NotificationAlimtalkEntity } from '../entitiesLog';
 import { toBoardDetail } from '../extensionsOld';
-import { BoardRepositoryOld } from '../repositoriesOld';
+import { NotificationAlimtalkRepository } from '../repositoriesLog';
+import { BoardRepositoryOld, BizTalkAlimTalkRepositoryOld } from '../repositoriesOld';
 import { IPLoopUpService, MelissaRecord, NaverGeoResultType } from '../shared/services';
 
+const getType = (t: string): 0 | 1 | 2 | 3 | 4 | 5 => {
+  if (t.includes('온라인')) {
+    return 1;
+  }
+  if (t.includes('휴대폰')) {
+    return 3;
+  }
+  if (t.includes('아이디')) {
+    return 4;
+  }
+  if (t.includes('비밀번호')) {
+    return 5;
+  }
+
+  return 0;
+};
 @Controller('Test/geo')
 @ApiTags('Test/geo')
 export default class TestController {
-  constructor(private readonly lookUpSvc: IPLoopUpService, private readonly boardRepo: BoardRepositoryOld) {}
+  constructor(
+    private readonly alimRepo: NotificationAlimtalkRepository,
+    private readonly alimOldRepo: BizTalkAlimTalkRepositoryOld,
+    private readonly lookUpSvc: IPLoopUpService,
+    private readonly boardRepo: BoardRepositoryOld,
+  ) {}
 
   @Get('lookup/ip/:ip')
   @ApiOperation({ summary: 'IP Lookup 테스트' })
