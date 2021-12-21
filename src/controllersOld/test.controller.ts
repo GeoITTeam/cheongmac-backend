@@ -2,37 +2,66 @@ import DayJS from 'dayjs';
 import { Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { BoardDetailDto, WithPrevNext } from '../dtosOld';
-import { NotificationAlimtalkEntity } from '../entitiesLog';
+import { EntranceEntity, EntrancePowerEntity } from '../entitiesLog';
 import { toBoardDetail } from '../extensionsOld';
-import { NotificationAlimtalkRepository } from '../repositoriesLog';
-import { BoardRepositoryOld, BizTalkAlimTalkRepositoryOld } from '../repositoriesOld';
+import { EntrancePowerRepository, EntranceRepository, NotificationAlimtalkRepository } from '../repositoriesLog';
+import { BoardRepositoryOld, LogEntrancePowerRepositoryOld, LogEntranceRepositoryOld } from '../repositoriesOld';
 import { IPLoopUpService, MelissaRecord, NaverGeoResultType } from '../shared/services';
 
-const getType = (t: string): 0 | 1 | 2 | 3 | 4 | 5 => {
-  if (t.includes('온라인')) {
-    return 1;
-  }
-  if (t.includes('휴대폰')) {
-    return 3;
-  }
-  if (t.includes('아이디')) {
-    return 4;
-  }
-  if (t.includes('비밀번호')) {
-    return 5;
-  }
-
-  return 0;
-};
 @Controller('Test/geo')
 @ApiTags('Test/geo')
 export default class TestController {
   constructor(
-    private readonly alimRepo: NotificationAlimtalkRepository,
-    private readonly alimOldRepo: BizTalkAlimTalkRepositoryOld,
+    private readonly entranceRepo: EntranceRepository,
+    private readonly entranceRepoOld: LogEntranceRepositoryOld,
+    private readonly entrancePowerRepo: EntrancePowerRepository,
+    private readonly entrancePowerRepoOld: LogEntrancePowerRepositoryOld,
     private readonly lookUpSvc: IPLoopUpService,
     private readonly boardRepo: BoardRepositoryOld,
   ) {}
+
+  @Get('migrations/entrance')
+  @ApiOperation({ summary: 'N/A' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async migrationEntranceAsync(): Promise<string> {
+    const olds = await this.entranceRepoOld.findAllAsync();
+    for await (const old of olds) {
+      const newEntity = new EntranceEntity(
+        old.userIp,
+        old.city,
+        old.dong,
+        old.latitude,
+        old.longitude,
+        old.provider === '' && old.connectionType !== '' ? old.connectionType : old.provider,
+        old.platform,
+      );
+      await this.entranceRepo.createAsync(newEntity);
+    }
+
+    return 'Done';
+  }
+
+  @Get('migrations/power')
+  @ApiOperation({ summary: 'N/A' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async migrationPowerAsync(): Promise<string> {
+    const olds = await this.entrancePowerRepoOld.findAllAsync();
+    for await (const old of olds) {
+      const newEntity = new EntrancePowerEntity(
+        old.userIp,
+        old.keyword,
+        old.city,
+        old.dong,
+        old.latitude,
+        old.longitude,
+        old.provider === '' && old.connectionType !== '' ? old.connectionType : old.provider,
+        old.platform,
+      );
+      await this.entrancePowerRepo.createAsync(newEntity);
+    }
+
+    return 'Done';
+  }
 
   @Get('lookup/ip/:ip')
   @ApiOperation({ summary: 'IP Lookup 테스트' })

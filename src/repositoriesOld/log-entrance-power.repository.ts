@@ -13,4 +13,8 @@ export default class LogEntrancePowerRepository {
   public async createAsync(entity: LogEntrancePowerEntity): Promise<LogEntrancePowerEntity> {
     return await this.entityRepo.save(entity);
   }
+
+  public async findAllAsync(): Promise<LogEntrancePowerEntity[]> {
+    return await this.entityRepo.find();
+  }
 }

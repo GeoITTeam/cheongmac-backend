@@ -1,0 +1,37 @@
+import { Column, Entity } from 'typeorm';
+import BaseEntity from '../entities/base.entity';
+
+@Entity('entrances', { database: 'logs_dbo' })
+export class EntranceEntity extends BaseEntity {
+  @Column({ name: 'user_ip', type: 'varchar', length: 255 })
+  userIp: string;
+
+  @Column({ type: 'varchar', length: 255, default: '' })
+  city: string;
+
+  @Column({ type: 'varchar', length: 255, default: '' })
+  dong: string;
+
+  @Column({ type: 'varchar', length: 255, default: '' })
+  latitude: string;
+
+  @Column({ type: 'varchar', length: 255, default: '' })
+  longitude: string;
+
+  @Column({ type: 'varchar', length: 255, default: '' })
+  provider: string;
+
+  @Column({ type: 'varchar', length: 255, default: '' })
+  platform: string;
+
+  constructor(userIp: string, city = '', dong = '', latitude = '', longitude = '', provider = '', platform = '') {
+    super();
+    this.userIp = userIp;
+    this.city = city;
+    this.dong = dong;
+    this.latitude = latitude;
+    this.longitude = longitude;
+    this.provider = provider;
+    this.platform = platform;
+  }
+}
