@@ -1,8 +1,7 @@
-import Dayjs from 'dayjs';
 import { Column, Entity } from 'typeorm';
 import BaseEntity from '../entities/base.entity';
 
-export const getNameByCode = (code: '01' | '02' | '004' | '005' | '07' | '08' | '09'): string => {
+export const getNameByCode = (code: '01' | '02' | '004' | '005' | '07' | '08' | '09' | '10'): string => {
   if (code === '02') {
     return '예약안내';
   }
@@ -21,6 +20,9 @@ export const getNameByCode = (code: '01' | '02' | '004' | '005' | '07' | '08' | 
   if (code === '09') {
     return '부산맘 카페 회원';
   }
+  if (code === '10') {
+    return '아이러브부산맘';
+  }
 
   return '예약';
 };
@@ -35,9 +37,10 @@ export class NotificationAlimtalkEntity extends BaseEntity {
    * 07: 부경맘 관계 확인
    * 08: 부경맘 관계
    * 09: 부산맘 카페 회원
+   * 10: 아이러브부산맘
    */
   @Column({ type: 'varchar', length: 255 })
-  code: '01' | '02' | '004' | '005' | '07' | '08' | '09';
+  code: '01' | '02' | '004' | '005' | '07' | '08' | '09' | '10';
 
   @Column({ type: 'varchar', length: 255 })
   to: string;
@@ -45,15 +48,10 @@ export class NotificationAlimtalkEntity extends BaseEntity {
   @Column({ type: 'longtext' })
   message: string;
 
-  constructor(code: '01' | '02' | '004' | '005' | '07' | '08' | '09', to: string, message: string, signdate?: number) {
+  constructor(code: '01' | '02' | '004' | '005' | '07' | '08' | '09' | '10', to: string, message: string) {
     super();
     this.code = code;
     this.to = to;
     this.message = message;
-
-    if (signdate) {
-      this.createdAt = Dayjs.unix(signdate).toDate();
-      this.updatedAt = Dayjs.unix(signdate).toDate();
-    }
   }
 }

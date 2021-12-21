@@ -23,6 +23,7 @@ import {
   SendAlimTalk07Input,
   SendAlimTalk08Input,
   SendAlimTalk09Input,
+  SendAlimTalk10Input,
   SentAlimTalkPreviewDto,
   SendSMSInput,
   SendMultipleSMSInput,
@@ -213,6 +214,25 @@ export default class NotificationsController {
       .replace('#{관계}', data.relation);
 
     return await this.bizSvc.sendAlimtalkAsync('09', data.to, message);
+  }
+
+  @Post('alimTalk/10')
+  @ApiOperation({ summary: '비즈톡 카카오톡 [아이러브부산맘] 알림톡 보내기' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async sendAlimTalk10Async(@Body() data: SendAlimTalk10Input): Promise<any> {
+    if (!data) {
+      throw new BadRequestException(
+        'NotificationsController.sendAlimTalkAsync: 알림톡 전송 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const templateStr = fs.readFileSync('client/biz_template10.txt', { encoding: 'utf-8' });
+    const message = templateStr
+      .replace('#{환자성함}', data.patientName)
+      .replace('#{질환명}', data.treatment)
+      .replace('#{관계}', data.relation);
+
+    return await this.bizSvc.sendAlimtalkAsync('10', data.to, message);
   }
 
   @Post('sms')

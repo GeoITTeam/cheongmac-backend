@@ -8,7 +8,7 @@ export class BiztalkCoreService {
   constructor(private readonly alimRepo: NotificationAlimtalkRepository, private readonly bizSvc: BiztalkService) {}
 
   async sendAlimtalkAsync(
-    code: '01' | '02' | '004' | '005' | '07' | '08' | '09',
+    code: '01' | '02' | '004' | '005' | '07' | '08' | '09' | '10',
     to: string,
     message: string,
   ): Promise<string> {

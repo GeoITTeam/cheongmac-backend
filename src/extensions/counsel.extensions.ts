@@ -17,7 +17,8 @@ export const toCounselDetail = (entity: CounselEntity): ReserveDetailDto => ({
   userTel: entity.userPhoneNumber,
   hits: entity.hits,
   isPublic: entity.passwordHash === '',
-  updatedAt: entity.updatedAt,
+  // TODO: DTO 변수이름을 createdAt 으로 변경
+  updatedAt: entity.createdAt,
 });
 
 export const toCounselDetailWithAnswer = (entity: CounselEntity): ReserveDetailWithCounselDto => ({
@@ -29,7 +30,8 @@ export const toCounselDetailWithAnswer = (entity: CounselEntity): ReserveDetailW
   userTel: entity.userPhoneNumber,
   hits: entity.hits,
   isPublic: entity.passwordHash === '',
-  updatedAt: entity.updatedAt,
+  // TODO: DTO 변수이름을 createdAt 으로 변경
+  updatedAt: entity.createdAt,
   hasCounsel: entity.hasAnswer === 1,
   counsel: entity.answers.length > 0 ? toAnswerPreview(entity.answers[0]) : undefined,
 });
@@ -43,7 +45,8 @@ export const toCounselPreview = (entity: CounselEntity): ReservePreviewDto => ({
   hits: entity.hits,
   isPublic: entity.passwordHash === '',
   hasComments: entity.hasAnswer === 1,
-  updatedAt: entity.updatedAt,
+  // TODO: DTO 변수이름을 createdAt 으로 변경
+  updatedAt: entity.createdAt,
 });
 
 export const toCounselsPreview = (entities: CounselEntity[]): ReservePreviewDto[] =>
