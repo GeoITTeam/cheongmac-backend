@@ -5,8 +5,8 @@ export class SentAlimTalkPreviewDto {
   @ApiProperty({ type: Number })
   seq: number;
 
-  @ApiProperty({ enum: ['01', '02', '004', '005', '07', '08', '09'] })
-  code: '01' | '02' | '004' | '005' | '07' | '08' | '09';
+  @ApiProperty({ enum: ['01', '02', '004', '005', '07', '08', '09', '10'] })
+  code: '01' | '02' | '004' | '005' | '07' | '08' | '09' | '10';
 
   @ApiProperty({ type: String, maxLength: 255 })
   content: string;
@@ -126,6 +126,21 @@ export class SendAlimTalk08Input {
 }
 
 export class SendAlimTalk09Input {
+  @ApiProperty({ type: String })
+  @IsPhoneNumber('KR')
+  to: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  patientName: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  treatment: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  relation: string;
+}
+
+export class SendAlimTalk10Input {
   @ApiProperty({ type: String })
   @IsPhoneNumber('KR')
   to: string;

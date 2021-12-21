@@ -39,7 +39,7 @@ export default class BiztalkService {
     token: string,
     to: string,
     message: string,
-    tmpltCode: '01' | '02' | '004' | '005' | '07' | '08' | '09',
+    tmpltCode: '01' | '02' | '004' | '005' | '07' | '08' | '09' | '10',
   ): Promise<BizAlimTalkResponse> {
     if (!process.env.BIZTALK_SEND_KEY) {
       throw new NotFoundException('BiztalkService.sendKaKaoAlimTalk: Biztalk Send Key not found');
