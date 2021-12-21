@@ -9,6 +9,7 @@ export const toWorkDetail = (entity: ArtistWorkEntity): WorkDetailDto => ({
   info: entity.info,
   location: entity.location,
   imageUrl: `${entity.imageDomain}${entity.imageFilename}`,
+  isComingSoon: entity.isComingSoon === 1,
   artist: entity.artist ? toArtistDetail(entity.artist) : undefined,
 });
 
@@ -19,6 +20,7 @@ export const toWorkPreview = (entity: ArtistWorkEntity): WorkPreviewDto => ({
   info: entity.info,
   location: entity.location,
   imageUrl: `${entity.imageDomain}${entity.imageFilename}`,
+  isComingSoon: entity.isComingSoon === 1,
   artist: entity.artist ? toArtistDetail(entity.artist) : undefined,
 });
 
@@ -29,6 +31,7 @@ export const toWorkPreviewWithArtist = (entityWo: ArtistWorkEntity, entityAr: Ar
   info: entityWo.info,
   location: entityWo.location,
   imageUrl: `${entityWo.imageDomain}${entityWo.imageFilename}`,
+  isComingSoon: entityWo.isComingSoon === 1,
   artist: toArtistDetail(entityAr),
 });
 
