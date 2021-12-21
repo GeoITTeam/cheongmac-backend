@@ -1,37 +1,36 @@
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
-import { ApiProperty } from '@nestjs/swagger';
 import { getDirectoryFromURL, getFileNameFromURL } from '@/utils';
 import BaseEntity from './base.entity';
 import { ArtistEntity } from './artist.entity';
 
 @Entity('artists_works')
 export class ArtistWorkEntity extends BaseEntity {
-  @ApiProperty({ type: Number })
   @Column({ name: 'artist_id', type: 'int' })
   artistId: number;
 
-  @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255 })
   name: string;
 
-  @ApiProperty({ type: String })
   @Column({ type: 'longtext' })
   description: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
   @Column({ type: 'varchar', length: 255 })
   info: string;
 
   @Column({ type: 'varchar', length: 255 })
   location: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'image_domain', type: 'varchar', length: 255 })
   imageDomain: string;
 
-  @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'image_filename', type: 'varchar', length: 255 })
   imageFilename: string;
+
+  @Column({ name: 'is_main', type: 'tinyint' })
+  isMain: 0 | 1;
+
+  @Column({ name: 'is_coming_soon', type: 'tinyint' })
+  isComingSoon: 0 | 1;
 
   @ManyToOne('artists', 'works')
   @JoinColumn({ name: 'artist_id' })
@@ -46,6 +45,14 @@ export class ArtistWorkEntity extends BaseEntity {
     this.location = location;
 
     this.updateImageUrl(imageUrl);
+  }
+
+  setComingSoon(isComingSoon: boolean): void {
+    this.isComingSoon = isComingSoon ? 1 : 0;
+  }
+
+  setMain(isMain: boolean): void {
+    this.isMain = isMain ? 1 : 0;
   }
 
   updateInfo(description: string, info: string, location: string, imageUrl: string): void {
