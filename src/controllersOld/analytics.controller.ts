@@ -1,10 +1,10 @@
 import { BadRequestException, Body, Controller, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateLogEntranceInput, CreateLogEntrancePowerLinkInput, CreateLogRecommendationInput } from '../dtosOld';
-import { EntrancePowerEntity } from '../entitiesLog';
-import { LogEntranceEntity, LogRecommendationEntity } from '../entitiesOld';
-import { EntrancePowerRepository } from '../repositoriesLog';
-import { LogEntranceRepositoryOld, LogRecommendationRepositoryOld } from '../repositoriesOld';
+import { EntranceEntity, EntrancePowerEntity } from '../entitiesLog';
+import { LogRecommendationEntity } from '../entitiesOld';
+import { EntranceRepository, EntrancePowerRepository } from '../repositoriesLog';
+import { LogRecommendationRepositoryOld } from '../repositoriesOld';
 import { IPLoopUpService } from '../shared/services';
 
 @Controller({
@@ -15,7 +15,7 @@ import { IPLoopUpService } from '../shared/services';
 export default class AnalyticsController {
   constructor(
     private readonly lookUpSvc: IPLoopUpService,
-    private readonly entranceRepo: LogEntranceRepositoryOld,
+    private readonly entranceRepo: EntranceRepository,
     private readonly entrancePoRepo: EntrancePowerRepository,
     private readonly recomRepo: LogRecommendationRepositoryOld,
   ) {}
@@ -30,13 +30,12 @@ export default class AnalyticsController {
       );
     }
     const lookUp = await this.lookUpSvc.getLoopUpInfoAsync(data.userIp);
-    const newEntity = new LogEntranceEntity(
+    const newEntity = new EntranceEntity(
       data.userIp,
       lookUp?.geoLocation.r1,
       `${lookUp?.geoLocation.r2} ${lookUp?.geoLocation.r3}`,
       lookUp?.geoLocation.lat.toString(),
       lookUp?.geoLocation.long.toString(),
-      '',
       lookUp?.geoLocation.net,
       data.platform,
     );
