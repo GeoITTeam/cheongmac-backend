@@ -1,11 +1,20 @@
-import DayJS from 'dayjs';
 import { Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { BoardDetailDto, WithPrevNext } from '../dtosOld';
-import { EntranceEntity, EntrancePowerEntity } from '../entitiesLog';
+import { EntranceEntity, EntrancePowerEntity, RecommendationAnswerEntity } from '../entitiesLog';
 import { toBoardDetail } from '../extensionsOld';
-import { EntrancePowerRepository, EntranceRepository, NotificationAlimtalkRepository } from '../repositoriesLog';
-import { BoardRepositoryOld, LogEntrancePowerRepositoryOld, LogEntranceRepositoryOld } from '../repositoriesOld';
+import {
+  EntrancePowerRepository,
+  EntranceRepository,
+  NotificationAlimtalkRepository,
+  RecommendationAnswerRepository,
+} from '../repositoriesLog';
+import {
+  BoardRepositoryOld,
+  LogEntrancePowerRepositoryOld,
+  LogEntranceRepositoryOld,
+  LogRecommendationRepositoryOld,
+} from '../repositoriesOld';
 import { IPLoopUpService, MelissaRecord, NaverGeoResultType } from '../shared/services';
 
 @Controller('Test/geo')
@@ -16,9 +25,56 @@ export default class TestController {
     private readonly entranceRepoOld: LogEntranceRepositoryOld,
     private readonly entrancePowerRepo: EntrancePowerRepository,
     private readonly entrancePowerRepoOld: LogEntrancePowerRepositoryOld,
+    private readonly recommRepo: RecommendationAnswerRepository,
+    private readonly recommRepoOld: LogRecommendationRepositoryOld,
     private readonly lookUpSvc: IPLoopUpService,
     private readonly boardRepo: BoardRepositoryOld,
   ) {}
+
+  /*
+  @Get('migrations/power')
+  @ApiOperation({ summary: 'N/A' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async migrationPowerAsync(): Promise<string> {
+    const olds = await this.entrancePowerRepoOld.findAllAsync();
+    for await (const old of olds) {
+      const newEntity = new EntrancePowerEntity(
+        old.userIp,
+        old.keyword,
+        old.city,
+        old.dong,
+        old.latitude,
+        old.longitude,
+        old.provider === '' && old.connectionType !== '' ? old.connectionType : old.provider,
+        old.platform,
+        DayJS.unix(old.signdate).toDate(),
+      );
+      await this.entrancePowerRepo.createAsync(newEntity);
+    }
+
+    return 'Done';
+  }
+
+  @Get('migrations/recomm')
+  @ApiOperation({ summary: 'N/A' })
+  @ApiResponse({ status: HttpStatus.OK })
+  async migrationPowerAsync(): Promise<string> {
+    const olds = await this.recommRepoOld.findAllAsync();
+    for await (const old of olds) {
+      const newEntity = new RecommendationAnswerEntity(
+        // @ts-ignore
+        old.answer1,
+        old.answer2,
+        old.answer3,
+        old.answer4,
+        old.answer5,
+        DayJS.unix(old.signdate).toDate(),
+      );
+      await this.recommRepo.createAsync(newEntity);
+    }
+
+    return 'Done';
+  }
 
   @Get('migrations/entrance')
   @ApiOperation({ summary: 'N/A' })
@@ -40,28 +96,7 @@ export default class TestController {
 
     return 'Done';
   }
-
-  @Get('migrations/power')
-  @ApiOperation({ summary: 'N/A' })
-  @ApiResponse({ status: HttpStatus.OK })
-  async migrationPowerAsync(): Promise<string> {
-    const olds = await this.entrancePowerRepoOld.findAllAsync();
-    for await (const old of olds) {
-      const newEntity = new EntrancePowerEntity(
-        old.userIp,
-        old.keyword,
-        old.city,
-        old.dong,
-        old.latitude,
-        old.longitude,
-        old.provider === '' && old.connectionType !== '' ? old.connectionType : old.provider,
-        old.platform,
-      );
-      await this.entrancePowerRepo.createAsync(newEntity);
-    }
-
-    return 'Done';
-  }
+  */
 
   @Get('lookup/ip/:ip')
   @ApiOperation({ summary: 'IP Lookup 테스트' })

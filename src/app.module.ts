@@ -52,7 +52,13 @@ import {
   TelLineEntity,
   UserEntity,
 } from './entities';
-import { EntranceEntity, EntrancePowerEntity, NotificationAlimtalkEntity, NotificationSMSEntity } from './entitiesLog';
+import {
+  EntranceEntity,
+  EntrancePowerEntity,
+  NotificationAlimtalkEntity,
+  NotificationSMSEntity,
+  RecommendationAnswerEntity,
+} from './entitiesLog';
 import {
   AlertEntity,
   BizTalkAlimTalkEntity,
@@ -92,6 +98,7 @@ import {
   EntrancePowerRepository,
   NotificationAlimtalkRepository,
   NotificationSMSRepository,
+  RecommendationAnswerRepository,
 } from './repositoriesLog';
 import {
   AlertRepositoryOld,
@@ -164,7 +171,13 @@ const allEntities = [
   TelLineEntity,
   UserEntity,
 ];
-const allLogEntities = [EntranceEntity, EntrancePowerEntity, NotificationAlimtalkEntity, NotificationSMSEntity];
+const allLogEntities = [
+  EntranceEntity,
+  EntrancePowerEntity,
+  NotificationAlimtalkEntity,
+  NotificationSMSEntity,
+  RecommendationAnswerEntity,
+];
 const allOldEntities = [
   AlertEntity,
   BizTalkAlimTalkEntity,
@@ -204,6 +217,7 @@ const allLogRepositories = [
   EntrancePowerRepository,
   NotificationAlimtalkRepository,
   NotificationSMSRepository,
+  RecommendationAnswerRepository,
 ];
 const allOldRepositories = [
   AlertRepositoryOld,

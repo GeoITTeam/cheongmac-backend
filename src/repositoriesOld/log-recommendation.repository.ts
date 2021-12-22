@@ -13,4 +13,8 @@ export default class LogRecommendationRepository {
   public async createAsync(entity: LogRecommendationEntity): Promise<LogRecommendationEntity> {
     return await this.entityRepo.save(entity);
   }
+
+  public async findAllAsync(): Promise<LogRecommendationEntity[]> {
+    return await this.entityRepo.find();
+  }
 }
