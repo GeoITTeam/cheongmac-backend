@@ -21,17 +21,17 @@ export class CreateLogEntrancePowerLinkInput {
 
 export class CreateLogRecommendationInput {
   @ApiProperty({ type: Number })
-  answer1: number;
+  answer1: 1 | 2;
 
   @ApiProperty({ type: Number })
-  answer2: number;
+  answer2: 1 | 2 | 3 | 4;
 
   @ApiProperty({ type: Number })
-  answer3: number;
+  answer3: 1 | 2 | 3 | 4;
 
   @ApiProperty({ type: Number })
-  answer4: number;
+  answer4: 1 | 2;
 
   @ApiProperty({ type: Number })
-  answer5: number;
+  answer5: 1 | 2 | 3 | 4;
 }

@@ -1,10 +1,8 @@
 import { BadRequestException, Body, Controller, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateLogEntranceInput, CreateLogEntrancePowerLinkInput, CreateLogRecommendationInput } from '../dtosOld';
-import { EntranceEntity, EntrancePowerEntity } from '../entitiesLog';
-import { LogRecommendationEntity } from '../entitiesOld';
-import { EntranceRepository, EntrancePowerRepository } from '../repositoriesLog';
-import { LogRecommendationRepositoryOld } from '../repositoriesOld';
+import { EntranceEntity, EntrancePowerEntity, RecommendationAnswerEntity } from '../entitiesLog';
+import { EntranceRepository, EntrancePowerRepository, RecommendationAnswerRepository } from '../repositoriesLog';
 import { IPLoopUpService } from '../shared/services';
 
 @Controller({
@@ -17,7 +15,7 @@ export default class AnalyticsController {
     private readonly lookUpSvc: IPLoopUpService,
     private readonly entranceRepo: EntranceRepository,
     private readonly entrancePoRepo: EntrancePowerRepository,
-    private readonly recomRepo: LogRecommendationRepositoryOld,
+    private readonly recomRepo: RecommendationAnswerRepository,
   ) {}
 
   @Post('entrance')
@@ -81,7 +79,13 @@ export default class AnalyticsController {
       );
     }
 
-    const newEntity = new LogRecommendationEntity(data.answer1, data.answer2, data.answer3, data.answer4, data.answer5);
+    const newEntity = new RecommendationAnswerEntity(
+      data.answer1,
+      data.answer2,
+      data.answer3,
+      data.answer4,
+      data.answer5,
+    );
 
     await this.recomRepo.createAsync(newEntity);
 
