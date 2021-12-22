@@ -27,7 +27,6 @@ import {
   CompaniesControllerOld,
   CounselsControllerOld,
   DraftsControllerOld,
-  MembersControllerOld,
   NotificationsControllerOld,
   PopupsControllerOld,
   ReservationsControllerOld,
@@ -54,6 +53,7 @@ import {
   UserEntity,
 } from './entities';
 import {
+  AuthHistoryEntity,
   EntranceEntity,
   EntrancePowerEntity,
   NotificationAlimtalkEntity,
@@ -95,6 +95,7 @@ import {
   UserRepository,
 } from './repositories';
 import {
+  AuthHistoryRepository,
   EntranceRepository,
   EntrancePowerRepository,
   NotificationAlimtalkRepository,
@@ -147,7 +148,6 @@ const allOldControllers = [
   CompaniesControllerOld,
   CounselsControllerOld,
   DraftsControllerOld,
-  MembersControllerOld,
   NotificationsControllerOld,
   PopupsControllerOld,
   ReservationsControllerOld,
@@ -174,6 +174,7 @@ const allEntities = [
   UserEntity,
 ];
 const allLogEntities = [
+  AuthHistoryEntity,
   EntranceEntity,
   EntrancePowerEntity,
   NotificationAlimtalkEntity,
@@ -215,6 +216,7 @@ const allRepositories = [
   UserRepository,
 ];
 const allLogRepositories = [
+  AuthHistoryRepository,
   EntranceRepository,
   EntrancePowerRepository,
   NotificationAlimtalkRepository,

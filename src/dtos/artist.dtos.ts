@@ -67,9 +67,6 @@ export class ArtistWorkPreviewDto {
 
   @ApiProperty({ type: String, maxLength: 255 })
   imageUrl: string;
-
-  @ApiProperty({ type: ArtistDetailDto, nullable: true })
-  artist?: ArtistDetailDto;
 }
 
 export class ArtistWithMainDto {

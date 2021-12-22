@@ -35,7 +35,6 @@ const toArtistWorkPreview = (entity: ArtistWorkEntity): ArtistWorkPreviewDto => 
   info: entity.info,
   location: entity.location,
   imageUrl: `${entity.imageDomain}${entity.imageFilename}`,
-  artist: entity.artist ? toArtistDetail(entity.artist) : undefined,
 });
 
 const toArtistWorksPreview = (entities: ArtistWorkEntity[]): ArtistWorkPreviewDto[] =>

@@ -36,7 +36,6 @@ export class EntrancePowerEntity extends BaseEntity {
     longitude = '',
     provider = '',
     platform = '',
-    signdate?: Date,
   ) {
     super();
     this.userIp = userIp;
@@ -47,10 +46,5 @@ export class EntrancePowerEntity extends BaseEntity {
     this.longitude = longitude;
     this.provider = provider;
     this.platform = platform;
-
-    if (signdate) {
-      this.createdAt = signdate;
-      this.updatedAt = signdate;
-    }
   }
 }
