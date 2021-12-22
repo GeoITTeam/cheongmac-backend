@@ -32,10 +32,10 @@ import {
   UpdateMemberInput,
 } from '../dtosOld';
 import { UserEntity } from '../entities';
+import { AuthHistoryEntity } from '../entitiesLog';
 import { toUserDetail, toUserPreview, toUsersPreview } from '../extensions';
 import { UserRepository } from '../repositories';
-import { MemLoginRepositoryOld } from '../repositoriesOld';
-import { MemLoginEntity } from '../entitiesOld';
+import { AuthHistoryRepository } from '../repositoriesLog';
 import { SMSService } from '../services';
 
 @Controller({
@@ -46,7 +46,7 @@ import { SMSService } from '../services';
 export default class MembersController {
   constructor(
     private readonly userRepo: UserRepository,
-    private readonly memLoginRepo: MemLoginRepositoryOld,
+    private readonly authHistoryRepo: AuthHistoryRepository,
     private readonly smsSvc: SMSService,
   ) {}
 
@@ -250,8 +250,8 @@ export default class MembersController {
       throw new UnauthorizedException('MembersController.signInAsync: 비밀번호가 올바르지 않습니다.');
     }
 
-    const newHistory = new MemLoginEntity(user.username, true, data.userIp);
-    await this.memLoginRepo.createAsync(newHistory);
+    const newHistory = new AuthHistoryEntity(user.username, true);
+    await this.authHistoryRepo.createAsync(newHistory);
 
     return toUserDetail(user);
   }
@@ -269,8 +269,8 @@ export default class MembersController {
       return false;
     }
 
-    const newHistory = new MemLoginEntity(user.username, false, data.userIp);
-    await this.memLoginRepo.createAsync(newHistory);
+    const newHistory = new AuthHistoryEntity(user.username, false);
+    await this.authHistoryRepo.createAsync(newHistory);
 
     return true;
   }

@@ -6,7 +6,6 @@ export { default as CategoriesControllerOld } from './categories.controller';
 export { default as CompaniesControllerOld } from './companies.controller';
 export { default as CounselsControllerOld } from './counsels.controller';
 export { default as DraftsControllerOld } from './drafts.controller';
-export { default as MembersControllerOld } from './members.controller';
 export { default as NotificationsControllerOld } from './notifications.controller';
 export { default as PopupsControllerOld } from './popups.controller';
 export { default as ReservationsControllerOld } from './reservations.controller';
