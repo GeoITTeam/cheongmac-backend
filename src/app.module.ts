@@ -7,6 +7,7 @@ import { TasksSchedule } from './infrastructure/schedules';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import {
+  AnalyticsController,
   ArtistsController,
   CounselsController,
   HealthController,
@@ -126,6 +127,7 @@ import { BiztalkCoreService, SMSService } from './services';
 import SharedModule from './shared/shared.module';
 
 const allControllers = [
+  AnalyticsController,
   ArtistsController,
   CounselsController,
   HealthController,
