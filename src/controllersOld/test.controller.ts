@@ -1,15 +1,18 @@
+import DayJS from 'dayjs';
 import { Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { BoardDetailDto, WithPrevNext } from '../dtosOld';
-import { EntranceEntity, EntrancePowerEntity, RecommendationAnswerEntity } from '../entitiesLog';
+import { AuthHistoryEntity, EntranceEntity, EntrancePowerEntity, RecommendationAnswerEntity } from '../entitiesLog';
 import { toBoardDetail } from '../extensionsOld';
 import {
+  AuthHistoryRepository,
   EntrancePowerRepository,
   EntranceRepository,
   NotificationAlimtalkRepository,
   RecommendationAnswerRepository,
 } from '../repositoriesLog';
 import {
+  MemLoginRepositoryOld,
   BoardRepositoryOld,
   LogEntrancePowerRepositoryOld,
   LogEntranceRepositoryOld,
@@ -21,12 +24,14 @@ import { IPLoopUpService, MelissaRecord, NaverGeoResultType } from '../shared/se
 @ApiTags('Test/geo')
 export default class TestController {
   constructor(
+    private readonly authHistoryRepo: AuthHistoryRepository,
     private readonly entranceRepo: EntranceRepository,
     private readonly entranceRepoOld: LogEntranceRepositoryOld,
     private readonly entrancePowerRepo: EntrancePowerRepository,
     private readonly entrancePowerRepoOld: LogEntrancePowerRepositoryOld,
     private readonly recommRepo: RecommendationAnswerRepository,
     private readonly recommRepoOld: LogRecommendationRepositoryOld,
+    private readonly memLoginOld: MemLoginRepositoryOld,
     private readonly lookUpSvc: IPLoopUpService,
     private readonly boardRepo: BoardRepositoryOld,
   ) {}

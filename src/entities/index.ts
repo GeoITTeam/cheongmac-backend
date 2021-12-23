@@ -12,3 +12,4 @@ export * from './story-draft.entity';
 export * from './story.entity';
 export * from './tel-line.entity';
 export * from './user.entity';
+export * from './verification-phone.entity';
