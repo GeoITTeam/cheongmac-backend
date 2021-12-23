@@ -16,6 +16,7 @@ import {
   PopupsController,
   ReservationsController,
   TelLinesController,
+  VerificationsController,
   WorksController,
 } from './controllers';
 import {
@@ -51,6 +52,7 @@ import {
   StoryEntity,
   TelLineEntity,
   UserEntity,
+  VerificationPhoneEntity,
 } from './entities';
 import {
   AuthHistoryEntity,
@@ -93,6 +95,7 @@ import {
   StoryRepository,
   TelLineRepository,
   UserRepository,
+  VerificationPhoneRepository,
 } from './repositories';
 import {
   AuthHistoryRepository,
@@ -137,6 +140,7 @@ const allControllers = [
   PopupsController,
   ReservationsController,
   TelLinesController,
+  VerificationsController,
   WorksController,
 ];
 const allOldControllers = [
@@ -172,6 +176,7 @@ const allEntities = [
   StoryEntity,
   TelLineEntity,
   UserEntity,
+  VerificationPhoneEntity,
 ];
 const allLogEntities = [
   AuthHistoryEntity,
@@ -214,6 +219,7 @@ const allRepositories = [
   StoryRepository,
   TelLineRepository,
   UserRepository,
+  VerificationPhoneRepository,
 ];
 const allLogRepositories = [
   AuthHistoryRepository,

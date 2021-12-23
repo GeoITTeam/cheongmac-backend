@@ -1,5 +1,5 @@
 import * as appInsights from 'applicationinsights';
-// import FastifyCompress from 'fastify-compress';
+import FastifyCompress from 'fastify-compress';
 import FastifyHelmet from 'fastify-helmet';
 import FastifyMultipart from 'fastify-multipart';
 import FastifyRateLimiter from 'fastify-rate-limit';
@@ -28,7 +28,7 @@ async function bootstrap() {
   }
 
   const fAdapt = new FastifyAdapter({ bodyLimit: 10485760, logger: false }); // 10MB
-  // fAdapt.register(FastifyCompress);
+  fAdapt.register(FastifyCompress);
   fAdapt.register(FastifyRateLimiter, {
     max: 100, // limit each IP to 100 requests per windowMs
     timeWindow: 2 * 60 * 1000, // 2 minutes
