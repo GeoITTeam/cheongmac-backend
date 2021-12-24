@@ -1,5 +1,6 @@
 export { default as AnalyticsController } from './analytics.controller';
 export { default as ArtistsController } from './artists.contoller';
+export { default as CompaniesController } from './companies.controller';
 export { default as CounselsController } from './counsels.controller';
 export { default as HealthController } from './health.controller';
 export { default as MembersController } from './members.controller';
