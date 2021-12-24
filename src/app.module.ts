@@ -9,6 +9,7 @@ import { AppService } from './app.service';
 import {
   AnalyticsController,
   ArtistsController,
+  CompaniesController,
   CounselsController,
   HealthController,
   MembersController,
@@ -87,6 +88,7 @@ import {
 import {
   ArtistRepository,
   ArtistWorkRepository,
+  CompanyRepository,
   CounselAnswerRepository,
   CounselRepository,
   PopupRepository,
@@ -133,6 +135,7 @@ import SharedModule from './shared/shared.module';
 const allControllers = [
   AnalyticsController,
   ArtistsController,
+  CompaniesController,
   CounselsController,
   HealthController,
   MembersController,
@@ -211,6 +214,7 @@ const allOldEntities = [
 const allRepositories = [
   ArtistRepository,
   ArtistWorkRepository,
+  CompanyRepository,
   CounselAnswerRepository,
   CounselRepository,
   PopupRepository,
