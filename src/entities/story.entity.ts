@@ -17,6 +17,20 @@ export const convertOldType = (type: 1 | 2 | 3 | 4): 'notice' | 'news' | 'media'
   return 'notice';
 };
 
+export const convertTypeFromValueOld = (value: 'notice' | 'contribution' | 'news' | 'media'): 1 | 2 | 3 | 4 => {
+  if (value === 'news') {
+    return 2;
+  }
+  if (value === 'media') {
+    return 3;
+  }
+  if (value === 'contribution') {
+    return 4;
+  }
+
+  return 1;
+};
+
 export const convertTypeFromValue = (value: 'notices' | 'studies' | 'media' | 'contribution'): 1 | 2 | 3 | 4 => {
   if (value === 'studies') {
     return 2;

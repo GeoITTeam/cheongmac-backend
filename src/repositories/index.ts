@@ -6,6 +6,8 @@ export { default as CounselRepository } from './counsel.repository';
 export { default as PopupRepository } from './popup.repository';
 export { default as ReviewLikeRepository } from './review-like.repository';
 export { default as ReviewRepository } from './review.repository';
+export { default as StoryAttachmentRepository } from './story-attachment.repository';
+export { default as StoryDraftRepository } from './story-draft.repository';
 export { default as StoryRepository } from './story.repository';
 export { default as TelLineRepository } from './tel-line.repository';
 export { default as UserRepository } from './user.repository';

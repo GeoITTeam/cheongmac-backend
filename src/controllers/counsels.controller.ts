@@ -19,7 +19,7 @@ import {
 } from '../dtosOld';
 import { CounselAnswerEntity } from '../entities';
 import { toCounselAnswerDetail, toCounselAnswersPreview } from '../extensions';
-import { CounselAnswerRepository, CounselRepository, UserRepository } from '../repositories';
+import { CounselAnswerRepository, CounselRepository } from '../repositories';
 
 @Controller({
   path: 'counsels',
@@ -27,11 +27,7 @@ import { CounselAnswerRepository, CounselRepository, UserRepository } from '../r
 })
 @ApiTags('Counsels')
 export default class CounselsController {
-  constructor(
-    private readonly answerRepo: CounselAnswerRepository,
-    private readonly counselRepo: CounselRepository,
-    private readonly userRepo: UserRepository,
-  ) {}
+  constructor(private readonly answerRepo: CounselAnswerRepository, private readonly counselRepo: CounselRepository) {}
 
   @Get('uid/:uid')
   @ApiOperation({ summary: '특정 상담의 답변 데이터 불러오기 by uid' })

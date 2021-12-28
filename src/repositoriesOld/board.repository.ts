@@ -242,6 +242,15 @@ export default class BoardRepository {
     });
   }
 
+  public async findTestStoryAsync(ignoreDeleted = true): Promise<[BoardEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        forumId: In(['contribution', 'media', 'news', 'notice']),
+        ...(ignoreDeleted && { isDeleted: 0 }),
+      },
+    });
+  }
+
   public async findContainsByNameAsync(
     query: string,
     searchType: 'story' | 'contribution' | 'media' | 'news' | 'notice' | 'review',

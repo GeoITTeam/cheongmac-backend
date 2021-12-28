@@ -2,64 +2,48 @@ import DayJS from 'dayjs';
 import { Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { BoardDetailDto, WithPrevNext } from '../dtosOld';
-import { AuthHistoryEntity, EntranceEntity, EntrancePowerEntity, RecommendationAnswerEntity } from '../entitiesLog';
+import { convertTypeFromValueOld, StoryEntity } from '../entities';
 import { toBoardDetail } from '../extensionsOld';
-import {
-  AuthHistoryRepository,
-  EntrancePowerRepository,
-  EntranceRepository,
-  NotificationAlimtalkRepository,
-  RecommendationAnswerRepository,
-} from '../repositoriesLog';
-import {
-  MemLoginRepositoryOld,
-  BoardRepositoryOld,
-  LogEntrancePowerRepositoryOld,
-  LogEntranceRepositoryOld,
-  LogRecommendationRepositoryOld,
-} from '../repositoriesOld';
+import { StoryRepository } from '../repositories';
+import { BoardRepositoryOld } from '../repositoriesOld';
 import { IPLoopUpService, MelissaRecord, NaverGeoResultType } from '../shared/services';
 
 @Controller('Test/geo')
 @ApiTags('Test/geo')
 export default class TestController {
   constructor(
-    private readonly authHistoryRepo: AuthHistoryRepository,
-    private readonly entranceRepo: EntranceRepository,
-    private readonly entranceRepoOld: LogEntranceRepositoryOld,
-    private readonly entrancePowerRepo: EntrancePowerRepository,
-    private readonly entrancePowerRepoOld: LogEntrancePowerRepositoryOld,
-    private readonly recommRepo: RecommendationAnswerRepository,
-    private readonly recommRepoOld: LogRecommendationRepositoryOld,
-    private readonly memLoginOld: MemLoginRepositoryOld,
+    private readonly storyRepo: StoryRepository,
     private readonly lookUpSvc: IPLoopUpService,
     private readonly boardRepo: BoardRepositoryOld,
   ) {}
 
   /*
-  @Get('migrations/power')
+  @Get('migrations/story')
   @ApiOperation({ summary: 'N/A' })
   @ApiResponse({ status: HttpStatus.OK })
   async migrationPowerAsync(): Promise<string> {
-    const olds = await this.entrancePowerRepoOld.findAllAsync();
+    const [olds, total] = await this.boardRepo.findTestStoryAsync();
     for await (const old of olds) {
-      const newEntity = new EntrancePowerEntity(
-        old.userIp,
-        old.keyword,
-        old.city,
-        old.dong,
-        old.latitude,
-        old.longitude,
-        old.provider === '' && old.connectionType !== '' ? old.connectionType : old.provider,
-        old.platform,
-        DayJS.unix(old.signdate).toDate(),
+      const newEntity = new StoryEntity(
+        // @ts-ignore
+        convertTypeFromValueOld(old.forumId),
+        // @ts-ignore
+        old.cate1 === 0 ? 1 : old.cate1,
+        old.subject,
+        old.contents,
+        `${old.savedir}${old.attfilename}`,
+        `${old.savedirThumbMobile}${old.filenameThumbMobile}`,
+        `${old.savedirDetail}${old.filenameDetail}`,
+        old.patientName,
       );
-      await this.entrancePowerRepo.createAsync(newEntity);
+      await this.storyRepo.createAsync(newEntity);
     }
 
     return 'Done';
   }
+  */
 
+  /*
   @Get('migrations/recomm')
   @ApiOperation({ summary: 'N/A' })
   @ApiResponse({ status: HttpStatus.OK })

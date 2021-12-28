@@ -1,7 +1,7 @@
-import { BoardDetailDto, BoardHeroDto, BoardPreviewDto } from '../dtosOld';
+import { BoardDetailDto, BoardPreviewDto } from '../dtosOld';
 import { convertOldType, StoryEntity } from '../entities';
 
-export const toSBoardDetail = (entity: StoryEntity): BoardDetailDto => ({
+export const toStoryDetail = (entity: StoryEntity): BoardDetailDto => ({
   seq: entity.id,
   forumId: convertOldType(entity.type),
   cate1: entity.subType,
@@ -28,7 +28,7 @@ export const toSBoardDetail = (entity: StoryEntity): BoardDetailDto => ({
   updatedAt: entity.updatedAt,
 });
 
-export const toSBoardPreview = (entity: StoryEntity): BoardPreviewDto => ({
+export const toStoryPreview = (entity: StoryEntity): BoardPreviewDto => ({
   seq: entity.id,
   forumId: convertOldType(entity.type),
   cate1: entity.subType,
@@ -47,20 +47,4 @@ export const toSBoardPreview = (entity: StoryEntity): BoardPreviewDto => ({
   updatedAt: entity.updatedAt,
 });
 
-export const toSBoardHero = (entity: StoryEntity): BoardHeroDto => ({
-  seq: entity.id,
-  forumId: convertOldType(entity.type),
-  cate1: entity.subType,
-  name: '',
-  subject: entity.title,
-  description: '',
-  heroUrl: '',
-  ref: entity.hits,
-  likes: 0,
-  createdAt: entity.createdAt,
-  updatedAt: entity.updatedAt,
-});
-
-export const toSBoardsPreview = (entities: StoryEntity[]): BoardPreviewDto[] => entities.map((e) => toSBoardPreview(e));
-
-export const toSBoardsHero = (entities: StoryEntity[]): BoardHeroDto[] => entities.map((e) => toSBoardHero(e));
+export const toStoriesPreview = (entities: StoryEntity[]): BoardPreviewDto[] => entities.map((e) => toStoryPreview(e));
