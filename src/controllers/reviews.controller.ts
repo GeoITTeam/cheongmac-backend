@@ -264,7 +264,7 @@ export default class ReviewsController {
     review.updateLikes(data.type);
     await this.reviewRepo.updateAsync(review);
 
-    await this.likeRepo.updateByReviewAndUserIdAsync(data.type === 'increase', data.memberSeq, data.boardSeq);
+    await this.likeRepo.updateByReviewAndUserIdAsync(data.type === 'increase', data.boardSeq, data.memberSeq);
 
     return true;
   }

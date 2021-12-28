@@ -34,4 +34,8 @@ export class ReviewLikeEntity extends BaseEntity {
   increaseCount(): void {
     this.count += 1;
   }
+
+  decreaseCount(): void {
+    this.count -= 1;
+  }
 }
