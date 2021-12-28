@@ -3,6 +3,7 @@ export * from './artist.extensions';
 export * from './company.extensions';
 export * from './counsel-answer.extensions';
 export * from './counsel.extensions';
+export * from './draft.extensions';
 export * from './popup.extensions';
 export * from './review.extensions';
 export * from './story.extensions';
