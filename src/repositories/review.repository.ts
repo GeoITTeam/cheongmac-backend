@@ -44,6 +44,17 @@ export default class ReviewRepository {
     });
   }
 
+  public async findHeroAsync(): Promise<[ReviewEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        isHero: 1,
+      },
+      order: {
+        createdAt: 'DESC',
+      },
+    });
+  }
+
   public async findWithPrevNextAsync(
     id: number,
   ): Promise<[ReviewEntity | undefined, ReviewEntity, ReviewEntity | undefined]> {

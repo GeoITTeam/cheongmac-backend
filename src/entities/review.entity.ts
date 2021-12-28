@@ -69,9 +69,6 @@ export class ReviewEntity extends BaseEntity {
   @Column({ name: 'is_hero', type: 'tinyint', default: 0 })
   isHero: 0 | 1;
 
-  @OneToMany('stories_attachments', 'story')
-  attachments: any[];
-
   @OneToMany('reviews_likes', 'review')
   likes: any[];
 
@@ -80,17 +77,36 @@ export class ReviewEntity extends BaseEntity {
     contents: string,
     preview: string,
     patientInfo: string,
+    isHero: boolean,
     thumbnailUrl: string,
     thumbnailMobileUrl?: string,
     detailImageUrl?: string,
     heroImageUrl?: string,
     heroDescription?: string,
+    hits?: number,
+    likesCount?: number,
+    signdate?: Date,
+    uptodate?: Date,
   ) {
     super();
     this.title = title;
     this.contents = contents;
     this.preview = preview;
     this.patientInfo = patientInfo;
+    this.isHero = isHero ? 1 : 0;
+
+    if (hits) {
+      this.hits = hits;
+    }
+    if (likesCount) {
+      this.likesCount = likesCount;
+    }
+    if (signdate) {
+      this.createdAt = signdate;
+    }
+    if (uptodate) {
+      this.updatedAt = uptodate;
+    }
 
     if (thumbnailUrl && thumbnailUrl !== '') {
       this.imageThumbnailDomain = getDirectoryFromURL(thumbnailUrl);
@@ -156,6 +172,15 @@ export class ReviewEntity extends BaseEntity {
 
   increaseHit(): void {
     this.hits += 1;
+  }
+
+  updateLikes(type: 'increase' | 'decrease'): void {
+    if (type === 'increase') {
+      this.likesCount += 1;
+    }
+    if (type === 'decrease') {
+      this.likesCount -= 1;
+    }
   }
 
   updateHero(isHero: boolean): void {

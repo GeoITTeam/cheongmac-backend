@@ -23,7 +23,7 @@ import {
   UpdateBoardInput,
   WithPrevNext,
 } from '../dtosOld';
-import { convertTypeFromValueOld, StoryEntity } from '../entities';
+import { convertTypeFromValueOld, StoryAttachmentEntity, StoryEntity } from '../entities';
 import { toStoryDetail, toStoriesPreview } from '../extensions';
 import { StoryAttachmentRepository, StoryDraftRepository, StoryRepository } from '../repositories';
 import { BlobService } from '../shared/services';
@@ -51,7 +51,7 @@ export default class StoriesController {
   async getStoryBySeqAsync(@Param('seq') seq: number): Promise<BoardDetailDto> {
     const story = await this.storyRepo.findByIdAsync(seq);
     if (!story) {
-      throw new NotFoundException('BoardsController.getStoryBySeqAsync: 해당 게시글을 찾을 수 없습니다.');
+      throw new NotFoundException('StoriesController.getStoryBySeqAsync: 해당 게시글을 찾을 수 없습니다.');
     }
 
     return toStoryDetail(story);
@@ -75,7 +75,7 @@ export default class StoriesController {
   @ApiQuery({ name: 'pageIndex', type: Number })
   @ApiQuery({ name: 'pageSize', type: Number })
   @ApiResponse({ status: HttpStatus.OK })
-  async getStoryAsync(
+  async getStoriesAsync(
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
@@ -230,7 +230,19 @@ export default class StoriesController {
     );
     const newStory = await this.storyRepo.createAsync(newEntity);
 
-    // TODO: Add `Attachment` features
+    // TODO: 최적화 필요 (DTO 에서 attachments 를 array 형태로 받아오는게 좋을 것 같음)
+    if (data.atthacmentUrl1) {
+      const newAEntity = new StoryAttachmentEntity(newStory.id, data.atthacmentUrl1);
+      await this.attachmentRepo.createAsync(newAEntity);
+    }
+    if (data.atthacmentUrl2) {
+      const newAEntity = new StoryAttachmentEntity(newStory.id, data.atthacmentUrl2);
+      await this.attachmentRepo.createAsync(newAEntity);
+    }
+    if (data.atthacmentUrl3) {
+      const newAEntity = new StoryAttachmentEntity(newStory.id, data.atthacmentUrl3);
+      await this.attachmentRepo.createAsync(newAEntity);
+    }
 
     await this.draftRepo.deleteByUserIdAsync(data.memberSeq);
 
@@ -250,7 +262,7 @@ export default class StoriesController {
 
     const story = await this.storyRepo.findByIdAsync(data.seq);
     if (!story) {
-      throw new NotFoundException('StoriesController.updateStorysync: 해당 게시글을 찾을 수 없습니다.');
+      throw new NotFoundException('StoriesController.updateStoryAsync: 해당 게시글을 찾을 수 없습니다.');
     }
 
     story.updateContents(
@@ -275,13 +287,13 @@ export default class StoriesController {
   async updateStoryHitAsync(@Body() data: IncreaseBoardHitInput): Promise<boolean> {
     if (!data) {
       throw new BadRequestException(
-        'BoardsController.updateStoryHitAsync: 게시글 조회수 수정 데이터를 찾을 수 없습니다.',
+        'StoriesController.updateStoryHitAsync: 게시글 조회수 수정 데이터를 찾을 수 없습니다.',
       );
     }
 
     const story = await this.storyRepo.findByIdAsync(data.seq);
     if (!story) {
-      throw new NotFoundException('BoardsController.updateStoryHitAsync: 해당 게시글을 찾을 수 없습니다.');
+      throw new NotFoundException('StoriesController.updateStoryHitAsync: 해당 게시글을 찾을 수 없습니다.');
     }
 
     story.increaseHit();
