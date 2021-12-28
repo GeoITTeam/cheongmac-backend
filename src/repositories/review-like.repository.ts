@@ -76,11 +76,12 @@ export default class ReviewLikeRepository {
 
       return;
     }
-    if (existing && isIncrease) {
+
+    if (isIncrease) {
       existing.increaseCount();
-      await this.updateAsync(existing);
     } else {
-      await this.deleteByEntityAsync(existing);
+      existing.decreaseCount();
     }
+    await this.updateAsync(existing);
   }
 }
