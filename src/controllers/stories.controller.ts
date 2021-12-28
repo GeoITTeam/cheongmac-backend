@@ -23,7 +23,7 @@ import {
   UpdateBoardInput,
   WithPrevNext,
 } from '../dtosOld';
-import { convertTypeFromValueOld, StoryEntity } from '../entities';
+import { convertTypeFromValueOld, StoryAttachmentEntity, StoryEntity } from '../entities';
 import { toStoryDetail, toStoriesPreview } from '../extensions';
 import { StoryAttachmentRepository, StoryDraftRepository, StoryRepository } from '../repositories';
 import { BlobService } from '../shared/services';
@@ -230,7 +230,19 @@ export default class StoriesController {
     );
     const newStory = await this.storyRepo.createAsync(newEntity);
 
-    // TODO: Add `Attachment` features
+    // TODO: 최적화 필요 (DTO 에서 attachments 를 array 형태로 받아오는게 좋을 것 같음)
+    if (data.atthacmentUrl1) {
+      const newAEntity = new StoryAttachmentEntity(newStory.id, data.atthacmentUrl1);
+      await this.attachmentRepo.createAsync(newAEntity);
+    }
+    if (data.atthacmentUrl2) {
+      const newAEntity = new StoryAttachmentEntity(newStory.id, data.atthacmentUrl2);
+      await this.attachmentRepo.createAsync(newAEntity);
+    }
+    if (data.atthacmentUrl3) {
+      const newAEntity = new StoryAttachmentEntity(newStory.id, data.atthacmentUrl3);
+      await this.attachmentRepo.createAsync(newAEntity);
+    }
 
     await this.draftRepo.deleteByUserIdAsync(data.memberSeq);
 
