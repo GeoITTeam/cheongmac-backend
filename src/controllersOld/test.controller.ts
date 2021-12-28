@@ -1,47 +1,14 @@
-import DayJS from 'dayjs';
 import { Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { BoardDetailDto, WithPrevNext } from '../dtosOld';
-import { convertTypeFromValueOld, StoryEntity } from '../entities';
 import { toBoardDetail } from '../extensionsOld';
-import { StoryRepository } from '../repositories';
 import { BoardRepositoryOld } from '../repositoriesOld';
 import { IPLoopUpService, MelissaRecord, NaverGeoResultType } from '../shared/services';
 
 @Controller('Test/geo')
 @ApiTags('Test/geo')
 export default class TestController {
-  constructor(
-    private readonly storyRepo: StoryRepository,
-    private readonly lookUpSvc: IPLoopUpService,
-    private readonly boardRepo: BoardRepositoryOld,
-  ) {}
-
-  /*
-  @Get('migrations/story')
-  @ApiOperation({ summary: 'N/A' })
-  @ApiResponse({ status: HttpStatus.OK })
-  async migrationPowerAsync(): Promise<string> {
-    const [olds, total] = await this.boardRepo.findTestStoryAsync();
-    for await (const old of olds) {
-      const newEntity = new StoryEntity(
-        // @ts-ignore
-        convertTypeFromValueOld(old.forumId),
-        // @ts-ignore
-        old.cate1 === 0 ? 1 : old.cate1,
-        old.subject,
-        old.contents,
-        `${old.savedir}${old.attfilename}`,
-        `${old.savedirThumbMobile}${old.filenameThumbMobile}`,
-        `${old.savedirDetail}${old.filenameDetail}`,
-        old.patientName,
-      );
-      await this.storyRepo.createAsync(newEntity);
-    }
-
-    return 'Done';
-  }
-  */
+  constructor(private readonly lookUpSvc: IPLoopUpService, private readonly boardRepo: BoardRepositoryOld) {}
 
   /*
   @Get('migrations/recomm')

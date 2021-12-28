@@ -7,6 +7,7 @@ export { default as HealthController } from './health.controller';
 export { default as MembersController } from './members.controller';
 export { default as NotificationsController } from './notifications.controller';
 export { default as PopupsController } from './popups.controller';
+export { default as ReviewsController } from './reviews.controller';
 export { default as StoriesController } from './stories.controller';
 export { default as ReservationsController } from './reservations.controller';
 export { default as TelLinesController } from './tellines.controller';

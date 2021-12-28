@@ -51,7 +51,7 @@ export default class StoriesController {
   async getStoryBySeqAsync(@Param('seq') seq: number): Promise<BoardDetailDto> {
     const story = await this.storyRepo.findByIdAsync(seq);
     if (!story) {
-      throw new NotFoundException('BoardsController.getStoryBySeqAsync: 해당 게시글을 찾을 수 없습니다.');
+      throw new NotFoundException('StoriesController.getStoryBySeqAsync: 해당 게시글을 찾을 수 없습니다.');
     }
 
     return toStoryDetail(story);
@@ -75,7 +75,7 @@ export default class StoriesController {
   @ApiQuery({ name: 'pageIndex', type: Number })
   @ApiQuery({ name: 'pageSize', type: Number })
   @ApiResponse({ status: HttpStatus.OK })
-  async getStoryAsync(
+  async getStoriesAsync(
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<BoardPreviewDto>> {
@@ -262,7 +262,7 @@ export default class StoriesController {
 
     const story = await this.storyRepo.findByIdAsync(data.seq);
     if (!story) {
-      throw new NotFoundException('StoriesController.updateStorysync: 해당 게시글을 찾을 수 없습니다.');
+      throw new NotFoundException('StoriesController.updateStoryAsync: 해당 게시글을 찾을 수 없습니다.');
     }
 
     story.updateContents(
@@ -287,13 +287,13 @@ export default class StoriesController {
   async updateStoryHitAsync(@Body() data: IncreaseBoardHitInput): Promise<boolean> {
     if (!data) {
       throw new BadRequestException(
-        'BoardsController.updateStoryHitAsync: 게시글 조회수 수정 데이터를 찾을 수 없습니다.',
+        'StoriesController.updateStoryHitAsync: 게시글 조회수 수정 데이터를 찾을 수 없습니다.',
       );
     }
 
     const story = await this.storyRepo.findByIdAsync(data.seq);
     if (!story) {
-      throw new NotFoundException('BoardsController.updateStoryHitAsync: 해당 게시글을 찾을 수 없습니다.');
+      throw new NotFoundException('StoriesController.updateStoryHitAsync: 해당 게시글을 찾을 수 없습니다.');
     }
 
     story.increaseHit();

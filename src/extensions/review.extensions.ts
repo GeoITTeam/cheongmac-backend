@@ -1,8 +1,8 @@
 import { getPreviewFromHTML } from '@/utils';
-import { BoardDetailDto, BoardHeroDto, BoardPreviewDto } from '../dtosOld';
-import { ReviewEntity } from '../entities';
+import { BoardDetailDto, BoardHeroDto, BoardPreviewDto, LikeWithBoardDto } from '../dtosOld';
+import { ReviewEntity, ReviewLikeEntity } from '../entities';
 
-export const toRBoardDetail = (entity: ReviewEntity): BoardDetailDto => ({
+export const toReviewDetail = (entity: ReviewEntity): BoardDetailDto => ({
   seq: entity.id,
   forumId: 'care_postscript',
   cate1: 0,
@@ -23,7 +23,7 @@ export const toRBoardDetail = (entity: ReviewEntity): BoardDetailDto => ({
   updatedAt: entity.updatedAt,
 });
 
-export const toRBoardPreview = (entity: ReviewEntity): BoardPreviewDto => ({
+export const toReviewPreview = (entity: ReviewEntity): BoardPreviewDto => ({
   seq: entity.id,
   forumId: 'care_postscript',
   cate1: 0,
@@ -42,7 +42,7 @@ export const toRBoardPreview = (entity: ReviewEntity): BoardPreviewDto => ({
   updatedAt: entity.updatedAt,
 });
 
-export const toRBoardHero = (entity: ReviewEntity): BoardHeroDto => ({
+export const toReviewHero = (entity: ReviewEntity): BoardHeroDto => ({
   seq: entity.id,
   forumId: 'care_postscript',
   cate1: 0,
@@ -56,7 +56,16 @@ export const toRBoardHero = (entity: ReviewEntity): BoardHeroDto => ({
   updatedAt: entity.updatedAt,
 });
 
-export const toRBoardsPreview = (entities: ReviewEntity[]): BoardPreviewDto[] =>
-  entities.map((e) => toRBoardPreview(e));
+export const toReviewsPreview = (entities: ReviewEntity[]): BoardPreviewDto[] =>
+  entities.map((e) => toReviewPreview(e));
 
-export const toRBoardsHero = (entities: ReviewEntity[]): BoardHeroDto[] => entities.map((e) => toRBoardHero(e));
+export const toReviewsHero = (entities: ReviewEntity[]): BoardHeroDto[] => entities.map((e) => toReviewHero(e));
+
+export const toLikeWithReview = (entity: ReviewLikeEntity): LikeWithBoardDto => ({
+  seq: entity.id,
+  createdAt: entity.createdAt,
+  board: toReviewPreview(entity.review),
+});
+
+export const toLikesWithReview = (entities: ReviewLikeEntity[]): LikeWithBoardDto[] =>
+  entities.map((e) => toLikeWithReview(e));

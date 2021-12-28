@@ -242,6 +242,18 @@ export default class BoardRepository {
     });
   }
 
+  public async findTestCareAsync(ignoreDeleted = true): Promise<[BoardEntity[], number]> {
+    return await this.entityRepo.findAndCount({
+      where: {
+        forumId: 'care_postscript',
+        ...(ignoreDeleted && { isDeleted: 0 }),
+      },
+      order: {
+        signdate: 'ASC',
+      },
+    });
+  }
+
   public async findTestStoryAsync(ignoreDeleted = true): Promise<[BoardEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {

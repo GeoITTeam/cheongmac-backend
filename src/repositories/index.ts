@@ -4,6 +4,7 @@ export { default as CompanyRepository } from './company.repository';
 export { default as CounselAnswerRepository } from './counsel-answer.repository';
 export { default as CounselRepository } from './counsel.repository';
 export { default as PopupRepository } from './popup.repository';
+export { default as ReviewDraftRepository } from './review-draft.repository';
 export { default as ReviewLikeRepository } from './review-like.repository';
 export { default as ReviewRepository } from './review.repository';
 export { default as StoryAttachmentRepository } from './story-attachment.repository';

@@ -47,8 +47,8 @@ export default class ReviewLikeRepository {
     });
   }
 
-  public async findByUserIdAsync(userId: number, includeBoard = false): Promise<[ReviewLikeEntity[], number]> {
-    if (includeBoard) {
+  public async findByUserIdAsync(userId: number, includeReview = false): Promise<[ReviewLikeEntity[], number]> {
+    if (includeReview) {
       return await this.entityRepo.findAndCount({
         where: {
           userId,
@@ -66,5 +66,21 @@ export default class ReviewLikeRepository {
 
   public async updateAsync(entity: ReviewLikeEntity): Promise<ReviewLikeEntity> {
     return await this.entityRepo.save(entity);
+  }
+
+  public async updateByReviewAndUserIdAsync(isIncrease: boolean, reviewId: number, userId: number): Promise<void> {
+    const existing = await this.findByReviewAndUserIdAsync(reviewId, userId);
+    if (!existing) {
+      const newLike = new ReviewLikeEntity(reviewId, userId);
+      await this.createAsync(newLike);
+
+      return;
+    }
+    if (existing && isIncrease) {
+      existing.increaseCount();
+      await this.updateAsync(existing);
+    } else {
+      await this.deleteByEntityAsync(existing);
+    }
   }
 }

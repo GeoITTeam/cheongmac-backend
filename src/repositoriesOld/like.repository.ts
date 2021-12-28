@@ -44,6 +44,9 @@ export default class LikeRepository {
       where: {
         boardSeq,
       },
+      order: {
+        signdate: 'ASC',
+      },
     });
   }
 
