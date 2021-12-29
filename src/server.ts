@@ -1,4 +1,3 @@
-import * as appInsights from 'applicationinsights';
 import FastifyCompress from 'fastify-compress';
 import FastifyHelmet from 'fastify-helmet';
 import FastifyMultipart from 'fastify-multipart';
@@ -12,21 +11,6 @@ import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './infrastructure/filters';
 
 async function bootstrap() {
-  if (process.env.NODE_ENV === 'production') {
-    appInsights
-      .setup(process.env.INSIGHTS_KEY)
-      .setAutoDependencyCorrelation(true)
-      .setAutoCollectRequests(true)
-      .setAutoCollectPerformance(true, true)
-      .setAutoCollectExceptions(true)
-      .setAutoCollectDependencies(true)
-      .setAutoCollectConsole(true, true)
-      .setUseDiskRetryCaching(true)
-      .setSendLiveMetrics(true)
-      .setDistributedTracingMode(appInsights.DistributedTracingModes.AI)
-      .start();
-  }
-
   const fAdapt = new FastifyAdapter({ bodyLimit: 10485760, logger: false }); // 10MB
   fAdapt.register(FastifyCompress);
   fAdapt.register(FastifyRateLimiter, {
