@@ -67,6 +67,9 @@ export class ArtistWorkPreviewDto {
 
   @ApiProperty({ type: String, maxLength: 255 })
   imageUrl: string;
+
+  @ApiProperty({ type: Boolean })
+  isMain: boolean;
 }
 
 export class ArtistWithMainDto {
