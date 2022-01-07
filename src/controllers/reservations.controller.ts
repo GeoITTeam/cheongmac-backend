@@ -240,7 +240,7 @@ export default class ReservationsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<ReservePreviewDto>> {
-    const [counsels, totalItems] = await this.counselRepo.findContainsByTitleAndContentsAsync(
+    const [counsels, totalItems] = await this.counselRepo.findContainsByTitleAndContentsAndNameAsync(
       query,
       pageIndex * pageSize,
       pageSize,
@@ -251,7 +251,7 @@ export default class ReservationsController {
 
   @Get('contains/both/counsel/type/:searchType')
   @ApiOperation({
-    summary: 'title 컬럼 or contents 컬럼에 query 정보를 포함하고 있는 데이터 불러오기 (댓글검색 포함)',
+    summary: 'title 컬럼 or contents or name 컬럼에 query 정보를 포함하고 있는 데이터 불러오기 (댓글검색 포함)',
   })
   @ApiParam({ name: 'searchType', enum: ['online', 'tel'] })
   @ApiQuery({ name: 'query', type: String })
@@ -264,7 +264,7 @@ export default class ReservationsController {
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
   ): Promise<PaginatedItemsViewModel<ReservePreviewDto>> {
-    const [counsels, totalItems] = await this.counselRepo.findContainsByTitleAndContentsAsync(
+    const [counsels, totalItems] = await this.counselRepo.findContainsByTitleAndContentsAndNameAsync(
       query,
       pageIndex * pageSize,
       pageSize,
