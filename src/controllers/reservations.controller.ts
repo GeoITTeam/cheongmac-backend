@@ -17,6 +17,13 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags, ApiQuery } from '@nestjs/swagger';
 import {
+  CreateCounselTelInput,
+  CounselTelPreviewDto,
+  DeleteCounselTelInput,
+  UpdateCounselTelDoneInput,
+  CounselTelDetailDto,
+} from '../dtos';
+import {
   CreateReserveInput,
   CreateReserveTelInput,
   DeleteReserveInput,
@@ -27,10 +34,16 @@ import {
   ReservePreviewDto,
   UpdateReserveCheckStateInput,
 } from '../dtosOld';
-import { CounselEntity } from '../entities';
+import { CounselEntity, CounselTelEntity } from '../entities';
 import { AlertEntity } from '../entitiesOld';
-import { toCounselDetail, toCounselDetailWithAnswer, toCounselsPreview } from '../extensions';
-import { CounselAnswerRepository, CounselRepository, TelLineRepository } from '../repositories';
+import {
+  toCounselDetail,
+  toCounselDetailWithAnswer,
+  toCounselsPreview,
+  toCounselTelDetail,
+  toCounselsTelPreview,
+} from '../extensions';
+import { CounselAnswerRepository, CounselRepository, CounselTelRepository, TelLineRepository } from '../repositories';
 import { AlertRepositoryOld } from '../repositoriesOld';
 import { RecieverData, SMSService } from '../services';
 import { PusherService } from '../shared/services';
@@ -48,6 +61,7 @@ export default class ReservationsController {
   constructor(
     private readonly answerRepo: CounselAnswerRepository,
     private readonly counselRepo: CounselRepository,
+    private readonly counselTelRepo: CounselTelRepository,
     private readonly telRepo: TelLineRepository,
     private readonly alertRepo: AlertRepositoryOld,
     private readonly pusherSvc: PusherService,
@@ -150,15 +164,16 @@ export default class ReservationsController {
   }
 
   @Get('paginated/tel')
-  @ApiOperation({ summary: 'Paginated 된 전화 상담 데이터 불러오기' })
+  @ApiOperation({ summary: 'Paginated 된 전화상담 데이터 불러오기' })
   @ApiQuery({ name: 'pageIndex', type: Number })
   @ApiQuery({ name: 'pageSize', type: Number })
   @ApiResponse({ status: HttpStatus.OK })
   async getPaginatedReservationsTelAsync(
     @Query('pageIndex') pageIndex = 0,
     @Query('pageSize') pageSize = 10,
-  ): Promise<string> {
-    return 'deprecated API';
+  ): Promise<PaginatedItemsViewModel<CounselTelPreviewDto>> {
+    const [counsels, totalItems] = await this.counselTelRepo.findPaginaedAsync(pageIndex * pageSize, pageSize);
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toCounselsTelPreview(counsels));
   }
 
   @Get('contains/name/type/:searchType')
@@ -293,6 +308,88 @@ export default class ReservationsController {
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toCounselsPreview(counsels));
   }
 
+  @Get('tel/contains/charge')
+  @ApiOperation({ summary: 'charge 컬럼에 query 정보를 포함하고 있는 잔화상담 데이터 불러오기' })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [CounselTelPreviewDto] })
+  async getCounselsTelContainChargeAsync(
+    @Query('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<CounselTelPreviewDto>> {
+    const [counsels, totalItems] = await this.counselTelRepo.findContainsByChargeAsync(
+      query,
+      pageIndex * pageSize,
+      pageSize,
+    );
+
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toCounselsTelPreview(counsels));
+  }
+
+  @Get('tel/contains/userName')
+  @ApiOperation({ summary: 'userName 컬럼에 query 정보를 포함하고 있는 잔화상담 데이터 불러오기' })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [CounselTelPreviewDto] })
+  async getCounselsTelContainUserNameAsync(
+    @Query('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<CounselTelPreviewDto>> {
+    const [counsels, totalItems] = await this.counselTelRepo.findContainsByUserNameAsync(
+      query,
+      pageIndex * pageSize,
+      pageSize,
+    );
+
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toCounselsTelPreview(counsels));
+  }
+
+  @Get('tel/contains/userPhoneNumber')
+  @ApiOperation({ summary: 'userPhoneNumber 컬럼에 query 정보를 포함하고 있는 잔화상담 데이터 불러오기' })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [CounselTelPreviewDto] })
+  async getCounselsTelContainUserNumberAsync(
+    @Query('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<CounselTelPreviewDto>> {
+    const [counsels, totalItems] = await this.counselTelRepo.findContainsByUserPhoneNumberAsync(
+      query,
+      pageIndex * pageSize,
+      pageSize,
+    );
+
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toCounselsTelPreview(counsels));
+  }
+
+  @Get('tel/contains/both')
+  @ApiOperation({
+    summary: 'userName or userPhoneNumber or charge 컬럼에 query 정보를 포함하고 있는 잔화상담 데이터 불러오기',
+  })
+  @ApiQuery({ name: 'query', type: String })
+  @ApiQuery({ name: 'pageIndex', type: Number })
+  @ApiQuery({ name: 'pageSize', type: Number })
+  @ApiResponse({ status: HttpStatus.OK, type: [CounselTelPreviewDto] })
+  async getCounselsTelContainAllAsync(
+    @Query('query') query: string,
+    @Query('pageIndex') pageIndex = 0,
+    @Query('pageSize') pageSize = 10,
+  ): Promise<PaginatedItemsViewModel<CounselTelPreviewDto>> {
+    const [counsels, totalItems] = await this.counselTelRepo.findContainsByNameAndNumberAndChargeAsync(
+      query,
+      pageIndex * pageSize,
+      pageSize,
+    );
+
+    return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toCounselsTelPreview(counsels));
+  }
+
   @Post('')
   @ApiOperation({ summary: '상담 등록' })
   @ApiResponse({ status: HttpStatus.OK, type: ReserveDetailDto, description: '새로운 상담이 등록되었습니다.' })
@@ -315,8 +412,17 @@ export default class ReservationsController {
   @Post('tel')
   @ApiOperation({ summary: '전화상담 등록' })
   @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '새로운 전화상담이 등록되었습니다.' })
-  async createReservationTelAsync(@Body() data: CreateReserveTelInput): Promise<string> {
-    return 'depreacted API';
+  async createCounselTelAsync(@Body() data: CreateCounselTelInput): Promise<CounselTelDetailDto> {
+    if (!data) {
+      throw new BadRequestException(
+        'ReservationsController.createCounselTelAsync: 상담생성 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const newEntity = new CounselTelEntity(data.userName, data.userPhoneNumber);
+    const newCounsel = await this.counselTelRepo.createAsync(newEntity);
+
+    return toCounselTelDetail(newCounsel);
   }
 
   @Delete('')
@@ -335,6 +441,26 @@ export default class ReservationsController {
     }
 
     await this.counselRepo.deleteByEntityAsync(counsel);
+
+    return true;
+  }
+
+  @Delete('tel')
+  @ApiOperation({ summary: '전화 상담 삭제' })
+  @ApiResponse({ status: HttpStatus.OK, type: Boolean, description: '해당 상담이 삭제되었습니다.' })
+  async deleteCounselTelAsync(@Body() data: DeleteCounselTelInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException(
+        'ReservationsController.deleteCounselTelAsync: 전화상담 삭제 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const counsel = await this.counselTelRepo.findByIdAsync(data.id);
+    if (!counsel) {
+      throw new NotFoundException('ReservationsController.deleteCounselTelAsync: 해당 상담을 찾을 수 없습니다.');
+    }
+
+    await this.counselTelRepo.deleteByEntityAsync(counsel);
 
     return true;
   }
@@ -385,6 +511,31 @@ export default class ReservationsController {
 
     counsel.increaseHit();
     await this.counselRepo.updateAsync(counsel);
+
+    return true;
+  }
+
+  @Put('tel/done')
+  @ApiOperation({ summary: '전화상담 완료 체크' })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    type: Boolean,
+    description: '해당 전화상담이 완료상태가 되었습니다.',
+  })
+  async updateCounselDoneAsync(@Body() data: UpdateCounselTelDoneInput): Promise<boolean> {
+    if (!data) {
+      throw new BadRequestException(
+        'ReservationsController.updateCounselDoneAsync: 전화상담 완료체크 데이터를 찾을 수 없습니다.',
+      );
+    }
+
+    const counsel = await this.counselTelRepo.findByIdAsync(data.id);
+    if (!counsel) {
+      throw new NotFoundException('ReservationsController.updateCounselDoneAsync: 해당 전화상담을 찾을 수 없습니다.');
+    }
+
+    counsel.setDone(data.charge);
+    await this.counselTelRepo.updateAsync(counsel);
 
     return true;
   }
