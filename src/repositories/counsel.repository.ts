@@ -104,13 +104,13 @@ export default class CounselRepository {
     });
   }
 
-  public async findContainsByTitleAndContentsAsync(
+  public async findContainsByTitleAndContentsAndNameAsync(
     query: string,
     skip?: number,
     take?: number,
   ): Promise<[CounselEntity[], number]> {
     return await this.entityRepo.findAndCount({
-      where: [{ title: Like(`%${query}%`) }, { contents: Like(`%${query}%`) }],
+      where: [{ title: Like(`%${query}%`) }, { contents: Like(`%${query}%`) }, { userName: Like(`%${query}%`) }],
       order: {
         createdAt: 'DESC',
       },
