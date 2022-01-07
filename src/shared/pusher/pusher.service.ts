@@ -39,7 +39,7 @@ export default class PusherService {
     if (!process.env.PUSHER_CHEONGMAC) {
       throw new NotFoundException('PusherService: API Key not found');
     }
-    return this.pusher.trigger(process.env.PUSHER_CHEONGMAC, EventTypes.COUNSEL_ONLINE, {
+    return this.pusher.trigger(process.env.PUSHER_CHEONGMAC, EventTypes.COUNSEL_TEL, {
       uid,
       message: `'${userName}' 님께서 전화 상담을 신청하셨습니다.`,
     });

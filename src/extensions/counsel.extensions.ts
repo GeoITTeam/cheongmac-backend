@@ -1,5 +1,6 @@
+import { CounselTelDetailDto, CounselTelPreviewDto } from '../dtos';
 import { ReserveCounselPreviewDto, ReserveDetailDto, ReserveDetailWithCounselDto, ReservePreviewDto } from '../dtosOld';
-import { CounselAnswerEntity, CounselEntity } from '../entities';
+import { CounselAnswerEntity, CounselEntity, CounselTelEntity } from '../entities';
 
 const toAnswerPreview = (entity: CounselAnswerEntity): ReserveCounselPreviewDto => ({
   seq: entity.id,
@@ -51,3 +52,26 @@ export const toCounselPreview = (entity: CounselEntity): ReservePreviewDto => ({
 
 export const toCounselsPreview = (entities: CounselEntity[]): ReservePreviewDto[] =>
   entities.map((e) => toCounselPreview(e));
+
+export const toCounselTelDetail = (entity: CounselTelEntity): CounselTelDetailDto => ({
+  id: entity.id,
+  userName: entity.userName,
+  userPhoneNumber: entity.userPhoneNumber,
+  charge: entity.charge,
+  isDone: entity.isDone === 1,
+  doneDate: entity.doneDate,
+  createdAt: entity.createdAt,
+});
+
+export const toCounselTelPreview = (entity: CounselTelEntity): CounselTelPreviewDto => ({
+  id: entity.id,
+  userName: entity.userName,
+  userPhoneNumber: entity.userPhoneNumber,
+  charge: entity.charge,
+  isDone: entity.isDone === 1,
+  doneDate: entity.doneDate,
+  createdAt: entity.createdAt,
+});
+
+export const toCounselsTelPreview = (entities: CounselTelEntity[]): CounselTelPreviewDto[] =>
+  entities.map((e) => toCounselTelPreview(e));

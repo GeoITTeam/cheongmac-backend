@@ -1,15 +1,12 @@
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
-import { ApiProperty } from '@nestjs/swagger';
 import BaseEntity from './base.entity';
 import { CounselEntity } from './counsel.entity';
 
 @Entity('counsels_answer')
 export class CounselAnswerEntity extends BaseEntity {
-  @ApiProperty({ type: Number })
   @Column({ name: 'counsel_id', type: 'int' })
   counselId: number;
 
-  @ApiProperty({ type: String })
   @Column({ type: 'longtext' })
   contents: string;
 
