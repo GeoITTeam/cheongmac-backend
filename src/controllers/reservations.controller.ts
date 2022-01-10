@@ -25,7 +25,6 @@ import {
 } from '../dtos';
 import {
   CreateReserveInput,
-  CreateReserveTelInput,
   DeleteReserveInput,
   IncreaseReserveHitInput,
   PaginatedItemsViewModel,
@@ -34,8 +33,7 @@ import {
   ReservePreviewDto,
   UpdateReserveCheckStateInput,
 } from '../dtosOld';
-import { CounselEntity, CounselTelEntity } from '../entities';
-import { AlertEntity } from '../entitiesOld';
+import { CounselAlertEntity, CounselEntity, CounselTelEntity } from '../entities';
 import {
   toCounselDetail,
   toCounselDetailWithAnswer,
@@ -43,8 +41,13 @@ import {
   toCounselTelDetail,
   toCounselsTelPreview,
 } from '../extensions';
-import { CounselAnswerRepository, CounselRepository, CounselTelRepository, TelLineRepository } from '../repositories';
-import { AlertRepositoryOld } from '../repositoriesOld';
+import {
+  CounselAlertRepository,
+  CounselAnswerRepository,
+  CounselRepository,
+  CounselTelRepository,
+  TelLineRepository,
+} from '../repositories';
 import { RecieverData, SMSService } from '../services';
 import { PusherService } from '../shared/services';
 import { getDayType, getNeedReserve, getReserveDate } from '../utils';
@@ -63,7 +66,7 @@ export default class ReservationsController {
     private readonly counselRepo: CounselRepository,
     private readonly counselTelRepo: CounselTelRepository,
     private readonly telRepo: TelLineRepository,
-    private readonly alertRepo: AlertRepositoryOld,
+    private readonly alertRepo: CounselAlertRepository,
     private readonly pusherSvc: PusherService,
     private readonly smsSvc: SMSService,
   ) {}
@@ -404,7 +407,7 @@ export default class ReservationsController {
     const newCounsel = await this.counselRepo.createAsync(newEntity);
 
     await this.sendReserveAlarmAsync(data.userName);
-    await this.sendPushOnlineAsync(newCounsel.id, data.userName);
+    await this.sendPushOnlineAsync(newCounsel.id, data.userName, data.userHP);
 
     return toCounselDetail(newCounsel);
   }
@@ -421,6 +424,9 @@ export default class ReservationsController {
 
     const newEntity = new CounselTelEntity(data.userName, data.userPhoneNumber);
     const newCounsel = await this.counselTelRepo.createAsync(newEntity);
+
+    await this.sendReserveAlarmTelAsync(data.userName);
+    await this.sendPushTelAsync(newCounsel.id, data.userName, data.userPhoneNumber);
 
     return toCounselTelDetail(newCounsel);
   }
@@ -569,10 +575,46 @@ export default class ReservationsController {
     );
   }
 
-  private async sendPushOnlineAsync(counselId: number, userName: string): Promise<void> {
+  /**
+   * summary: 전화상담 신청 시 병원측에 문자알림 전송
+   * 평일: 19시 ~ 다음날 8시 까지 브레이크
+   * 토요일 13시 ~ 다음날 8시 까지 브레이크
+   * 일요일: 전체 브레이크
+   * TODO: Optimize this
+   */
+  private async sendReserveAlarmTelAsync(userName: string): Promise<void> {
+    const lines = await this.telRepo.findByTelAsync();
+    if (lines.length === 0) {
+      return;
+    }
+
+    const currentKoreaDate = DayJS().tz('Asia/Seoul');
+    const currentKoreaHour = currentKoreaDate.hour();
+    const currentKoreaDay = currentKoreaDate.day();
+    const dayType = getDayType(currentKoreaDay);
+
+    const needReserve = getNeedReserve(currentKoreaHour, dayType);
+    const reserveDate = getReserveDate(currentKoreaHour, dayType);
+
+    await this.smsSvc.sendMultipleSMSAsync(
+      lines.map((l) => ({ receiver: l.name, phoneNumber: l.phoneNumber } as RecieverData)),
+      `${userName}님께서 전화상담을 신청하셨습니다.`,
+      needReserve ? new Date(reserveDate) : undefined,
+      1,
+    );
+  }
+
+  private async sendPushOnlineAsync(counselId: number, userName: string, userPhoneNumber?: string): Promise<void> {
     await this.pusherSvc.sendCounselOnlineAsync(counselId.toString(), userName);
 
-    const newAlert = new AlertEntity(0, userName, counselId.toString());
+    const newAlert = new CounselAlertEntity(1, userName, counselId, userPhoneNumber);
+    await this.alertRepo.createAsync(newAlert);
+  }
+
+  private async sendPushTelAsync(counselId: number, userName: string, userPhoneNumber?: string): Promise<void> {
+    await this.pusherSvc.sendCounselTelAsync(counselId.toString(), userName);
+
+    const newAlert = new CounselAlertEntity(2, userName, counselId, userPhoneNumber);
     await this.alertRepo.createAsync(newAlert);
   }
 }

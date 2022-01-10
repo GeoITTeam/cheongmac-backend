@@ -45,4 +45,12 @@ export default class TelLineRepository {
       },
     });
   }
+
+  public async findByTelAsync(): Promise<TelLineEntity[]> {
+    return await this.entityRepo.find({
+      where: {
+        receiveTel: 1,
+      },
+    });
+  }
 }
