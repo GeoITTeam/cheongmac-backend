@@ -18,10 +18,10 @@ import {
 import { ApiOperation, ApiParam, ApiResponse, ApiTags, ApiQuery } from '@nestjs/swagger';
 import {
   CreateCounselTelInput,
+  CounselTelDetailDto,
   CounselTelPreviewDto,
   DeleteCounselTelInput,
   UpdateCounselTelDoneInput,
-  CounselTelDetailDto,
 } from '../dtos';
 import {
   CreateReserveInput,
@@ -93,6 +93,18 @@ export default class ReservationsController {
     }
 
     return toCounselDetail(counsel);
+  }
+
+  @Get('tel/id/:id')
+  @ApiOperation({ summary: '특정 전화상담 데이터 불러오기 by id' })
+  @ApiResponse({ status: HttpStatus.OK, type: ReserveDetailDto })
+  async getReservationTelByIdAsync(@Param('id') id: number): Promise<CounselTelDetailDto> {
+    const counsel = await this.counselTelRepo.findByIdAsync(id);
+    if (!counsel) {
+      throw new NotFoundException('ReservationsController.getReservationTelByIdAsync: 해당 상담을 찾을 수 없습니다.');
+    }
+
+    return toCounselTelDetail(counsel);
   }
 
   @Get('seq/:seq/hashedPass/:password')
