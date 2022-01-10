@@ -19,9 +19,14 @@ export class TelLineEntity {
   @Column({ name: 'receive_online', type: 'tinyint', default: 0 })
   receiveOnline: number;
 
-  constructor(name: string, phoneNumber: string, receiveOnline = false) {
+  @ApiProperty({ type: Number, default: 0 })
+  @Column({ name: 'receive_tel', type: 'tinyint', default: 0 })
+  receiveTel: number;
+
+  constructor(name: string, phoneNumber: string, receiveOnline = false, receiveTel = false) {
     this.name = name;
     this.phoneNumber = phoneNumber;
     this.receiveOnline = receiveOnline ? 1 : 0;
+    this.receiveTel = receiveTel ? 1 : 0;
   }
 }
