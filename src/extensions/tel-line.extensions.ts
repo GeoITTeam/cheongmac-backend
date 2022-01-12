@@ -6,7 +6,7 @@ export const toTelLinePreview = (entity: TelLineEntity): TelLinePreviewDto => ({
   name: entity.name,
   tel: entity.phoneNumber,
   receiveOnline: entity.receiveOnline === 1,
-  receiveTel: false,
+  receiveTel: entity.receiveTel === 1,
 });
 
 export const toTelLinesPreview = (entities: TelLineEntity[]): TelLinePreviewDto[] =>

@@ -55,7 +55,7 @@ export default class TelLinesController {
     }
 
     for await (const line of data.lines) {
-      const newEntity = new TelLineEntity(line.name, line.tel, line.receiveOnline);
+      const newEntity = new TelLineEntity(line.name, line.tel, line.receiveOnline, line.receiveTel);
       await this.telRepo.createAsync(newEntity);
     }
 

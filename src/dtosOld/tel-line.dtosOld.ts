@@ -26,6 +26,9 @@ export class TelLineInfo {
 
   @ApiProperty({ type: Boolean })
   receiveOnline: boolean;
+
+  @ApiProperty({ type: Boolean })
+  receiveTel: boolean;
 }
 
 export class UpdateTelLinesInput {
