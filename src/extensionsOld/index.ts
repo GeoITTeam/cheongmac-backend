@@ -1,4 +1,3 @@
-export * from './alert.extensionsOld';
 export * from './board-temp.extensionsOld';
 export * from './board.extensionsOld';
 export * from './category.extensionsOld';

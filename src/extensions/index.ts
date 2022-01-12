@@ -1,3 +1,4 @@
+export * from './alert.extensions';
 export * from './artist-work.extensions';
 export * from './artist.extensions';
 export * from './company.extensions';
