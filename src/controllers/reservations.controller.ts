@@ -434,7 +434,7 @@ export default class ReservationsController {
       );
     }
 
-    const newEntity = new CounselTelEntity(data.userName, data.userPhoneNumber);
+    const newEntity = new CounselTelEntity(data.userName, data.userPhoneNumber, data.type);
     const newCounsel = await this.counselTelRepo.createAsync(newEntity);
 
     await this.sendReserveAlarmTelAsync(data.userName);

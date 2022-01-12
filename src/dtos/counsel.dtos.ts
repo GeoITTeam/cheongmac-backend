@@ -12,6 +12,9 @@ export class CounselTelDetailDto {
   @IsPhoneNumber('KR')
   userPhoneNumber: string;
 
+  @ApiProperty({ enum: [1, 2, 3, 4] })
+  type: 1 | 2 | 3 | 4;
+
   @ApiProperty({ type: String, maxLength: 255 })
   charge: string;
 
@@ -36,6 +39,9 @@ export class CounselTelPreviewDto {
   @IsPhoneNumber('KR')
   userPhoneNumber: string;
 
+  @ApiProperty({ enum: [1, 2, 3, 4] })
+  type: 1 | 2 | 3 | 4;
+
   @ApiProperty({ type: String, maxLength: 255 })
   charge: string;
 
@@ -56,6 +62,9 @@ export class CreateCounselTelInput {
   @ApiProperty({ type: String, maxLength: 255 })
   @IsPhoneNumber('KR')
   userPhoneNumber: string;
+
+  @ApiProperty({ enum: [1, 2, 3, 4] })
+  type: 1 | 2 | 3 | 4;
 }
 
 export class DeleteCounselTelInput {

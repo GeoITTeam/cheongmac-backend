@@ -9,6 +9,15 @@ export class CounselTelEntity extends BaseEntity {
   @Column({ name: 'user_phone_number', type: 'varchar', length: 255, default: '' })
   userPhoneNumber: string;
 
+  /**
+   * 1: 기타
+   * 2: 하지정맥류
+   * 3: 혈관질환
+   * 4: 자궁질환
+   */
+  @Column({ type: 'smallint', default: 1 })
+  type: 1 | 2 | 3 | 4;
+
   @Column({ type: 'varchar', length: 255, default: '' })
   charge: string;
 
@@ -18,10 +27,11 @@ export class CounselTelEntity extends BaseEntity {
   @Column({ name: 'done_date', type: 'datetime', default: '1000-01-01 00:00:00' })
   doneDate: Date;
 
-  constructor(userName: string, userPhoneNumber: string) {
+  constructor(userName: string, userPhoneNumber: string, type: 1 | 2 | 3 | 4) {
     super();
     this.userName = userName;
     this.userPhoneNumber = userPhoneNumber;
+    this.type = type;
   }
 
   setDone(charge: string): void {
