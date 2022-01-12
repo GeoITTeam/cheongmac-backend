@@ -266,8 +266,8 @@ export class UpdateBoardLikesInput {
   @ApiProperty({ enum: ['increase', 'decrease'] })
   type: 'increase' | 'decrease';
 
-  @ApiProperty({ type: Number })
-  memberSeq: number;
+  @ApiProperty({ type: Number, required: false, nullable: true })
+  memberSeq?: number;
 
   @ApiProperty({ type: Number })
   boardSeq: number;
