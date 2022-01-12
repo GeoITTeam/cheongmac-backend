@@ -7,6 +7,7 @@ import { TasksSchedule } from './infrastructure/schedules';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import {
+  AlertsController,
   AnalyticsController,
   ArtistsController,
   BaseController,
@@ -25,7 +26,6 @@ import {
   WorksController,
 } from './controllers';
 import {
-  AlertsControllerOld,
   AnalyticsControllerOld,
   BaseControllerOld,
   BoardsControllerOld,
@@ -144,6 +144,7 @@ import { BiztalkCoreService, SMSService } from './services';
 import SharedModule from './shared/shared.module';
 
 const allControllers = [
+  AlertsController,
   AnalyticsController,
   ArtistsController,
   BaseController,
@@ -162,7 +163,6 @@ const allControllers = [
   WorksController,
 ];
 const allOldControllers = [
-  AlertsControllerOld,
   AnalyticsControllerOld,
   BaseControllerOld,
   BoardsControllerOld,

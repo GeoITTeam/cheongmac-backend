@@ -1,3 +1,4 @@
+export { default as AlertsController } from './alerts.controller';
 export { default as AnalyticsController } from './analytics.controller';
 export { default as ArtistsController } from './artists.controller';
 export { default as BaseController } from './base.controller';

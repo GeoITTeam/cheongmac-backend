@@ -1,4 +1,3 @@
-export * from './alert.dtosOld';
 export * from './analytics.dtosOld';
 export * from './board-temp.dtosOld';
 export * from './board.dtosOld';

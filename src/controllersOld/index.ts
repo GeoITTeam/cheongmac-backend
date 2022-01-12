@@ -1,4 +1,3 @@
-export { default as AlertsControllerOld } from './alerts.controller';
 export { default as AnalyticsControllerOld } from './analytics.controller';
 export { default as BaseControllerOld } from './base.controller';
 export { default as BoardsControllerOld } from './boards.controller';

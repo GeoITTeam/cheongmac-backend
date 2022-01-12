@@ -22,7 +22,15 @@ export default class CounselAlertRepository {
     await this.entityRepo.delete(entity);
   }
 
-  public async findByDescAsync(skip?: number, take?: number): Promise<[CounselAlertEntity[], number]> {
+  public async findByIdAsync(id: number): Promise<CounselAlertEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        id,
+      },
+    });
+  }
+
+  public async findPaginatedAsync(skip?: number, take?: number): Promise<[CounselAlertEntity[], number]> {
     return await this.entityRepo.findAndCount({
       order: {
         createdAt: 'DESC',
