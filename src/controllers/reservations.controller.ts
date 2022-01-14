@@ -623,7 +623,7 @@ export default class ReservationsController {
     await this.smsSvc.sendSMSAsync(
       userName,
       userPhoneNumber,
-      `${userName}님의 전화상담이 신청되었습니다. 빠른 연락 드리도록 하겠습니다. 감사합니다`,
+      `[청맥병원] ${userName}님의 전화상담이 신청되었습니다. 확인 후 연락 드리도록 하겠습니다. 감사합니다`,
       undefined,
       6,
     );
