@@ -17,7 +17,7 @@ export class SMSService {
     to: string,
     message: string,
     reservationDate?: Date,
-    type: 0 | 1 | 2 | 3 | 4 | 5 = 0,
+    type: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 0,
   ): Promise<number> {
     const remainingCount = await this.smsSvc.sendSMSAsync(to, message, reservationDate);
     if (remainingCount) {
