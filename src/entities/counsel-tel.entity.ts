@@ -10,10 +10,10 @@ export class CounselTelEntity extends BaseEntity {
   userPhoneNumber: string;
 
   /**
-   * 1: 기타
-   * 2: 하지정맥류
-   * 3: 혈관질환
-   * 4: 자궁질환
+   * 1: 예약문의
+   * 2: 수술문의
+   * 3: 비용문의
+   * 4: 진료문의
    */
   @Column({ type: 'smallint', default: 1 })
   type: 1 | 2 | 3 | 4;

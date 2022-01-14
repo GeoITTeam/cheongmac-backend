@@ -48,6 +48,7 @@ import {
   CounselTelRepository,
   TelLineRepository,
 } from '../repositories';
+import { NotificationSMSRepository } from '../repositoriesLog';
 import { RecieverData, SMSService } from '../services';
 import { PusherService } from '../shared/services';
 import { getDayType, getNeedReserve, getReserveDate } from '../utils';
@@ -67,6 +68,7 @@ export default class ReservationsController {
     private readonly counselTelRepo: CounselTelRepository,
     private readonly telRepo: TelLineRepository,
     private readonly alertRepo: CounselAlertRepository,
+    private readonly smsRepo: NotificationSMSRepository,
     private readonly pusherSvc: PusherService,
     private readonly smsSvc: SMSService,
   ) {}
@@ -437,6 +439,7 @@ export default class ReservationsController {
     const newEntity = new CounselTelEntity(data.userName, data.userPhoneNumber, data.type);
     const newCounsel = await this.counselTelRepo.createAsync(newEntity);
 
+    await this.sendConfirmMessageAsync(data.userName, data.userPhoneNumber);
     await this.sendReserveAlarmTelAsync(data.userName);
     await this.sendPushTelAsync(newCounsel.id, data.userName, data.userPhoneNumber);
 
@@ -613,6 +616,16 @@ export default class ReservationsController {
       `${userName}님께서 전화상담을 신청하셨습니다.`,
       needReserve ? new Date(reserveDate) : undefined,
       1,
+    );
+  }
+
+  private async sendConfirmMessageAsync(userName: string, userPhoneNumber: string): Promise<void> {
+    await this.smsSvc.sendSMSAsync(
+      userName,
+      userPhoneNumber,
+      `${userName}님의 전화상담이 신청되었습니다. 빠른 연락 드리도록 하겠습니다. 감사합니다`,
+      undefined,
+      6,
     );
   }
 
