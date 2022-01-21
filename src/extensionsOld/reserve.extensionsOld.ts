@@ -13,6 +13,7 @@ export const toReserveDetail = (entity: ReserveEntity): ReserveDetailDto => ({
   hits: entity.ref,
   isPublic: entity.forumId === 'reserve_open',
   updatedAt: DayJS.unix(entity.signdate).toDate(),
+  attachments: [],
 });
 
 export const toReserveDetailWithCounsel = (
@@ -28,6 +29,7 @@ export const toReserveDetailWithCounsel = (
   hits: entity.ref,
   isPublic: entity.forumId === 'reserve_open',
   updatedAt: DayJS.unix(entity.signdate).toDate(),
+  attachments: [],
   hasCounsel: counselEntity !== undefined,
   counsel: counselEntity ? toReserveCounselPreview(counselEntity) : undefined,
 });
