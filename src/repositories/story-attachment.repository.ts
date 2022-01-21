@@ -14,6 +14,14 @@ export default class StoryAttachmentRepository {
     return await this.entityRepo.save(entity);
   }
 
+  public async findByBlobNameAsync(blobName: string): Promise<StoryAttachmentEntity | undefined> {
+    return await this.entityRepo.findOne({
+      where: {
+        attachmentFilename: blobName,
+      },
+    });
+  }
+
   public async findByStoryIdAsync(storyId: number): Promise<[StoryAttachmentEntity[], number]> {
     return await this.entityRepo.findAndCount({
       where: {
@@ -28,6 +36,10 @@ export default class StoryAttachmentRepository {
 
   public async deleteByStoryIdAsync(storyId: number): Promise<void> {
     await this.entityRepo.delete({ storyId });
+  }
+
+  public async deleteByBlobNameAsync(blobName: string): Promise<void> {
+    await this.entityRepo.delete({ attachmentFilename: blobName });
   }
 
   public async deleteByEntityAsync(entity: StoryAttachmentEntity): Promise<void> {

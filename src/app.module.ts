@@ -26,23 +26,7 @@ import {
   VerificationsController,
   WorksController,
 } from './controllers';
-import {
-  AnalyticsControllerOld,
-  BaseControllerOld,
-  BoardsControllerOld,
-  CategoriesControllerOld,
-  CompaniesControllerOld,
-  CounselsControllerOld,
-  DraftsControllerOld,
-  NotificationsControllerOld,
-  PopupsControllerOld,
-  ReservationsControllerOld,
-  SchedulesControllerOld,
-  TelLinesControllerOld,
-  TestControllerOld,
-  UploadControllerOld,
-  VerificationsControllerOld,
-} from './controllersOld';
+import { UploadControllerOld } from './controllersOld';
 import {
   ArtistEntity,
   ArtistWorkEntity,
@@ -72,28 +56,6 @@ import {
   RecommendationAnswerEntity,
 } from './entitiesLog';
 import {
-  AlertEntity,
-  BizTalkAlimTalkEntity,
-  BoardDraftEntity,
-  BoardEntity,
-  BoardTempEntity,
-  CategoryEntity,
-  LikeEntity,
-  LogEntranceEntity,
-  LogEntrancePowerEntity,
-  LogRecommendationEntity,
-  MemberEntity,
-  MemLoginEntity,
-  PopupEntity as PopupEntityOld,
-  ReserveCounselEntity,
-  ReserveEntity,
-  ScheduleEventEntity,
-  SetCompnayEntity,
-  SMSSendEntity,
-  TelLineEntity as TelLineEntityOld,
-  VerificationEntity,
-} from './entitiesOld';
-import {
   ArtistRepository,
   ArtistWorkRepository,
   CompanyRepository,
@@ -121,28 +83,6 @@ import {
   NotificationSMSRepository,
   RecommendationAnswerRepository,
 } from './repositoriesLog';
-import {
-  AlertRepositoryOld,
-  BizTalkAlimTalkRepositoryOld,
-  BoardDraftRepositoryOld,
-  BoardRepositoryOld,
-  BoardTempRepositoryOld,
-  CategoryRepositoryOld,
-  LikeRepositoryOld,
-  LogEntranceRepositoryOld,
-  LogEntrancePowerRepositoryOld,
-  LogRecommendationRepositoryOld,
-  MemberRepositoryOld,
-  MemLoginRepositoryOld,
-  PopupRepositoryOld,
-  ReserveCounselRepositoryOld,
-  ReserveRepositoryOld,
-  ScheduleEventRepositoryOld,
-  SetCompnayRepositoryOld,
-  SMSSendRepositoryOld,
-  TelLineRepositoryOld,
-  VerificationRepositoryOld,
-} from './repositoriesOld';
 import { BiztalkCoreService, SMSService } from './services';
 import SharedModule from './shared/shared.module';
 
@@ -166,23 +106,7 @@ const allControllers = [
   VerificationsController,
   WorksController,
 ];
-const allOldControllers = [
-  AnalyticsControllerOld,
-  BaseControllerOld,
-  BoardsControllerOld,
-  CategoriesControllerOld,
-  CompaniesControllerOld,
-  CounselsControllerOld,
-  DraftsControllerOld,
-  NotificationsControllerOld,
-  PopupsControllerOld,
-  ReservationsControllerOld,
-  SchedulesControllerOld,
-  TelLinesControllerOld,
-  TestControllerOld,
-  UploadControllerOld,
-  VerificationsControllerOld,
-];
+const allControllersOld = [UploadControllerOld];
 const allEntities = [
   ArtistEntity,
   ArtistWorkEntity,
@@ -210,28 +134,6 @@ const allLogEntities = [
   NotificationAlimtalkEntity,
   NotificationSMSEntity,
   RecommendationAnswerEntity,
-];
-const allOldEntities = [
-  AlertEntity,
-  BizTalkAlimTalkEntity,
-  BoardDraftEntity,
-  BoardEntity,
-  BoardTempEntity,
-  CategoryEntity,
-  LikeEntity,
-  LogEntranceEntity,
-  LogEntrancePowerEntity,
-  LogRecommendationEntity,
-  MemberEntity,
-  MemLoginEntity,
-  PopupEntityOld,
-  ReserveCounselEntity,
-  ReserveEntity,
-  ScheduleEventEntity,
-  SetCompnayEntity,
-  SMSSendEntity,
-  TelLineEntityOld,
-  VerificationEntity,
 ];
 const allRepositories = [
   ArtistRepository,
@@ -261,28 +163,6 @@ const allLogRepositories = [
   NotificationSMSRepository,
   RecommendationAnswerRepository,
 ];
-const allOldRepositories = [
-  AlertRepositoryOld,
-  BizTalkAlimTalkRepositoryOld,
-  BoardDraftRepositoryOld,
-  BoardRepositoryOld,
-  BoardTempRepositoryOld,
-  CategoryRepositoryOld,
-  LikeRepositoryOld,
-  LogEntranceRepositoryOld,
-  LogEntrancePowerRepositoryOld,
-  LogRecommendationRepositoryOld,
-  MemberRepositoryOld,
-  MemLoginRepositoryOld,
-  PopupRepositoryOld,
-  ReserveCounselRepositoryOld,
-  ReserveRepositoryOld,
-  ScheduleEventRepositoryOld,
-  SetCompnayRepositoryOld,
-  SMSSendRepositoryOld,
-  TelLineRepositoryOld,
-  VerificationRepositoryOld,
-];
 const allServices = [BiztalkCoreService, SMSService];
 const allSchedules = [TasksSchedule];
 
@@ -303,30 +183,11 @@ const allSchedules = [TasksSchedule];
       entities: ['dist/**/*.entity{.ts,.js}'],
       ssl: {},
     }),
-    TypeOrmModule.forRoot({
-      name: 'old',
-      type: 'mariadb',
-      host: process.env.DB_HOST_OLD,
-      port: process.env.DB_PORT_OLD as unknown as number,
-      database: process.env.DB_NAME_OLD,
-      username: process.env.DB_USER_OLD,
-      password: process.env.DB_PASSWORD_OLD,
-      entities: ['dist/**/*.entityOld{.ts,.js}'],
-      ssl: process.env.NODE_ENV === 'development' ? {} : false,
-    }),
     TypeOrmModule.forFeature([...allEntities, ...allLogEntities], 'default'),
-    TypeOrmModule.forFeature([...allOldEntities], 'old'),
     ScheduleModule.forRoot(),
     SharedModule,
   ],
-  controllers: [AppController, ...allControllers, ...allOldControllers],
-  providers: [
-    AppService,
-    ...allRepositories,
-    ...allLogRepositories,
-    ...allOldRepositories,
-    ...allServices,
-    ...allSchedules,
-  ],
+  controllers: [AppController, ...allControllersOld, ...allControllers],
+  providers: [AppService, ...allRepositories, ...allLogRepositories, ...allServices, ...allSchedules],
 })
 export class AppModule {}

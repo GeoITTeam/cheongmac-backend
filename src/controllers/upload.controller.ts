@@ -35,7 +35,7 @@ export default class UploadController {
     return toUploadedResult(result);
   }
 
-  @Post('attachment/counsel')
+  @Post('attachments/counsel')
   @ApiConsumes('multipart/form-data')
   @ApiFiles('files')
   @ApiOperation({ summary: 'Blob 에에디터 내부의 이미지 업로드 (Multiple)' })
