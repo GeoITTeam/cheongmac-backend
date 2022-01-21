@@ -30,6 +30,9 @@ export class ReserveDetailDto {
 
   @ApiProperty({ type: Date })
   updatedAt: Date;
+
+  @ApiProperty({ type: [UploadedResultDto], default: [] })
+  attachments: UploadedResultDto[];
 }
 
 export class ReserveDetailWithCounselDto {
@@ -59,6 +62,9 @@ export class ReserveDetailWithCounselDto {
 
   @ApiProperty({ type: Date })
   updatedAt: Date;
+
+  @ApiProperty({ type: [UploadedResultDto], default: [] })
+  attachments: UploadedResultDto[];
 
   @ApiProperty({ type: Boolean })
   hasCounsel: boolean;

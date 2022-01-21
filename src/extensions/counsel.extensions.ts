@@ -1,6 +1,6 @@
-import { CounselTelDetailDto, CounselTelPreviewDto } from '../dtos';
+import { CounselTelDetailDto, CounselTelPreviewDto, UploadedResultDto } from '../dtos';
 import { ReserveCounselPreviewDto, ReserveDetailDto, ReserveDetailWithCounselDto, ReservePreviewDto } from '../dtosOld';
-import { CounselAnswerEntity, CounselEntity, CounselTelEntity } from '../entities';
+import { CounselAnswerEntity, CounselAttachmentEntity, CounselEntity, CounselTelEntity } from '../entities';
 
 const toAnswerPreview = (entity: CounselAnswerEntity): ReserveCounselPreviewDto => ({
   seq: entity.id,
@@ -8,6 +8,14 @@ const toAnswerPreview = (entity: CounselAnswerEntity): ReserveCounselPreviewDto 
   adminName: '청맥병원',
   createdAt: entity.createdAt,
 });
+
+const toAttachmentPreview = (entity: CounselAttachmentEntity): UploadedResultDto => ({
+  fileName: entity.attachmentFilename,
+  blobUrl: `${entity.attachmentDomain}${entity.attachmentBlobname}`,
+});
+
+export const toAttachmentsPreview = (entities: CounselAttachmentEntity[]): UploadedResultDto[] =>
+  entities.map((e) => toAttachmentPreview(e));
 
 export const toCounselDetail = (entity: CounselEntity): ReserveDetailDto => ({
   seq: entity.id,
@@ -20,6 +28,7 @@ export const toCounselDetail = (entity: CounselEntity): ReserveDetailDto => ({
   isPublic: entity.passwordHash === '',
   // TODO: DTO 변수이름을 createdAt 으로 변경
   updatedAt: entity.createdAt,
+  attachments: entity.attachments && entity.attachments.length > 0 ? toAttachmentsPreview(entity.attachments) : [],
 });
 
 export const toCounselDetailWithAnswer = (entity: CounselEntity): ReserveDetailWithCounselDto => ({
@@ -33,6 +42,7 @@ export const toCounselDetailWithAnswer = (entity: CounselEntity): ReserveDetailW
   isPublic: entity.passwordHash === '',
   // TODO: DTO 변수이름을 createdAt 으로 변경
   updatedAt: entity.createdAt,
+  attachments: entity.attachments && entity.attachments.length > 0 ? toAttachmentsPreview(entity.attachments) : [],
   hasCounsel: entity.hasAnswer === 1,
   counsel: entity.answers.length > 0 ? toAnswerPreview(entity.answers[0]) : undefined,
 });
