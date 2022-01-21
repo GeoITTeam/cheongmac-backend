@@ -3,6 +3,7 @@ export { default as ArtistWorkRepository } from './artist-work.repository';
 export { default as CompanyRepository } from './company.repository';
 export { default as CounselAlertRepository } from './counsel-alert.repository';
 export { default as CounselAnswerRepository } from './counsel-answer.repository';
+export { default as CounselAttachmentRepository } from './counsel-attachment.repository';
 export { default as CounselTelRepository } from './counsel-tel.repository';
 export { default as CounselRepository } from './counsel.repository';
 export { default as PopupRepository } from './popup.repository';

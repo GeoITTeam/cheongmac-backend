@@ -3,8 +3,13 @@ import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { BlobServiceClient } from '@azure/storage-blob';
 import { Multipart } from 'fastify-multipart';
 
+export interface UploadedBlobResult {
+  fileName: string;
+  blobUrl: string;
+}
+
 @Injectable()
-export default class BlobService {
+export class BlobService {
   private readonly blobClient: BlobServiceClient | undefined;
 
   constructor() {
@@ -52,7 +57,7 @@ export default class BlobService {
     }
   }
 
-  async uploadBlobAsync(containerName: string, file: Multipart): Promise<string | undefined> {
+  async uploadBlobAsync(containerName: string, file: Multipart): Promise<UploadedBlobResult | undefined> {
     if (!this.blobClient) {
       return undefined;
     }
@@ -69,7 +74,7 @@ export default class BlobService {
         return undefined;
       }
 
-      return blockBlobClient.url;
+      return { fileName: file.filename, blobUrl: blockBlobClient.url };
     } catch (error) {
       if (error instanceof Error) {
         Logger.error(`BlobService.uploadBlobAsync: ${error.toString()}`);
@@ -82,13 +87,13 @@ export default class BlobService {
   async uploadBlobsAsync(
     containerName: string,
     files: AsyncIterableIterator<Multipart>,
-  ): Promise<string[] | undefined> {
+  ): Promise<UploadedBlobResult[] | undefined> {
     if (!this.blobClient) {
       return undefined;
     }
 
     try {
-      const urlList: string[] = [];
+      const urlList: UploadedBlobResult[] = [];
       for await (const file of files) {
         const mpBuffer = await file.toBuffer();
         const containerClient = this.blobClient.getContainerClient(containerName);
@@ -101,7 +106,7 @@ export default class BlobService {
           return undefined;
         }
 
-        urlList.push(blockBlobClient.url);
+        urlList.push({ fileName: file.filename, blobUrl: blockBlobClient.url });
       }
 
       return urlList;
