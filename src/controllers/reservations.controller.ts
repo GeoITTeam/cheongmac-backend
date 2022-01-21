@@ -33,7 +33,7 @@ import {
   ReservePreviewDto,
   UpdateReserveCheckStateInput,
 } from '../dtosOld';
-import { CounselAlertEntity, CounselEntity, CounselTelEntity } from '../entities';
+import { CounselAlertEntity, CounselAttachmentEntity, CounselEntity, CounselTelEntity } from '../entities';
 import {
   toCounselDetail,
   toCounselDetailWithAnswer,
@@ -44,6 +44,7 @@ import {
 import {
   CounselAlertRepository,
   CounselAnswerRepository,
+  CounselAttachmentRepository,
   CounselRepository,
   CounselTelRepository,
   TelLineRepository,
@@ -64,6 +65,7 @@ DayJS.extend(UTCPlugin);
 export default class ReservationsController {
   constructor(
     private readonly answerRepo: CounselAnswerRepository,
+    private readonly attachmentRepo: CounselAttachmentRepository,
     private readonly counselRepo: CounselRepository,
     private readonly counselTelRepo: CounselTelRepository,
     private readonly telRepo: TelLineRepository,
@@ -422,6 +424,13 @@ export default class ReservationsController {
 
     await this.sendReserveAlarmAsync(data.userName);
     await this.sendPushOnlineAsync(newCounsel.id, data.userName, data.userHP);
+
+    if (data.attachments && data.attachments.length > 0) {
+      data.attachments.forEach(async (a) => {
+        const newAttachmentEntity = new CounselAttachmentEntity(newCounsel.id, a.blobUrl, a.fileName);
+        await this.attachmentRepo.createAsync(newAttachmentEntity);
+      });
+    }
 
     return toCounselDetail(newCounsel);
   }

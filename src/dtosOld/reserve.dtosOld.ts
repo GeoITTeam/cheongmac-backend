@@ -1,6 +1,7 @@
 import { IsPhoneNumber } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { ReserveCounselPreviewDto } from './reserve-counsel.dtosOld';
+import { UploadedResultDto } from '../dtos';
 
 export class ReserveDetailDto {
   @ApiProperty({ type: Number })
@@ -137,6 +138,9 @@ export class CreateReserveInput {
 
   @ApiProperty({ type: String, maxLength: 255, nullable: true })
   password?: string;
+
+  @ApiProperty({ type: [UploadedResultDto], nullable: true, required: false })
+  attachments?: UploadedResultDto[];
 }
 
 export class CreateReserveTelInput {
