@@ -28,7 +28,7 @@ export default class CounselRepository {
         where: {
           id,
         },
-        relations: ['answers'],
+        relations: ['attachments', 'answers'],
       });
     }
 
@@ -36,6 +36,7 @@ export default class CounselRepository {
       where: {
         id,
       },
+      relations: ['attachments'],
     });
   }
 
