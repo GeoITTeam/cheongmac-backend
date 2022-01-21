@@ -3,6 +3,7 @@ export * from './artist-work.entity';
 export * from './company.entity';
 export * from './counsel-alert.entity';
 export * from './counsel-answer.entity';
+export * from './counsel-attachment.entity';
 export * from './counsel-tel.entity';
 export * from './counsel.entity';
 export * from './popup.entity';

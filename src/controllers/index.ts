@@ -13,5 +13,6 @@ export { default as ReviewsController } from './reviews.controller';
 export { default as StoriesController } from './stories.controller';
 export { default as ReservationsController } from './reservations.controller';
 export { default as TelLinesController } from './tellines.controller';
+export { default as UploadController } from './upload.controller';
 export { default as VerificationsController } from './verifications.controller';
 export { default as WorksController } from './works.controller';

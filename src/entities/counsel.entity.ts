@@ -27,6 +27,9 @@ export class CounselEntity extends BaseEntity {
   @OneToMany('counsels_answer', 'counsel')
   answers: any[];
 
+  @OneToMany('counsels_attachments', 'counsel')
+  attachments: any[];
+
   constructor(userName: string, userPhoneNumber: string, title: string, contents: string, passwordHash = '') {
     super();
     this.userName = userName;

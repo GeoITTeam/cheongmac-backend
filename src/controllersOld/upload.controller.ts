@@ -146,7 +146,7 @@ export default class UploadController {
       throw new NotAcceptableException('UploadController.uploadAttachment: Uploading file was failed');
     }
 
-    return result;
+    return result.blobUrl;
   }
 
   @Post('editor/image')
@@ -167,7 +167,7 @@ export default class UploadController {
       throw new NotAcceptableException('UploadController.uploadImage: Uploading file was failed');
     }
 
-    return result;
+    return result.blobUrl;
   }
 
   @Post('editor/images')
@@ -189,7 +189,7 @@ export default class UploadController {
       throw new NotAcceptableException('UploadController.uploadImages: Uploading files was failed');
     }
 
-    return results;
+    return results.map((r) => r.blobUrl);
   }
 
   @Post('popup')
@@ -210,7 +210,7 @@ export default class UploadController {
       throw new NotAcceptableException('UploadController.uploadPopup: Uploading file was failed');
     }
 
-    return result;
+    return result.blobUrl;
   }
 
   @Post('attachment/test')
@@ -232,7 +232,7 @@ export default class UploadController {
     }
 
     return {
-      link: result,
+      link: result.blobUrl,
       name: uploadeFile.filename,
     } as UploadFileDto;
   }
@@ -256,7 +256,7 @@ export default class UploadController {
     }
 
     return {
-      link: result,
+      link: result.blobUrl,
       name: uploadedImage.filename,
     } as UploadFileDto;
   }
@@ -280,7 +280,7 @@ export default class UploadController {
     }
 
     return {
-      link: result,
+      link: result.blobUrl,
       name: uploadedImage.filename,
     } as UploadFileDto;
   }
@@ -304,7 +304,7 @@ export default class UploadController {
     }
 
     return {
-      link: result,
+      link: result.blobUrl,
       name: uploadedVideo.filename,
     } as UploadFileDto;
   }
@@ -328,7 +328,7 @@ export default class UploadController {
     }
 
     return {
-      link: result,
+      link: result.blobUrl,
       name: uploadedImage.filename,
     } as UploadFileDto;
   }
