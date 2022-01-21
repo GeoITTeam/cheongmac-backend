@@ -1,13 +1,12 @@
 import DayJS from 'dayjs';
 import { Injectable } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
-import { VerificationPhoneRepository } from '@/repositories';
-import { BoardRepositoryOld } from '@/repositoriesOld';
+import { StoryRepository, VerificationPhoneRepository } from '@/repositories';
 
 @Injectable()
 export class TasksSchedule {
   constructor(
-    private readonly boardRepo: BoardRepositoryOld,
+    private readonly storyRepo: StoryRepository,
     private readonly verifyingRepo: VerificationPhoneRepository,
   ) {}
 
@@ -16,12 +15,12 @@ export class TasksSchedule {
     timeZone: 'Asia/Seoul',
   })
   async checkExpiredNewJob(): Promise<void> {
-    const boards = await this.boardRepo.findExpiredNewAsync();
-    boards.forEach((board) => {
-      board.updateNewState();
+    const [stories, _] = await this.storyRepo.findExpiredNewAsync();
+    stories.forEach((story) => {
+      story.updateNewState(false);
     });
 
-    await this.boardRepo.updateMultipleAsync(boards);
+    await this.storyRepo.updateMultipleAsync(stories);
   }
 
   @Cron(CronExpression.EVERY_5_MINUTES, {

@@ -207,4 +207,8 @@ export default class StoryRepository {
   public async updateAsync(entity: StoryEntity): Promise<StoryEntity> {
     return await this.entityRepo.save(entity);
   }
+
+  public async updateMultipleAsync(entity: StoryEntity[]): Promise<StoryEntity[]> {
+    return await this.entityRepo.save(entity);
+  }
 }

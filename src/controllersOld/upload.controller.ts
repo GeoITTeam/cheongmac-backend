@@ -21,8 +21,8 @@ import {
   DeletePopupImageInput,
   UploadFileDto,
 } from '../dtosOld';
-import { BoardRepositoryOld } from '../repositoriesOld';
-import { getFileNameFromURL, getFileNamesFromURLs, getKeyByValue } from '../utils';
+import { StoryAttachmentRepository, StoryRepository } from '../repositories';
+import { getFileNameFromURL, getFileNamesFromURLs } from '../utils';
 
 @Controller({
   path: 'Upload',
@@ -30,7 +30,11 @@ import { getFileNameFromURL, getFileNamesFromURLs, getKeyByValue } from '../util
 })
 @ApiTags('Upload')
 export default class UploadController {
-  constructor(private readonly boardRepo: BoardRepositoryOld, private readonly blobSvc: BlobService) {}
+  constructor(
+    private readonly attachmentRepoS: StoryAttachmentRepository,
+    private readonly storyRepo: StoryRepository,
+    private readonly blobSvc: BlobService,
+  ) {}
 
   @Delete('attachment')
   @ApiOperation({ summary: 'Blob 에서 게시글 첨부파일 삭제 (Single)' })
@@ -59,22 +63,12 @@ export default class UploadController {
 
     await this.blobSvc.deleteBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, getFileNameFromURL(data.fileUrl));
 
-    const board = await this.boardRepo.findBySeqAsync(data.boardSeq);
+    const board = await this.storyRepo.findByIdAsync(data.boardSeq);
     if (!board) {
       throw new NotFoundException('UploadController.deleteAttachment: Board not found');
     }
 
-    const tableName = getKeyByValue(board, getFileNameFromURL(data.fileUrl));
-    if (tableName === 'attfilename1') {
-      board.updateAttachment1('', '', '');
-    }
-    if (tableName === 'attfilename2') {
-      board.updateAttachment2('', '', '');
-    }
-    if (tableName === 'attfilename3') {
-      board.updateAttachment3('', '', '');
-    }
-    await this.boardRepo.updateAsync(board);
+    await this.attachmentRepoS.deleteByBlobNameAsync(getFileNameFromURL(data.fileUrl));
 
     return true;
   }
