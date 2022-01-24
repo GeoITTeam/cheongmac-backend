@@ -80,7 +80,7 @@ export default class ReservationsController {
   @ApiOperation({ summary: '특정 온라인상담 데이터 불러오기 by uid' })
   @ApiResponse({ status: HttpStatus.OK, type: ReserveDetailDto })
   async getReservationByUidAsync(@Param('uid') uid: string): Promise<ReserveDetailDto> {
-    const counsel = await this.counselRepo.findByIdAsync(+uid);
+    const counsel = await this.counselRepo.findByIdAsync(+uid, false, true);
     if (!counsel) {
       throw new NotFoundException('ReservationsController.getReservationByUidAsync: 해당 상담을 찾을 수 없습니다.');
     }
