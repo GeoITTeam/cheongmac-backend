@@ -8,6 +8,7 @@ import {
   Delete,
   Get,
   HttpStatus,
+  NotAcceptableException,
   NotFoundException,
   Param,
   Post,
@@ -412,6 +413,7 @@ export default class ReservationsController {
   @Post('')
   @ApiOperation({ summary: '상담 등록' })
   @ApiResponse({ status: HttpStatus.OK, type: ReserveDetailDto, description: '새로운 상담이 등록되었습니다.' })
+  @ApiResponse({ status: HttpStatus.NOT_ACCEPTABLE, description: '첨부파일은 최대 3개까지 업로드 가능합니다.' })
   async createReservationAsync(@Body() data: CreateReserveInput): Promise<ReserveDetailDto> {
     if (!data) {
       throw new BadRequestException(
@@ -426,6 +428,12 @@ export default class ReservationsController {
     await this.sendPushOnlineAsync(newCounsel.id, data.userName, data.userHP);
 
     if (data.attachments && data.attachments.length > 0) {
+      if (data.attachments.length > 3) {
+        throw new NotAcceptableException(
+          'ReservationsController.createReservationAsync: 상담생성 데이터를 찾을 수 없습니다.',
+        );
+      }
+
       data.attachments.forEach(async (a) => {
         const newAttachmentEntity = new CounselAttachmentEntity(newCounsel.id, a.blobUrl, a.fileName);
         await this.attachmentRepo.createAsync(newAttachmentEntity);
