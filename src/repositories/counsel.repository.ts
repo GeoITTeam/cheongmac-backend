@@ -22,8 +22,29 @@ export default class CounselRepository {
     await this.entityRepo.delete(entity);
   }
 
-  public async findByIdAsync(id: number, includeAnswers = false): Promise<CounselEntity | undefined> {
+  public async findByIdAsync(
+    id: number,
+    includeAnswers = false,
+    includeAttachments = false,
+  ): Promise<CounselEntity | undefined> {
+    // TODO: Optimize this with 'conditional relations'
     if (includeAnswers) {
+      return await this.entityRepo.findOne({
+        where: {
+          id,
+        },
+        relations: ['answers'],
+      });
+    }
+    if (includeAttachments) {
+      return await this.entityRepo.findOne({
+        where: {
+          id,
+        },
+        relations: ['attachments'],
+      });
+    }
+    if (includeAnswers && includeAttachments) {
       return await this.entityRepo.findOne({
         where: {
           id,
@@ -36,7 +57,6 @@ export default class CounselRepository {
       where: {
         id,
       },
-      relations: ['attachments'],
     });
   }
 
