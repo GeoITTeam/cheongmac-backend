@@ -12,6 +12,7 @@ const toAnswerPreview = (entity: CounselAnswerEntity): ReserveCounselPreviewDto 
 const toAttachmentPreview = (entity: CounselAttachmentEntity): UploadedResultDto => ({
   fileName: entity.attachmentFilename,
   blobUrl: `${entity.attachmentDomain}${entity.attachmentBlobname}`,
+  fileSizeBytes: entity.fileSizeBytes,
 });
 
 export const toAttachmentsPreview = (entities: CounselAttachmentEntity[]): UploadedResultDto[] =>

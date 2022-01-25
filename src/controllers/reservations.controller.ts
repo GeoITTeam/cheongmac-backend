@@ -435,7 +435,7 @@ export default class ReservationsController {
       }
 
       data.attachments.forEach(async (a) => {
-        const newAttachmentEntity = new CounselAttachmentEntity(newCounsel.id, a.blobUrl, a.fileName);
+        const newAttachmentEntity = new CounselAttachmentEntity(newCounsel.id, a.blobUrl, a.fileName, a.fileSizeBytes);
         await this.attachmentRepo.createAsync(newAttachmentEntity);
       });
     }
