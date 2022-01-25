@@ -28,6 +28,14 @@ export default class CounselRepository {
     includeAttachments = false,
   ): Promise<CounselEntity | undefined> {
     // TODO: Optimize this with 'conditional relations'
+    if (includeAnswers && includeAttachments) {
+      return await this.entityRepo.findOne({
+        where: {
+          id,
+        },
+        relations: ['attachments', 'answers'],
+      });
+    }
     if (includeAnswers) {
       return await this.entityRepo.findOne({
         where: {
@@ -42,14 +50,6 @@ export default class CounselRepository {
           id,
         },
         relations: ['attachments'],
-      });
-    }
-    if (includeAnswers && includeAttachments) {
-      return await this.entityRepo.findOne({
-        where: {
-          id,
-        },
-        relations: ['attachments', 'answers'],
       });
     }
 
