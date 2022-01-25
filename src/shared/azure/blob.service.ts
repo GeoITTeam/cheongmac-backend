@@ -6,6 +6,7 @@ import { Multipart } from 'fastify-multipart';
 export interface UploadedBlobResult {
   fileName: string;
   blobUrl: string;
+  fileSizeBytes: number;
 }
 
 @Injectable()
@@ -74,7 +75,11 @@ export class BlobService {
         return undefined;
       }
 
-      return { fileName: file.filename, blobUrl: blockBlobClient.url };
+      return {
+        fileName: file.filename,
+        blobUrl: blockBlobClient.url,
+        fileSizeBytes: (await blockBlobClient.getProperties()).contentLength!,
+      };
     } catch (error) {
       if (error instanceof Error) {
         Logger.error(`BlobService.uploadBlobAsync: ${error.toString()}`);
@@ -106,7 +111,11 @@ export class BlobService {
           return undefined;
         }
 
-        urlList.push({ fileName: file.filename, blobUrl: blockBlobClient.url });
+        urlList.push({
+          fileName: file.filename,
+          blobUrl: blockBlobClient.url,
+          fileSizeBytes: (await blockBlobClient.getProperties()).contentLength!,
+        });
       }
 
       return urlList;

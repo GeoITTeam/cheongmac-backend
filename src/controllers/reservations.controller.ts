@@ -138,7 +138,7 @@ export default class ReservationsController {
   @ApiOperation({ summary: '특정 온라인상담 데이터 불러오기 by seq (답변 포함)' })
   @ApiResponse({ status: HttpStatus.OK, type: ReserveDetailWithCounselDto })
   async getReservationBySeqWithCounselAsync(@Param('seq') seq: number): Promise<ReserveDetailWithCounselDto> {
-    const counsel = await this.counselRepo.findByIdAsync(seq, true);
+    const counsel = await this.counselRepo.findByIdAsync(seq, true, true);
     if (!counsel) {
       throw new NotFoundException(
         'ReservationsController.getReservationBySeqWithCounselAsync: 해당 상담을 찾을 수 없습니다.',
@@ -155,7 +155,7 @@ export default class ReservationsController {
     @Param('seq') seq: number,
     @Param('password') password: string,
   ): Promise<ReserveDetailWithCounselDto> {
-    const counsel = await this.counselRepo.findByIdAsync(seq, true);
+    const counsel = await this.counselRepo.findByIdAsync(seq, true, true);
     if (!counsel) {
       throw new NotFoundException(
         'ReservationsController.getReservationBySeqAndPassWithCounselAsync: 해당 상담을 찾을 수 없습니다.',
