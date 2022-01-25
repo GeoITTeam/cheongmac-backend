@@ -6,4 +6,7 @@ export class UploadedResultDto {
 
   @ApiProperty({ type: String })
   blobUrl: string;
+
+  @ApiProperty({ type: Number })
+  fileSizeBytes: number;
 }

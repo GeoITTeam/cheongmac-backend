@@ -22,14 +22,19 @@ export class CounselAttachmentEntity extends BaseEntity {
   @Column({ name: 'attachment_filename', type: 'varchar', length: 255 })
   attachmentFilename: string;
 
+  @ApiProperty({ type: Number })
+  @Column({ name: 'file_size_bytes', type: 'int' })
+  fileSizeBytes: number;
+
   @ManyToOne('counsels', 'attachments')
   @JoinColumn({ name: 'counsel_id' })
   counsel: CounselEntity;
 
-  constructor(counselId: number, attachmentUrl: string, fileName: string) {
+  constructor(counselId: number, attachmentUrl: string, fileName: string, fileSizeBytes: number) {
     super();
     this.counselId = counselId;
     this.attachmentFilename = fileName;
+    this.fileSizeBytes = fileSizeBytes;
 
     if (attachmentUrl && attachmentUrl !== '') {
       this.attachmentDomain = getDirectoryFromURL(attachmentUrl);
