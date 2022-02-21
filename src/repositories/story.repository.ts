@@ -87,7 +87,7 @@ export default class StoryRepository {
     return await this.entityRepo.findAndCount({
       where: {
         isNew: 1,
-        signdate: LessThan(DayJS().tz('Asia/Seoul').subtract(2, 'week').unix()),
+        signdate: LessThan(DayJS().tz('Asia/Seoul').subtract(1, 'week').unix()),
       },
     });
   }

@@ -129,6 +129,7 @@ export class StoryEntity extends BaseEntity {
     this.subType = subType;
     this.title = title;
     this.contents = contents;
+    this.isNew = 1;
 
     if (thumbnailUrl && thumbnailUrl !== '') {
       this.imageThumbnailDomain = getDirectoryFromURL(thumbnailUrl);
