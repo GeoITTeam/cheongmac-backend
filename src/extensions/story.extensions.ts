@@ -1,3 +1,4 @@
+import { StoryTypeDto } from '../dtos';
 import { BoardDetailDto, BoardPreviewDto } from '../dtosOld';
 import { convertOldType, StoryEntity } from '../entities';
 
@@ -48,3 +49,8 @@ export const toStoryPreview = (entity: StoryEntity): BoardPreviewDto => ({
 });
 
 export const toStoriesPreview = (entities: StoryEntity[]): BoardPreviewDto[] => entities.map((e) => toStoryPreview(e));
+
+export const toStoryType = (entity?: StoryEntity): StoryTypeDto => ({
+  hasNew: entity !== undefined,
+  type: entity ? convertOldType(entity.type) : undefined,
+});

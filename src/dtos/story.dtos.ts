@@ -46,3 +46,11 @@ export class CreateStoryInput {
   @ApiProperty({ type: Boolean, nullable: true })
   isHero?: boolean;
 }
+
+export class StoryTypeDto {
+  @ApiProperty({ enum: Boolean })
+  hasNew: boolean;
+
+  @ApiProperty({ enum: ['notice', 'news', 'media', 'contribution'] })
+  type?: 'notice' | 'news' | 'media' | 'contribution';
+}

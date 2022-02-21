@@ -13,6 +13,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { StoryTypeDto } from '../dtos';
 import {
   BoardDetailDto,
   BoardPreviewDto,
@@ -24,7 +25,7 @@ import {
   WithPrevNext,
 } from '../dtosOld';
 import { convertTypeFromValueOld, StoryAttachmentEntity, StoryEntity } from '../entities';
-import { toStoryDetail, toStoriesPreview } from '../extensions';
+import { toStoryDetail, toStoryType, toStoriesPreview } from '../extensions';
 import { StoryAttachmentRepository, StoryDraftRepository, StoryRepository } from '../repositories';
 import { BlobService } from '../shared/services';
 
@@ -205,6 +206,15 @@ export default class StoriesController {
       pageSize,
     );
     return new PaginatedItemsViewModel(pageIndex, pageSize, totalItems, toStoriesPreview(stories));
+  }
+
+  @Get('check/new/last')
+  @ApiOperation({ summary: '마지막 new 태그된 게시글의 type 불러오기' })
+  @ApiResponse({ status: HttpStatus.OK, type: StoryTypeDto })
+  async getLastNewStory(): Promise<StoryTypeDto> {
+    const [stories, totalItems] = await this.storyRepo.findNewAsync();
+
+    return toStoryType(stories.length > 0 ? stories[0] : undefined);
   }
 
   @Post('')

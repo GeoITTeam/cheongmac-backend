@@ -77,6 +77,9 @@ export default class StoryRepository {
       where: {
         isNew: 1,
       },
+      order: {
+        createdAt: 'DESC',
+      },
     });
   }
 
