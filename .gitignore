@@ -37,3 +37,4 @@ lerna-debug.log*
 graphql.schema.ts
 package-lock.json
 yarn.lock
+.yarn
