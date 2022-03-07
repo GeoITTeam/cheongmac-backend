@@ -1,3 +1,4 @@
+import { CompanyCountInfoDto } from '../dtos';
 import { CompanyDetailDto } from '../dtosOld';
 import { CompanyEntity } from '../entities';
 
@@ -13,4 +14,12 @@ export const toCompanyDetail = (entity: CompanyEntity): CompanyDetailDto => ({
   addr2: entity.address2,
   charge: entity.charge,
   chargeTel: entity.chargePhoneNumber,
+});
+
+export const toCompanyCountInfo = (entity: CompanyEntity): CompanyCountInfoDto => ({
+  seq: entity.id,
+  doctorCount: entity.doctorCount,
+  doctorTotalCareer: entity.doctorTotalCareer,
+  surgeryCount: entity.surgeryCount,
+  patientCount: entity.patientCount,
 });

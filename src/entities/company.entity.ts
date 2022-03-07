@@ -48,6 +48,18 @@ export class CompanyEntity extends BaseEntity {
   @Column({ name: 'charge_email', type: 'varchar', length: 255, default: '' })
   chargeEmail: string;
 
+  @Column({ name: 'doctor_count', type: 'int', default: 0 })
+  doctorCount: number;
+
+  @Column({ name: 'doctor_total_career', type: 'int', default: 0 })
+  doctorTotalCareer: number;
+
+  @Column({ name: 'surgery_count', type: 'int', default: 0 })
+  surgeryCount: number;
+
+  @Column({ name: 'patient_count', type: 'int', default: 0 })
+  patientCount: number;
+
   updateSettings(
     name: string,
     businessNumber: string,
@@ -70,5 +82,12 @@ export class CompanyEntity extends BaseEntity {
     this.address2 = address2;
     this.charge = charge;
     this.chargePhoneNumber = chargePhoneNumber;
+  }
+
+  updateCountInfo(doctorCount: number, doctorTotalCareer: number, surgeryCount: number, patientCount: number): void {
+    this.doctorCount = doctorCount;
+    this.doctorTotalCareer = doctorTotalCareer;
+    this.surgeryCount = surgeryCount;
+    this.patientCount = patientCount;
   }
 }
