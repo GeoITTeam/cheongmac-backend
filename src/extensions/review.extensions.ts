@@ -15,6 +15,7 @@ export const toReviewDetail = (entity: ReviewEntity): BoardDetailDto => ({
   heroUrl: `${entity.imageHeroDomain}${entity.imageHeroFilename}`,
   heroDescription: entity.heroDescription,
   detailUrl: `${entity.imageDetailDomain}${entity.imageDetailFilename}`,
+  detailVideoUrl: `${entity.videoDetailDomain}${entity.videoDetailFilename}`,
   ref: entity.hits,
   likes: entity.likesCount,
   isNew: false,

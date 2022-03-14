@@ -150,6 +150,7 @@ export class ReviewEntity extends BaseEntity {
     thumbnailUrl: string,
     thumbnailMobileUrl?: string,
     detailImageUrl?: string,
+    detailVideoUrl?: string,
     heroImageUrl?: string,
     heroDescription?: string,
     isHero?: boolean,
@@ -170,6 +171,10 @@ export class ReviewEntity extends BaseEntity {
     if (detailImageUrl && detailImageUrl !== '') {
       this.imageDetailDomain = getDirectoryFromURL(detailImageUrl);
       this.imageDetailFilename = getFileNameFromURL(detailImageUrl);
+    }
+    if (detailVideoUrl && detailVideoUrl !== '') {
+      this.videoDetailDomain = getDirectoryFromURL(detailVideoUrl);
+      this.videoDetailFilename = getFileNameFromURL(detailVideoUrl);
     }
     if (heroImageUrl && heroImageUrl !== '') {
       this.imageHeroDomain = getDirectoryFromURL(heroImageUrl);
