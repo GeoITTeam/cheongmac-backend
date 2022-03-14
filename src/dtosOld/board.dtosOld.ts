@@ -197,6 +197,9 @@ export class CreateBoardInput {
   detailUrl?: string;
 
   @ApiProperty({ type: String, nullable: true })
+  detailVideoUrl?: string;
+
+  @ApiProperty({ type: String, nullable: true })
   atthacmentUrl1?: string;
 
   @ApiProperty({ type: String, nullable: true })

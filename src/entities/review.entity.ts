@@ -42,6 +42,14 @@ export class ReviewEntity extends BaseEntity {
   imageDetailFilename: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ name: 'video_detail_domain', type: 'varchar', length: 255, default: '' })
+  videoDetailDomain: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ name: 'video_detail_filename', type: 'varchar', length: 255, default: '' })
+  videoDetailFilename: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'image_hero_domain', type: 'varchar', length: 255, default: '' })
   imageHeroDomain: string;
 
@@ -81,6 +89,7 @@ export class ReviewEntity extends BaseEntity {
     thumbnailUrl: string,
     thumbnailMobileUrl?: string,
     detailImageUrl?: string,
+    detailVideoUrl?: string,
     heroImageUrl?: string,
     heroDescription?: string,
     hits?: number,
@@ -119,6 +128,10 @@ export class ReviewEntity extends BaseEntity {
     if (detailImageUrl && detailImageUrl !== '') {
       this.imageDetailDomain = getDirectoryFromURL(detailImageUrl);
       this.imageDetailFilename = getFileNameFromURL(detailImageUrl);
+    }
+    if (detailVideoUrl && detailVideoUrl !== '') {
+      this.videoDetailDomain = getDirectoryFromURL(detailVideoUrl);
+      this.videoDetailFilename = getFileNameFromURL(detailVideoUrl);
     }
     if (heroImageUrl && heroImageUrl !== '') {
       this.imageHeroDomain = getDirectoryFromURL(heroImageUrl);
