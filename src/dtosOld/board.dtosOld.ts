@@ -37,6 +37,9 @@ export class BoardDetailDto {
   @ApiProperty({ type: String, nullable: true })
   detailUrl?: string;
 
+  @ApiProperty({ type: String, nullable: true })
+  detailVideoUrl?: string;
+
   @ApiProperty({ type: Number })
   ref: number;
 
@@ -257,6 +260,9 @@ export class UpdateBoardInput {
 
   @ApiProperty({ type: String, nullable: true })
   detailUrl?: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  detailVideoUrl?: string;
 
   @ApiProperty({ type: Boolean, nullable: true })
   isNew?: boolean;

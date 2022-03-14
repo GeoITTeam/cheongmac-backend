@@ -217,6 +217,7 @@ export default class ReviewsController {
       data.thumbnailUrl,
       data.thumbnailMobileUrl,
       data.detailUrl,
+      data.detailVideoUrl,
       data.heroUrl,
       data.heroDescription,
       data.isNew,
