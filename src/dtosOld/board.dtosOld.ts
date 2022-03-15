@@ -149,6 +149,9 @@ export class BoardHeroDto {
   @ApiProperty({ type: String, nullable: true })
   heroUrl?: string;
 
+  @ApiProperty({ type: String, nullable: true })
+  detailVideoUrl?: string;
+
   @ApiProperty({ type: Number })
   ref: number;
 
