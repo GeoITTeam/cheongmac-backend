@@ -14,6 +14,10 @@ export class PopupEntity extends BaseEntity {
   subject: string;
 
   @ApiProperty({ type: String, maxLength: 255 })
+  @Column({ name: 'sub_subject', type: 'varchar', length: 255, default: '' })
+  subSubject: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'image_domain', type: 'varchar', length: 255, default: '' })
   imageDomain: string;
 
@@ -33,7 +37,7 @@ export class PopupEntity extends BaseEntity {
   @Column({ name: 'slide_time', type: 'int', default: 4000 })
   slidetime: number;
 
-  constructor(title: string, subject?: string, imageUrl = '', link = '', slidetime = 4000) {
+  constructor(title: string, subject?: string, subSubject?: string, imageUrl = '', link = '', slidetime = 4000) {
     super();
     this.title = title;
     this.link = link;
@@ -41,15 +45,24 @@ export class PopupEntity extends BaseEntity {
     this.slidetime = slidetime;
 
     this.setSubject(subject);
+    this.setSubSubject(subSubject);
     this.updateImageUrl(imageUrl);
   }
 
-  updateInfo(title: string, imageUrl: string, slidetime: number, subject?: string, link = ''): void {
+  updateInfo(
+    title: string,
+    imageUrl: string,
+    slidetime: number,
+    subject?: string,
+    subSubject?: string,
+    link = '',
+  ): void {
     this.title = title;
     this.link = link;
     this.slidetime = slidetime;
 
     this.setSubject(subject);
+    this.setSubSubject(subSubject);
     this.updateImageUrl(imageUrl);
   }
 
@@ -67,6 +80,12 @@ export class PopupEntity extends BaseEntity {
   setSubject(subject?: string): void {
     if (subject && subject !== '') {
       this.subject = subject;
+    }
+  }
+
+  setSubSubject(subSubject?: string): void {
+    if (subSubject && subSubject !== '') {
+      this.subject = subSubject;
     }
   }
 }
