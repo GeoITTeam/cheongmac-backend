@@ -78,13 +78,13 @@ export class PopupEntity extends BaseEntity {
   }
 
   setSubject(subject?: string): void {
-    if (subject && subject !== '') {
+    if (subject) {
       this.subject = subject;
     }
   }
 
   setSubSubject(subSubject?: string): void {
-    if (subSubject && subSubject !== '') {
+    if (subSubject) {
       this.subSubject = subSubject;
     }
   }
