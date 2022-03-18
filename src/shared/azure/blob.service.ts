@@ -77,7 +77,7 @@ export class BlobService {
 
       return {
         fileName: file.filename,
-        blobUrl: blockBlobClient.url,
+        blobUrl: blockBlobClient.url.replace(process.env.BLOB_BASE_URL!, process.env.CDN_BASE_URL!),
         fileSizeBytes: (await blockBlobClient.getProperties()).contentLength!,
       };
     } catch (error) {
@@ -145,6 +145,21 @@ export class BlobService {
     }
 
     return false;
+  }
+
+  async downloadBlobStreamingAsync(containerName: string, blobName: string): Promise<any> {
+    if (!this.blobClient) {
+      return undefined;
+    }
+
+    const containerClient = this.blobClient.getContainerClient(containerName);
+    const blockBlobClient = containerClient.getBlockBlobClient(blobName);
+
+    const downloadBlockBlobResponse = await blockBlobClient.download();
+    return {
+      stream: downloadBlockBlobResponse.readableStreamBody,
+      length: (await blockBlobClient.getProperties()).contentLength,
+    };
   }
 
   private toArrayBuffer(buf: Buffer): ArrayBuffer {
