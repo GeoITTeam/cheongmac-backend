@@ -220,7 +220,7 @@ export default class ReviewsController {
       data.detailVideoUrl,
       data.heroUrl,
       data.heroDescription,
-      data.isNew,
+      data.isHero,
     );
     await this.reviewRepo.updateAsync(review);
 
