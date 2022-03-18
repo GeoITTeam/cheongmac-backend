@@ -4,6 +4,7 @@ export { default as ArtistsController } from './artists.controller';
 export { default as BaseController } from './base.controller';
 export { default as CompaniesController } from './companies.controller';
 export { default as CounselsController } from './counsels.controller';
+export { default as DownloadController } from './download.controller';
 export { default as DraftsController } from './drafts.controller';
 export { default as HealthController } from './health.controller';
 export { default as MembersController } from './members.controller';
