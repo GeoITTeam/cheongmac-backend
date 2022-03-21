@@ -183,6 +183,7 @@ export default class ReviewsController {
       data.thumbnailMobileUrl,
       data.detailUrl,
       data.detailVideoUrl,
+      data.detailVideoPreviewTimeS,
       data.heroUrl,
       data.heroDescription,
     );
@@ -218,6 +219,7 @@ export default class ReviewsController {
       data.thumbnailMobileUrl,
       data.detailUrl,
       data.detailVideoUrl,
+      data.detailVideoPreviewTimeS,
       data.heroUrl,
       data.heroDescription,
       data.isHero,
