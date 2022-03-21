@@ -40,8 +40,8 @@ export class BoardDetailDto {
   @ApiProperty({ type: String, nullable: true })
   detailVideoUrl?: string;
 
-  @ApiProperty({ type: Number })
-  detailVideoPreviewTimeS: number;
+  @ApiProperty({ type: Number, required: false })
+  detailVideoPreviewTimeS?: number;
 
   @ApiProperty({ type: Number })
   ref: number;
