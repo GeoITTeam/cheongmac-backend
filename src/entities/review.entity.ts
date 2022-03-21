@@ -49,6 +49,10 @@ export class ReviewEntity extends BaseEntity {
   @Column({ name: 'video_detail_filename', type: 'varchar', length: 255, default: '' })
   videoDetailFilename: string;
 
+  @ApiProperty({ type: Number })
+  @Column({ name: 'video_preview_time_s', type: 'int', default: 0 })
+  detailVideoPreviewTimeS: number;
+
   @ApiProperty({ type: String, maxLength: 255 })
   @Column({ name: 'image_hero_domain', type: 'varchar', length: 255, default: '' })
   imageHeroDomain: string;
@@ -90,6 +94,7 @@ export class ReviewEntity extends BaseEntity {
     thumbnailMobileUrl?: string,
     detailImageUrl?: string,
     detailVideoUrl?: string,
+    detailVideoPreviewTimeS?: number,
     heroImageUrl?: string,
     heroDescription?: string,
     hits?: number,
@@ -133,6 +138,9 @@ export class ReviewEntity extends BaseEntity {
       this.videoDetailDomain = getDirectoryFromURL(detailVideoUrl);
       this.videoDetailFilename = getFileNameFromURL(detailVideoUrl);
     }
+    if (detailVideoPreviewTimeS) {
+      this.detailVideoPreviewTimeS = detailVideoPreviewTimeS;
+    }
     if (heroImageUrl && heroImageUrl !== '') {
       this.imageHeroDomain = getDirectoryFromURL(heroImageUrl);
       this.imageHeroFilename = getFileNameFromURL(heroImageUrl);
@@ -151,6 +159,7 @@ export class ReviewEntity extends BaseEntity {
     thumbnailMobileUrl?: string,
     detailImageUrl?: string,
     detailVideoUrl?: string,
+    detailVideoPreviewTimeS?: number,
     heroImageUrl?: string,
     heroDescription?: string,
     isHero?: boolean,
@@ -176,6 +185,7 @@ export class ReviewEntity extends BaseEntity {
       this.videoDetailDomain = getDirectoryFromURL(detailVideoUrl);
       this.videoDetailFilename = getFileNameFromURL(detailVideoUrl);
     }
+    this.detailVideoPreviewTimeS = detailVideoPreviewTimeS || 0;
     if (heroImageUrl && heroImageUrl !== '') {
       this.imageHeroDomain = getDirectoryFromURL(heroImageUrl);
       this.imageHeroFilename = getFileNameFromURL(heroImageUrl);

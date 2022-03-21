@@ -41,6 +41,9 @@ export class BoardDetailDto {
   detailVideoUrl?: string;
 
   @ApiProperty({ type: Number })
+  detailVideoPreviewTimeS: number;
+
+  @ApiProperty({ type: Number })
   ref: number;
 
   @ApiProperty({ type: Number })
@@ -153,6 +156,9 @@ export class BoardHeroDto {
   detailVideoUrl?: string;
 
   @ApiProperty({ type: Number })
+  detailVideoPreviewTimeS: number;
+
+  @ApiProperty({ type: Number })
   ref: number;
 
   @ApiProperty({ type: Number })
@@ -204,6 +210,9 @@ export class CreateBoardInput {
 
   @ApiProperty({ type: String, nullable: true })
   detailVideoUrl?: string;
+
+  @ApiProperty({ type: Number, nullable: true, required: false })
+  detailVideoPreviewTimeS?: number;
 
   @ApiProperty({ type: String, nullable: true })
   atthacmentUrl1?: string;
@@ -266,6 +275,9 @@ export class UpdateBoardInput {
 
   @ApiProperty({ type: String, nullable: true })
   detailVideoUrl?: string;
+
+  @ApiProperty({ type: Number, nullable: true, required: false })
+  detailVideoPreviewTimeS?: number;
 
   @ApiProperty({ type: Boolean, nullable: true })
   isNew?: boolean;
