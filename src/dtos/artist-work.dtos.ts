@@ -46,6 +46,9 @@ export class WorkPreviewDto {
   @ApiProperty({ type: String, maxLength: 255 })
   imageUrl: string;
 
+  @ApiProperty({ type: String, maxLength: 255 })
+  imageUrlMobile: string;
+
   @ApiProperty({ type: Boolean })
   isComingSoon: boolean;
 
