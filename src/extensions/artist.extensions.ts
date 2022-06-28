@@ -35,6 +35,10 @@ const toArtistWorkPreview = (entity: ArtistWorkEntity): ArtistWorkPreviewDto => 
   info: entity.info,
   location: entity.location,
   imageUrl: `${entity.imageDomain}${entity.imageFilename}`,
+  imageUrlMobile: `${entity.imageDomain}${entity.imageFilename.substring(
+    0,
+    entity.imageFilename.lastIndexOf('.'),
+  )}_m.${entity.imageFilename.split('.').pop()}`,
   isMain: entity.isMain === 1,
 });
 
