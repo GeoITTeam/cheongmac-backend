@@ -47,6 +47,9 @@ export class ArtistPreviewDto {
 
   @ApiProperty({ type: String, maxLength: 255 })
   imageUrl: string;
+
+  @ApiProperty({ type: String, maxLength: 255 })
+  imageUrlMobile: string;
 }
 
 export class ArtistWorkPreviewDto {
