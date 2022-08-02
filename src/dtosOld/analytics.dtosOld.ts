@@ -34,4 +34,7 @@ export class CreateLogRecommendationInput {
 
   @ApiProperty({ type: Number })
   answer5: 1 | 2 | 3 | 4;
+
+  @ApiProperty({ enum: ['jeon', 'kim', 'jang', 'park'] })
+  result: 'jeon' | 'kim' | 'jang' | 'park';
 }
