@@ -85,6 +85,7 @@ export default class AnalyticsController {
       data.answer3,
       data.answer4,
       data.answer5,
+      data.result,
     );
 
     await this.recomRepo.createAsync(newEntity);

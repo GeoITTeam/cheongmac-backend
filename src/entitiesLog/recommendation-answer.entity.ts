@@ -46,12 +46,23 @@ export class RecommendationAnswerEntity extends BaseEntity {
   @Column({ type: 'smallint', default: 0 })
   answer5: 1 | 2 | 3 | 4;
 
-  constructor(answer1: 1 | 2, answer2: 1 | 2 | 3 | 4, answer3: 1 | 2 | 3 | 4, answer4: 1 | 2, answer5: 1 | 2 | 3 | 4) {
+  @Column({ type: 'varchar', length: 255, default: '' })
+  result: 'jeon' | 'kim' | 'jang' | 'park';
+
+  constructor(
+    answer1: 1 | 2,
+    answer2: 1 | 2 | 3 | 4,
+    answer3: 1 | 2 | 3 | 4,
+    answer4: 1 | 2,
+    answer5: 1 | 2 | 3 | 4,
+    result: 'jeon' | 'kim' | 'jang' | 'park',
+  ) {
     super();
     this.answer1 = answer1;
     this.answer2 = answer2;
     this.answer3 = answer3;
     this.answer4 = answer4;
     this.answer5 = answer5;
+    this.result = result;
   }
 }
