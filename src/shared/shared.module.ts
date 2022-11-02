@@ -1,8 +1,15 @@
 import { HttpModule } from '@nestjs/axios';
 import { Global, Module } from '@nestjs/common';
-import { BiztalkService, BlobService, Cafe24SMSService, IPLoopUpService, PusherService } from './services';
+import {
+  BiztalkService,
+  BlobService,
+  Cafe24SMSService,
+  IPLoopUpService,
+  NaverSMSService,
+  PusherService,
+} from './services';
 
-const providers = [BiztalkService, BlobService, Cafe24SMSService, IPLoopUpService, PusherService];
+const providers = [BiztalkService, BlobService, Cafe24SMSService, IPLoopUpService, NaverSMSService, PusherService];
 
 @Global()
 @Module({
