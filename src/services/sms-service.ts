@@ -1,4 +1,4 @@
-import { Injectable, NotAcceptableException } from '@nestjs/common';
+import { Injectable, InternalServerErrorException, NotAcceptableException } from '@nestjs/common';
 import { NotificationSMSEntity } from '../entitiesLog';
 import { NotificationSMSRepository } from '../repositoriesLog';
 import { Cafe24SMSService } from '../shared/services';
@@ -19,20 +19,25 @@ export class SMSService {
     reservationDate?: Date,
     type: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 0,
   ): Promise<number> {
-    const remainingCount = await this.smsSvc.sendSMSAsync(to, message, reservationDate);
-    if (remainingCount) {
-      const newEntity = new NotificationSMSEntity(
-        receiver,
-        process.env.CAFE24_SMS_FROM ?? '',
-        to,
-        message,
-        reservationDate,
-        type,
-      );
-      await this.smsRepo.createAsync(newEntity);
-    }
+    try {
+      const result = await this.smsSvc.sendSMSAsync(to, message, reservationDate);
+      if (result) {
+        const newEntity = new NotificationSMSEntity(
+          receiver,
+          process.env.CAFE24_SMS_FROM ?? '',
+          to,
+          message,
+          reservationDate,
+          type,
+        );
+        await this.smsRepo.createAsync(newEntity);
+      }
 
-    return remainingCount;
+      return result;
+    } catch (e) {
+      // @ts-ignore
+      throw new InternalServerErrorException(e?.toString());
+    }
   }
 
   async sendMultipleSMSAsync(

@@ -1,4 +1,4 @@
-import { Injectable, NotAcceptableException, NotFoundException } from '@nestjs/common';
+import { Injectable, InternalServerErrorException, NotAcceptableException, NotFoundException } from '@nestjs/common';
 import errorCodes from './errorCodes';
 import { MessageConfig, MessageForm } from './interfaces';
 import { makeMessageSendData } from './parser';
@@ -34,7 +34,7 @@ export default class Cafe24SMSService {
       if (status === '-105') {
         throw new NotAcceptableException('Cafe24SMSService.sendSMSAsync: 예약시간 입력이 잘못되었습니다.');
       } else {
-        throw new Error(`code: ${status}, ${errorMessage}`);
+        throw new InternalServerErrorException(`code: ${status}, ${errorMessage}`);
       }
     }
 
