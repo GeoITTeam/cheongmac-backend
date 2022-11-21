@@ -7,9 +7,9 @@ import type { SendSMSDTO, SendSMSRequest } from './dtos';
 @Injectable()
 export default class NaverSMSService {
   async sendSMSAsync(to: string, msg: string, reserve?: Date): Promise<SendSMSDTO | undefined> {
-    const serviceId = 'ncp:sms:kr:263484671237:cheongmac_sms';
-    const accessKey = 'XTEhcK9nUIIPIZMcBlIx';
-    const secretKey = 'cbc93211bff241249c766e987da5317a';
+    const serviceId = 'ncp:sms:kr:275695296339:cheongmacsms';
+    const accessKey = '1ryRX7bTQAqL3ExVBcbT';
+    const secretKey = 'q94KawFuBkmcdxle0L2pdcAFKXkHUGLm89QGB3Q3';
     const baseUrl = 'https://sens.apigw.ntruss.com';
     const url = `/sms/v2/services/${serviceId}/messages`;
     const timestamp = Date.now().toString();
@@ -19,10 +19,10 @@ export default class NaverSMSService {
         `${baseUrl}${url}`,
         {
           type: msg.length > 90 ? 'LMS' : 'SMS',
-          from: process.env.CAFE24_SMS_FROM,
+          from: process.env.NCLOUD_SMS_FROM,
           content: msg,
-          messages: [{ to }],
-          reserveTime: reserve ? dayjs(reserve).format('yyyy-MM-dd HH:mm') : undefined,
+          messages: [{ to: to.replace(/-/g, '') }],
+          reserveTime: reserve ? dayjs(reserve).format('YYYY-MM-DD HH:mm') : undefined,
         } as SendSMSRequest,
         {
           headers: {
