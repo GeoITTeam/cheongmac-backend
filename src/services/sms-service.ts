@@ -1,7 +1,7 @@
 import { Injectable, InternalServerErrorException, NotAcceptableException } from '@nestjs/common';
 import { NotificationSMSEntity } from '../entitiesLog';
 import { NotificationSMSRepository } from '../repositoriesLog';
-import { Cafe24SMSService } from '../shared/services';
+import { NaverSMSService } from '../shared/services';
 
 export interface RecieverData {
   receiver: string;
@@ -10,7 +10,7 @@ export interface RecieverData {
 
 @Injectable()
 export class SMSService {
-  constructor(private readonly smsRepo: NotificationSMSRepository, private readonly smsSvc: Cafe24SMSService) {}
+  constructor(private readonly smsRepo: NotificationSMSRepository, private readonly smsSvc: NaverSMSService) {}
 
   async sendSMSAsync(
     receiver: string,
@@ -33,7 +33,7 @@ export class SMSService {
         await this.smsRepo.createAsync(newEntity);
       }
 
-      return result;
+      return 1;
     } catch (e) {
       // @ts-ignore
       throw new InternalServerErrorException(e?.toString());
