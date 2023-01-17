@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
 import { TerminusModule } from '@nestjs/terminus';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import fs from 'fs';
 import { TasksSchedule } from './infrastructure/schedules';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -185,7 +186,9 @@ const allSchedules = [TasksSchedule];
       username: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
       entities: ['dist/**/*.entity{.ts,.js}'],
-      ssl: {},
+      ssl: {
+        ca: fs.readFileSync('certs/DigiCertGlobalRootCA.crt.pem').toString(),
+      },
     }),
     TypeOrmModule.forFeature([...allEntities, ...allLogEntities], 'default'),
     ScheduleModule.forRoot(),
