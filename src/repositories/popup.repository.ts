@@ -1,7 +1,7 @@
-import { Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { PopupEntity } from '../entities';
+import {Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {PopupEntity} from '../entities';
 
 @Injectable()
 export default class PopupRepository {
@@ -19,10 +19,10 @@ export default class PopupRepository {
   }
 
   public async deleteByEntityAsync(entity: PopupEntity): Promise<void> {
-    await this.entityRepo.delete(entity);
+    await this.entityRepo.remove(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<PopupEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<PopupEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,

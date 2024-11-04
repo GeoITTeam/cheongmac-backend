@@ -12,7 +12,6 @@
   },
   "plugins": ["@typescript-eslint", "jest", "prettier"],
   "extends": [
-    "airbnb-base",
     "plugin:import/typescript",
     "plugin:@typescript-eslint/recommended",
     "plugin:jest/recommended",

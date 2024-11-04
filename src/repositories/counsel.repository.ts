@@ -1,7 +1,7 @@
-import { In, Like, Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { CounselEntity } from '../entities';
+import {In, Like, Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {CounselEntity} from '../entities';
 
 @Injectable()
 export default class CounselRepository {
@@ -19,14 +19,14 @@ export default class CounselRepository {
   }
 
   public async deleteByEntityAsync(entity: CounselEntity): Promise<void> {
-    await this.entityRepo.delete(entity);
+    await this.entityRepo.remove(entity);
   }
 
   public async findByIdAsync(
     id: number,
     includeAnswers = false,
     includeAttachments = false,
-  ): Promise<CounselEntity | undefined> {
+  ): Promise<CounselEntity | null> {
     // TODO: Optimize this with 'conditional relations'
     if (includeAnswers && includeAttachments) {
       return await this.entityRepo.findOne({
@@ -60,7 +60,7 @@ export default class CounselRepository {
     });
   }
 
-  public async findByIdAndPasswordAsync(id: number, passwordHash: string): Promise<CounselEntity | undefined> {
+  public async findByIdAndPasswordAsync(id: number, passwordHash: string): Promise<CounselEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,

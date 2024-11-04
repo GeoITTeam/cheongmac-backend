@@ -1,7 +1,7 @@
-import { Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { ArtistEntity } from '../entities';
+import {Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {ArtistEntity} from '../entities';
 
 @Injectable()
 export default class ArtistRepository {
@@ -19,10 +19,10 @@ export default class ArtistRepository {
   }
 
   public async deleteByEntityAsync(entity: ArtistEntity): Promise<void> {
-    await this.entityRepo.delete(entity);
+    await this.entityRepo.remove(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<ArtistEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<ArtistEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,
@@ -30,7 +30,7 @@ export default class ArtistRepository {
     });
   }
 
-  public async findByNameAsync(name: string): Promise<ArtistEntity | undefined> {
+  public async findByNameAsync(name: string): Promise<ArtistEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         name,

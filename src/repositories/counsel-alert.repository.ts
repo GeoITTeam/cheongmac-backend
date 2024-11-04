@@ -1,7 +1,7 @@
-import { Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { CounselAlertEntity } from '../entities';
+import {Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {CounselAlertEntity} from '../entities';
 
 @Injectable()
 export default class CounselAlertRepository {
@@ -19,10 +19,10 @@ export default class CounselAlertRepository {
   }
 
   public async deleteByEntityAsync(entity: CounselAlertEntity): Promise<void> {
-    await this.entityRepo.delete(entity);
+    await this.entityRepo.remove(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<CounselAlertEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<CounselAlertEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,

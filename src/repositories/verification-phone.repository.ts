@@ -1,7 +1,7 @@
-import { In, Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { VerificationPhoneEntity } from '../entities';
+import {In, Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {VerificationPhoneEntity} from '../entities';
 
 @Injectable()
 export default class VerificationPhoneRepository {
@@ -14,7 +14,7 @@ export default class VerificationPhoneRepository {
     return await this.entityRepo.save(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<VerificationPhoneEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<VerificationPhoneEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,
@@ -22,7 +22,7 @@ export default class VerificationPhoneRepository {
     });
   }
 
-  public async findByPhoneNumberAsync(phoneNumber: string): Promise<VerificationPhoneEntity | undefined> {
+  public async findByPhoneNumberAsync(phoneNumber: string): Promise<VerificationPhoneEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         phoneNumber,
@@ -47,7 +47,7 @@ export default class VerificationPhoneRepository {
   }
 
   public async deleteByEntityAsync(entity: VerificationPhoneEntity): Promise<void> {
-    await this.entityRepo.delete(entity);
+    await this.entityRepo.remove(entity);
   }
 
   public async updateAsync(entity: VerificationPhoneEntity): Promise<VerificationPhoneEntity> {

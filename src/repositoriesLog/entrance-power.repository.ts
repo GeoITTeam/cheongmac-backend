@@ -1,7 +1,7 @@
-import { Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { EntrancePowerEntity } from '../entitiesLog';
+import {Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {EntrancePowerEntity} from '../entitiesLog';
 
 @Injectable()
 export default class EntrancePowerRepository {
@@ -22,7 +22,7 @@ export default class EntrancePowerRepository {
     await this.entityRepo.delete(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<EntrancePowerEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<EntrancePowerEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,

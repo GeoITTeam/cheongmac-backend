@@ -1,7 +1,7 @@
-import { Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { StoryDraftEntity } from '../entities';
+import {Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {StoryDraftEntity} from '../entities';
 
 @Injectable()
 export default class StoryDraftRepository {
@@ -14,7 +14,7 @@ export default class StoryDraftRepository {
     return await this.entityRepo.save(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<StoryDraftEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<StoryDraftEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,
@@ -22,7 +22,7 @@ export default class StoryDraftRepository {
     });
   }
 
-  public async findByUserIdAsync(userId: number): Promise<StoryDraftEntity | undefined> {
+  public async findByUserIdAsync(userId: number): Promise<StoryDraftEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         userId,
@@ -39,7 +39,7 @@ export default class StoryDraftRepository {
   }
 
   public async deleteByEntityAsync(entity: StoryDraftEntity): Promise<void> {
-    await this.entityRepo.delete(entity);
+    await this.entityRepo.remove(entity);
   }
 
   public async updateAsync(entity: StoryDraftEntity): Promise<StoryDraftEntity> {

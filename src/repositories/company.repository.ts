@@ -1,7 +1,7 @@
-import { Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { CompanyEntity } from '../entities';
+import {Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {CompanyEntity} from '../entities';
 
 @Injectable()
 export default class CompanyRepository {
@@ -14,7 +14,7 @@ export default class CompanyRepository {
     return await this.entityRepo.save(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<CompanyEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<CompanyEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,
@@ -22,8 +22,9 @@ export default class CompanyRepository {
     });
   }
 
-  public async findFirstAsync(): Promise<CompanyEntity | undefined> {
-    return await this.entityRepo.findOne();
+  public async findFirstAsync(): Promise<CompanyEntity | null> {
+    const allEntities = await this.entityRepo.find()
+    return allEntities.length > 0 ? allEntities[0] : null;
   }
 
   public async updateAsync(entity: CompanyEntity): Promise<CompanyEntity> {

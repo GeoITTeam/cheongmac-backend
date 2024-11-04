@@ -1,10 +1,10 @@
-import { Controller, NotAcceptableException, Post, Req, ForbiddenException, BadRequestException } from '@nestjs/common';
-import { ApiConsumes, ApiTags, ApiOperation } from '@nestjs/swagger';
-import { FastifyRequest } from 'fastify';
-import { UploadedResultDto } from '../dtos';
-import { toUploadedResult, toUploadedResults } from '../extensions';
-import { ApiFile, ApiFiles } from '../infrastructure/decorators';
-import { BlobService } from '../shared/services';
+import {BadRequestException, Controller, ForbiddenException, NotAcceptableException, Post, Req} from '@nestjs/common';
+import {ApiConsumes, ApiOperation, ApiTags} from '@nestjs/swagger';
+import {FastifyRequest} from 'fastify';
+import {UploadedResultDto} from '../dtos';
+import {toUploadedResult, toUploadedResults} from '../extensions';
+import {ApiFile, ApiFiles} from '../infrastructure/decorators';
+import {BlobService} from '../shared/services';
 
 @Controller({
   path: 'upload',
@@ -27,6 +27,9 @@ export default class UploadController {
     }
 
     const uploadeFile = await req.file();
+    if (!uploadeFile) {
+      throw new NotAcceptableException('UploadController.uploadAttachmentCounsel: Uploading file was failed');
+    }
     const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_ATTACHMENT_COUNSEL_CONTAINER, uploadeFile);
     if (!result) {
       throw new NotAcceptableException('UploadController.uploadAttachmentCounsel: Uploading file was failed');

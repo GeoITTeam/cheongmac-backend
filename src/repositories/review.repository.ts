@@ -1,7 +1,7 @@
-import { Like, Repository } from 'typeorm';
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { ReviewEntity } from '../entities';
+import {Like, Repository} from 'typeorm';
+import {Injectable, NotFoundException} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {ReviewEntity} from '../entities';
 
 @Injectable()
 export default class ReviewRepository {
@@ -19,10 +19,10 @@ export default class ReviewRepository {
   }
 
   public async deleteByEntityAsync(entity: ReviewEntity): Promise<void> {
-    await this.entityRepo.delete(entity);
+    await this.entityRepo.remove(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<ReviewEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<ReviewEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,

@@ -1,7 +1,7 @@
-import { Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { StoryAttachmentEntity } from '../entities';
+import {Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {StoryAttachmentEntity} from '../entities';
 
 @Injectable()
 export default class StoryAttachmentRepository {
@@ -14,7 +14,7 @@ export default class StoryAttachmentRepository {
     return await this.entityRepo.save(entity);
   }
 
-  public async findByBlobNameAsync(blobName: string): Promise<StoryAttachmentEntity | undefined> {
+  public async findByBlobNameAsync(blobName: string): Promise<StoryAttachmentEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         attachmentFilename: blobName,

@@ -1,7 +1,7 @@
-import { FindOperator, In, Like, Not, Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { UserEntity } from '../entities';
+import {FindOperator, In, Like, Not, Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {UserEntity} from '../entities';
 
 @Injectable()
 export default class UserRepository {
@@ -19,10 +19,10 @@ export default class UserRepository {
   }
 
   public async deleteByEntityAsync(entity: UserEntity): Promise<void> {
-    await this.entityRepo.delete(entity);
+    await this.entityRepo.remove(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<UserEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<UserEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,
@@ -30,7 +30,7 @@ export default class UserRepository {
     });
   }
 
-  public async findByUsernameAsync(username: string): Promise<UserEntity | undefined> {
+  public async findByUsernameAsync(username: string): Promise<UserEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         username,
@@ -38,7 +38,7 @@ export default class UserRepository {
     });
   }
 
-  public async findByPhoneNumberAsync(phoneNumber: string): Promise<UserEntity | undefined> {
+  public async findByPhoneNumberAsync(phoneNumber: string): Promise<UserEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         phoneNumber,
@@ -46,7 +46,7 @@ export default class UserRepository {
     });
   }
 
-  public async findByNameAndPhoneNumberAsync(name: string, phoneNumber: string): Promise<UserEntity | undefined> {
+  public async findByNameAndPhoneNumberAsync(name: string, phoneNumber: string): Promise<UserEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         name,
@@ -59,7 +59,7 @@ export default class UserRepository {
     username: string,
     name: string,
     phoneNumber: string,
-  ): Promise<UserEntity | undefined> {
+  ): Promise<UserEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         username,
@@ -194,7 +194,7 @@ export default class UserRepository {
     return await this.entityRepo.save(entity);
   }
 
-  private getRankBySearchType(searchType: 'all' | 'withdrawal' | 'admin' | 'member'): number | FindOperator<number> {
+  private getRankBySearchType(searchType: 'all' | 'withdrawal' | 'admin' | 'member'): NonNullable<0 | 1 | 2 | 3> | FindOperator<NonNullable<0 | 1 | 2 | 3>> {
     if (searchType === 'withdrawal') {
       return 0;
     }

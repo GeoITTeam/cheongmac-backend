@@ -1,7 +1,7 @@
-import { Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { NotificationAlimtalkEntity } from '../entitiesLog';
+import {Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {NotificationAlimtalkEntity} from '../entitiesLog';
 
 @Injectable()
 export default class NotificationAlimtalkRepository {
@@ -22,7 +22,7 @@ export default class NotificationAlimtalkRepository {
     await this.entityRepo.delete(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<NotificationAlimtalkEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<NotificationAlimtalkEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,

@@ -1,8 +1,8 @@
 import DayJS from 'dayjs';
-import { Like, LessThan, Repository } from 'typeorm';
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { convertTypeFromValue, StoryEntity } from '../entities';
+import {LessThan, Like, Repository} from 'typeorm';
+import {Injectable, NotFoundException} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {convertTypeFromValue, StoryEntity} from '../entities';
 
 @Injectable()
 export default class StoryRepository {
@@ -20,10 +20,10 @@ export default class StoryRepository {
   }
 
   public async deleteByEntityAsync(entity: StoryEntity): Promise<void> {
-    await this.entityRepo.delete(entity);
+    await this.entityRepo.remove(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<StoryEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<StoryEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,
@@ -87,7 +87,7 @@ export default class StoryRepository {
     return await this.entityRepo.findAndCount({
       where: {
         isNew: 1,
-        createdAt: LessThan(DayJS().tz('Asia/Seoul').subtract(1, 'week').unix()),
+        createdAt: LessThan(DayJS().tz('Asia/Seoul').subtract(1, 'week').toDate()),
       },
     });
   }

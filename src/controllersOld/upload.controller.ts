@@ -1,28 +1,28 @@
 import {
-  Controller,
+  BadRequestException,
   Body,
+  Controller,
   Delete,
+  ForbiddenException,
   NotAcceptableException,
+  NotFoundException,
   Post,
   Req,
-  ForbiddenException,
-  NotFoundException,
-  BadRequestException,
 } from '@nestjs/common';
-import { ApiConsumes, ApiTags, ApiOperation } from '@nestjs/swagger';
-import { FastifyRequest } from 'fastify';
-import { ApiFile, ApiFiles } from '../infrastructure/decorators';
-import { BlobService } from '../shared/services';
+import {ApiConsumes, ApiOperation, ApiTags} from '@nestjs/swagger';
+import {FastifyRequest} from 'fastify';
+import {ApiFile, ApiFiles} from '../infrastructure/decorators';
+import {BlobService} from '../shared/services';
 import {
-  DeleteAttachmentInput,
   DeleteAttachmentByBoardInput,
+  DeleteAttachmentInput,
   DeleteEditorImageInput,
   DeleteEditorImagesInput,
   DeletePopupImageInput,
   UploadFileDto,
 } from '../dtosOld';
-import { StoryAttachmentRepository, StoryRepository } from '../repositories';
-import { getFileNameFromURL, getFileNamesFromURLs } from '../utils';
+import {StoryAttachmentRepository, StoryRepository} from '../repositories';
+import {getFileNameFromURL, getFileNamesFromURLs} from '../utils';
 
 @Controller({
   path: 'Upload',
@@ -135,6 +135,9 @@ export default class UploadController {
     }
 
     const uploadeFile = await req.file();
+    if (!uploadeFile) {
+      throw new NotAcceptableException('UploadController.uploadAttachment: Uploading file was failed');
+    }
     const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, uploadeFile);
     if (!result) {
       throw new NotAcceptableException('UploadController.uploadAttachment: Uploading file was failed');
@@ -156,6 +159,9 @@ export default class UploadController {
     }
 
     const uploadedImage = await req.file();
+    if (!uploadedImage) {
+      throw new NotAcceptableException('UploadController.uploadAttachment: Uploading file was failed');
+    }
     const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_EDITOR_CONTAINER, uploadedImage);
     if (!result) {
       throw new NotAcceptableException('UploadController.uploadImage: Uploading file was failed');
@@ -199,6 +205,9 @@ export default class UploadController {
     }
 
     const uploadedImage = await req.file();
+    if (!uploadedImage) {
+      throw new NotAcceptableException('UploadController.uploadAttachment: Uploading file was failed');
+    }
     const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_POPUP_CONTAINER, uploadedImage);
     if (!result) {
       throw new NotAcceptableException('UploadController.uploadPopup: Uploading file was failed');
@@ -220,6 +229,9 @@ export default class UploadController {
     }
 
     const uploadeFile = await req.file();
+    if (!uploadeFile) {
+      throw new NotAcceptableException('UploadController.uploadAttachment: Uploading file was failed');
+    }
     const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_ATTACHMENT_CONTAINER, uploadeFile);
     if (!result) {
       throw new NotAcceptableException('UploadController.uploadAttachmentTest: Uploading file was failed');
@@ -244,6 +256,9 @@ export default class UploadController {
     }
 
     const uploadedImage = await req.file();
+    if (!uploadedImage) {
+      throw new NotAcceptableException('UploadController.uploadAttachment: Uploading file was failed');
+    }
     const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_BOARD_CONTAINER, uploadedImage);
     if (!result) {
       throw new NotAcceptableException('UploadController.uploadThumbnailBoardTest: Uploading file was failed');
@@ -268,6 +283,9 @@ export default class UploadController {
     }
 
     const uploadedImage = await req.file();
+    if (!uploadedImage) {
+      throw new NotAcceptableException('UploadController.uploadAttachment: Uploading file was failed');
+    }
     const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_EDITOR_CONTAINER, uploadedImage);
     if (!result) {
       throw new NotAcceptableException('UploadController.uploadImage: Uploading file was failed');
@@ -292,6 +310,9 @@ export default class UploadController {
     }
 
     const uploadedVideo = await req.file();
+    if (!uploadedVideo) {
+      throw new NotAcceptableException('UploadController.uploadAttachment: Uploading file was failed');
+    }
     const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_EDITOR_CONTAINER, uploadedVideo);
     if (!result) {
       throw new NotAcceptableException('UploadController.uploadVideo: Uploading file was failed');
@@ -316,6 +337,9 @@ export default class UploadController {
     }
 
     const uploadedImage = await req.file();
+    if (!uploadedImage) {
+      throw new NotAcceptableException('UploadController.uploadAttachment: Uploading file was failed');
+    }
     const result = await this.blobSvc.uploadBlobAsync(process.env.BLOB_POPUP_CONTAINER, uploadedImage);
     if (!result) {
       throw new NotAcceptableException('UploadController.uploadPopup: Uploading file was failed');

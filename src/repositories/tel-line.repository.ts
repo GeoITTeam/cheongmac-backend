@@ -1,7 +1,7 @@
-import { Repository } from 'typeorm';
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { TelLineEntity } from '../entities';
+import {Repository} from 'typeorm';
+import {Injectable} from '@nestjs/common';
+import {InjectRepository} from '@nestjs/typeorm';
+import {TelLineEntity} from '../entities';
 
 @Injectable()
 export default class TelLineRepository {
@@ -26,7 +26,7 @@ export default class TelLineRepository {
     await this.entityRepo.delete(entity);
   }
 
-  public async findByIdAsync(id: number): Promise<TelLineEntity | undefined> {
+  public async findByIdAsync(id: number): Promise<TelLineEntity | null> {
     return await this.entityRepo.findOne({
       where: {
         id,

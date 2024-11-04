@@ -1,7 +1,7 @@
 import DayJS from 'dayjs';
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { BlobServiceClient } from '@azure/storage-blob';
-import { Multipart } from 'fastify-multipart';
+import {Injectable, Logger, NotFoundException} from '@nestjs/common';
+import {BlobServiceClient} from '@azure/storage-blob';
+import {MultipartFile} from '@fastify/multipart';
 
 export interface UploadedBlobResult {
   fileName: string;
@@ -58,7 +58,7 @@ export class BlobService {
     }
   }
 
-  async uploadBlobAsync(containerName: string, file: Multipart): Promise<UploadedBlobResult | undefined> {
+  async uploadBlobAsync(containerName: string, file: MultipartFile): Promise<UploadedBlobResult | undefined> {
     if (!this.blobClient) {
       return undefined;
     }
@@ -91,7 +91,7 @@ export class BlobService {
 
   async uploadBlobsAsync(
     containerName: string,
-    files: AsyncIterableIterator<Multipart>,
+    files: AsyncIterableIterator<MultipartFile>,
   ): Promise<UploadedBlobResult[] | undefined> {
     if (!this.blobClient) {
       return undefined;
