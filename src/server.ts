@@ -48,12 +48,15 @@ async function bootstrap() {
   const options = new DocumentBuilder()
     .setTitle('Api v3.0.01')
     .setDescription('청맥병원 API 문서')
-    .setVersion('2.04.06')
+    .setVersion('3.0.01')
     .build();
   const document = SwaggerModule.createDocument(app, options);
   SwaggerModule.setup('docs', app, document);
 
-  await app.listen(8080, process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1');
+  await app.listen({
+    port: 8080,
+    host: process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1',
+  });
 }
 
 bootstrap();
