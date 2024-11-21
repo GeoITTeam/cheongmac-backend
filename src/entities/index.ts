@@ -6,6 +6,7 @@ export * from './counsel-answer.entity';
 export * from './counsel-attachment.entity';
 export * from './counsel-tel.entity';
 export * from './counsel.entity';
+export * from './home.question.entity';
 export * from './popup.entity';
 export * from './review-draft.entity';
 export * from './review-like.entity';

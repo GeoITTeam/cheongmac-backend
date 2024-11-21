@@ -39,10 +39,11 @@ import {
   CounselAttachmentEntity,
   CounselEntity,
   CounselTelEntity,
+  HomeQuestionEntity,
   PopupEntity,
   ReviewDraftEntity,
-  ReviewLikeEntity,
   ReviewEntity,
+  ReviewLikeEntity,
   StoryAttachmentEntity,
   StoryDraftEntity,
   StoryEntity,
@@ -80,14 +81,16 @@ import {
 } from './repositories';
 import {
   AuthHistoryRepository,
-  EntranceRepository,
   EntrancePowerRepository,
+  EntranceRepository,
   NotificationAlimtalkRepository,
   NotificationSMSRepository,
   RecommendationAnswerRepository,
 } from './repositoriesLog';
 import { BiztalkCoreService, SMSService } from './services';
 import SharedModule from './shared/shared.module';
+import HomeQuestionRepository from './repositories/home.question.repository';
+import HomeController from '@/controllers/home.controller';
 
 const allControllers = [
   AlertsController,
@@ -99,6 +102,7 @@ const allControllers = [
   DownloadController,
   DraftsController,
   HealthController,
+  HomeController,
   MembersController,
   NotificationsController,
   PopupsController,
@@ -121,6 +125,7 @@ const allEntities = [
   CounselAttachmentEntity,
   CounselEntity,
   CounselTelEntity,
+  HomeQuestionEntity,
   PopupEntity,
   ReviewDraftEntity,
   ReviewLikeEntity,
@@ -149,6 +154,7 @@ const allRepositories = [
   CounselAttachmentRepository,
   CounselRepository,
   CounselTelRepository,
+  HomeQuestionRepository,
   PopupRepository,
   ReviewDraftRepository,
   ReviewLikeRepository,

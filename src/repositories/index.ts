@@ -6,6 +6,7 @@ export { default as CounselAnswerRepository } from './counsel-answer.repository'
 export { default as CounselAttachmentRepository } from './counsel-attachment.repository';
 export { default as CounselTelRepository } from './counsel-tel.repository';
 export { default as CounselRepository } from './counsel.repository';
+export { default as HomeQuestionRepository } from './home.question.repository';
 export { default as PopupRepository } from './popup.repository';
 export { default as ReviewDraftRepository } from './review-draft.repository';
 export { default as ReviewLikeRepository } from './review-like.repository';
