@@ -1,10 +1,10 @@
-import {join} from 'path';
-import {ValidationPipe, VersioningType} from '@nestjs/common';
-import {NestFactory} from '@nestjs/core';
-import {FastifyAdapter, NestFastifyApplication} from '@nestjs/platform-fastify';
-import {DocumentBuilder, SwaggerModule} from '@nestjs/swagger';
-import {AppModule} from './app.module';
-import {AllExceptionsFilter} from './infrastructure/filters';
+import { join } from 'path';
+import { ValidationPipe, VersioningType } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { AppModule } from './app.module';
+import { AllExceptionsFilter } from './infrastructure/filters';
 
 async function bootstrap() {
   const fAdapt = new FastifyAdapter({ bodyLimit: 10485760, logger: false }); // 10MB
@@ -57,6 +57,10 @@ async function bootstrap() {
     port: 8080,
     host: process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1',
   });
+
+  const address = await app.getUrl();
+  console.log(`🚀 Listening on: ${address}`);
+  console.log(`📑 Swagger docs: ${address}/docs`);
 }
 
 bootstrap();
