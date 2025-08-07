@@ -39,8 +39,8 @@ export default class IPLoopUpService {
     const baseUrl = 'https://geolocation.apigw.ntruss.com';
     const url = `/geolocation/v2/geoLocation?responseFormatType=json&ext=t&ip=${ip}`;
     const timestamp = Date.now().toString();
-    const accessKey = 'XTEhcK9nUIIPIZMcBlIx';
-    const secretKey = '4l0l5iChSOo2FSY5JREFrSD8TJBoxhcoS7xxLss9';
+    const accessKey = '1ryRX7bTQAqL3ExVBcbT';
+    const secretKey = 'q94KawFuBkmcdxle0L2pdcAFKXkHUGLm89QGB3Q3';
 
     try {
       const res = await axios.get<NaverGeoResultType>(`${baseUrl}${url}`, {
