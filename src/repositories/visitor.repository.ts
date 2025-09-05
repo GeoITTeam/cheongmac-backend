@@ -1,0 +1,275 @@
+import { DataSource, Repository } from 'typeorm';
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { VisitorEntity } from '@/entities';
+import { VisitorDto } from '@/dtos/visitor.dtos';
+
+@Injectable()
+export default class VisitorRepository {
+  constructor(
+    @InjectRepository(VisitorEntity, 'default')
+    private readonly entityRepo: Repository<VisitorEntity>,
+    private readonly dataSource: DataSource,
+  ) {}
+
+  public async findRankByIpAsync(params: {
+    from: string;
+    end: string;
+    ip?: string;
+    page?: number;
+  }): Promise<VisitorDto[]> {
+    const limit = 10;
+
+    const ipGiven = !!params.ip && params.ip.trim() !== '';
+    let pageForQuery = 1;
+
+    switch (ipGiven) {
+      case true:
+        pageForQuery = 1;
+        break;
+      default: {
+        const p = Number(params.page ?? 1);
+        switch (Number.isFinite(p) && p > 0) {
+          case true:
+            pageForQuery = p;
+            break;
+          default:
+            pageForQuery = 1;
+            break;
+        }
+        break;
+      }
+    }
+
+    const offset = (pageForQuery - 1) * limit;
+
+    const baseSql = `
+      WITH base AS (
+        SELECT
+          id,
+          user_ip,
+          keyword,
+          city,
+          dong,
+          latitude,
+          longitude,
+          provider,
+          platform,
+          created_at,
+          updated_at
+        FROM \`logs_dbo\`.\`entrances_power\`
+        WHERE created_at BETWEEN ? AND ?
+        /**IP_FILTER**/
+      ),
+      latest AS (
+        SELECT
+          *,
+          ROW_NUMBER() OVER (PARTITION BY user_ip ORDER BY updated_at DESC) AS rn
+        FROM base
+      ),
+      totals AS (
+        SELECT user_ip, COUNT(*) AS visitCount
+        FROM base
+        GROUP BY user_ip
+      ),
+      kw AS (
+        SELECT
+          o.user_ip,
+          JSON_ARRAYAGG(o.obj) AS keywordStats
+        FROM (
+          SELECT
+            k.user_ip,
+            JSON_OBJECT('keyword', k.keyword, 'count', k.cnt) AS obj
+          FROM (
+            SELECT user_ip, keyword, COUNT(*) AS cnt
+            FROM base
+            GROUP BY user_ip, keyword
+          ) k
+          ORDER BY k.cnt DESC, k.keyword ASC
+        ) o
+        GROUP BY o.user_ip
+      )
+      SELECT
+        l.id,
+        l.user_ip   AS userIp,
+        l.keyword,
+        l.city,
+        l.dong,
+        l.latitude,
+        l.longitude,
+        l.provider,
+        l.platform,
+        l.created_at AS createdAt,
+        l.updated_at AS updatedAt,
+        t.visitCount,
+        k.keywordStats
+      FROM latest l
+      JOIN totals t  ON t.user_ip = l.user_ip
+      LEFT JOIN kw k ON k.user_ip = l.user_ip
+      WHERE l.rn = 1
+      ORDER BY t.visitCount DESC, l.updated_at DESC
+      LIMIT ? OFFSET ?;
+    `;
+
+    const countSql = `
+      WITH base AS (
+        SELECT user_ip
+        FROM \`logs_dbo\`.\`entrances_power\`
+        WHERE created_at BETWEEN ? AND ?
+        /**IP_FILTER**/
+      )
+      SELECT COUNT(*) AS total
+      FROM (
+        SELECT user_ip
+        FROM base
+        GROUP BY user_ip
+      ) t;
+    `;
+
+    let dataSql = '';
+    let countSqlBuilt = '';
+    let dataArgs: any[] = [];
+    let countArgs: any[] = [];
+
+    switch (ipGiven) {
+      case true:
+        dataSql = baseSql.replace('/**IP_FILTER**/', "AND user_ip LIKE CONCAT('%', ?, '%')");
+        countSqlBuilt = countSql.replace('/**IP_FILTER**/', "AND user_ip LIKE CONCAT('%', ?, '%')");
+        dataArgs = [`${params.from} 00:00:00`, `${params.end} 23:59:59`, params.ip, limit, offset];
+        countArgs = [`${params.from} 00:00:00`, `${params.end} 23:59:59`, params.ip];
+        break;
+      default:
+        dataSql = baseSql.replace('/**IP_FILTER**/', '');
+        countSqlBuilt = countSql.replace('/**IP_FILTER**/', '');
+        dataArgs = [`${params.from} 00:00:00`, `${params.end} 23:59:59`, limit, offset];
+        countArgs = [`${params.from} 00:00:00`, `${params.end} 23:59:59`];
+        break;
+    }
+
+    const rows = await this.dataSource.query(dataSql, dataArgs);
+    const countRow = await this.dataSource.query(countSqlBuilt, countArgs);
+
+    const totalItems = Number(countRow?.[0]?.total ?? 0);
+    const totalPages = Math.max(1, Math.ceil(totalItems / limit));
+
+    // UA 파싱 유틸
+    const extractDeviceInfoFromUA = (
+      uaRaw: unknown,
+    ): { type: 'mobile' | 'desktop' | 'tablet' | 'unknown'; model: string } => {
+      const ua = String(uaRaw ?? '').trim();
+
+      let type: 'mobile' | 'desktop' | 'tablet' | 'unknown' = 'unknown';
+      let model = '';
+
+      switch (true) {
+        case /iPad/i.test(ua):
+          type = 'tablet';
+          break;
+        case /Android/i.test(ua) && /Mobile/i.test(ua):
+          type = 'mobile';
+          break;
+        case /Android/i.test(ua) && !/Mobile/i.test(ua):
+          type = 'tablet';
+          break;
+        case /iPhone/i.test(ua):
+          type = 'mobile';
+          break;
+        case /Mobile/i.test(ua):
+          type = 'mobile';
+          break;
+        case /(Windows NT|Macintosh|X11)/i.test(ua):
+          type = 'desktop';
+          break;
+        default:
+          type = 'unknown';
+          break;
+      }
+
+      switch (true) {
+        case /;\s*([A-Za-z0-9\-_.]+)\s+Build\//.test(ua): {
+          const m = ua.match(/;\s*([A-Za-z0-9\-_.]+)\s+Build\//);
+          model = m?.[1] ?? '';
+          break;
+        }
+        case /(SM-[A-Za-z0-9\-_.]+)/i.test(ua): {
+          const m = ua.match(/(SM-[A-Za-z0-9\-_.]+)/i);
+          model = m?.[1] ?? '';
+          break;
+        }
+        case /iPhone/i.test(ua):
+          model = 'iPhone';
+          break;
+        case /iPad/i.test(ua):
+          model = 'iPad';
+          break;
+        default:
+          model = '';
+          break;
+      }
+
+      return { type, model };
+    };
+
+    const items: VisitorDto[] = (rows as any[]).map((r) => {
+      let keywordStats: Array<{ keyword: string; count: number }> = [];
+
+      switch (true) {
+        case r.keywordStats !== undefined && r.keywordStats !== null: {
+          try {
+            const parsed = typeof r.keywordStats === 'string' ? JSON.parse(r.keywordStats) : r.keywordStats;
+
+            switch (Array.isArray(parsed)) {
+              case true:
+                keywordStats = parsed;
+                break;
+              default:
+                keywordStats = [];
+                break;
+            }
+          } catch {
+            keywordStats = [];
+          }
+          break;
+        }
+        default:
+          keywordStats = [];
+          break;
+      }
+
+      let keywordForDisplay: string = r.keyword ?? '';
+
+      switch (true) {
+        case keywordStats.length > 0: {
+          const combined = keywordStats.map((k) => `${k.keyword}(${Number(k.count)})`).join('\n');
+          keywordForDisplay = combined;
+          break;
+        }
+        default:
+          break;
+      }
+
+      const uaInfo = extractDeviceInfoFromUA(r.platform);
+
+      return {
+        id: r.id,
+        userIp: r.userIp,
+        keyword: keywordForDisplay,
+        city: r.city,
+        dong: r.dong,
+        latitude: r.latitude,
+        longitude: r.longitude,
+        provider: r.provider,
+        platform: r.platform,
+        createdAt: new Date(r.createdAt),
+        updatedAt: new Date(r.updatedAt),
+        visitCount: Number(r.visitCount),
+        totalPages,
+        keywordStats,
+        platformDeviceType: uaInfo.type,
+        platformDeviceModel: uaInfo.model,
+      } as VisitorDto;
+    });
+
+    return items;
+  }
+}
