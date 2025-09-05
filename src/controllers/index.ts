@@ -17,4 +17,5 @@ export { default as TelLinesController } from './tellines.controller';
 export { default as TestController } from './test.controller';
 export { default as UploadController } from './upload.controller';
 export { default as VerificationsController } from './verifications.controller';
+export { default as VisitorController } from './visitor.controller';
 export { default as WorksController } from './works.controller';

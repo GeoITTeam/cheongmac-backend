@@ -17,3 +17,4 @@ export { default as StoryRepository } from './story.repository';
 export { default as TelLineRepository } from './tel-line.repository';
 export { default as UserRepository } from './user.repository';
 export { default as VerificationPhoneRepository } from './verification-phone.repository';
+export { default as VisitorRepository } from './visitor.repository';

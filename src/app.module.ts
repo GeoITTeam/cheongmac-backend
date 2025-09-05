@@ -27,6 +27,7 @@ import {
   TestController,
   UploadController,
   VerificationsController,
+  VisitorController,
   WorksController,
 } from './controllers';
 import { UploadControllerOld } from './controllersOld';
@@ -50,6 +51,7 @@ import {
   TelLineEntity,
   UserEntity,
   VerificationPhoneEntity,
+  VisitorEntity,
 } from './entities';
 import {
   AuthHistoryEntity,
@@ -78,6 +80,7 @@ import {
   TelLineRepository,
   UserRepository,
   VerificationPhoneRepository,
+  VisitorRepository,
 } from './repositories';
 import {
   AuthHistoryRepository,
@@ -113,6 +116,7 @@ const allControllers = [
   TestController,
   UploadController,
   VerificationsController,
+  VisitorController,
   WorksController,
 ];
 const allControllersOld = [UploadControllerOld];
@@ -136,6 +140,7 @@ const allEntities = [
   TelLineEntity,
   UserEntity,
   VerificationPhoneEntity,
+  VisitorEntity,
 ];
 const allLogEntities = [
   AuthHistoryEntity,
@@ -165,6 +170,7 @@ const allRepositories = [
   TelLineRepository,
   UserRepository,
   VerificationPhoneRepository,
+  VisitorRepository,
 ];
 const allLogRepositories = [
   AuthHistoryRepository,

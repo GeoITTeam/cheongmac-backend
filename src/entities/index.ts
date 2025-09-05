@@ -17,3 +17,4 @@ export * from './story.entity';
 export * from './tel-line.entity';
 export * from './user.entity';
 export * from './verification-phone.entity';
+export * from './visitor.entity';
