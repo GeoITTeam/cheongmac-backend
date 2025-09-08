@@ -1,4 +1,4 @@
-import { Controller, Get, HttpStatus, Query, BadRequestException } from '@nestjs/common';
+import { Controller, Get, HttpStatus, Query, BadRequestException, Param } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags, ApiQuery } from '@nestjs/swagger';
 import { VisitorRepository } from '@/repositories';
 import { VisitorDto } from '@/dtos/visitor.dtos';
@@ -58,5 +58,55 @@ export default class VisitorController {
     }
 
     return await this.visitorRepository.findRankByIpAsync({ from, end, ip, page: effectivePage });
+  }
+
+  @Get('history/:userIp')
+  @ApiOperation({
+    summary:
+      '특정 IP값의 방문 기록을 created_at 기준 내림차순으로 조회합니다. 날짜(from/end)가 있으면 기간 필터, 없으면 전체.',
+  })
+  @ApiQuery({ name: 'from', type: String, required: false, description: 'YYYY-MM-DD (선택)' })
+  @ApiQuery({ name: 'end', type: String, required: false, description: 'YYYY-MM-DD (선택)' })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    schema: {
+      example: {
+        items: [
+          {
+            id: 1,
+            userIp: '127.0.0.1',
+            keyword: '예시',
+            city: '부산',
+            dong: '해운대',
+            latitude: '35.1587',
+            longitude: '129.1604',
+            provider: 'KT',
+            platform: 'Mozilla/5.0 ...',
+            createdAt: '2025-09-07T08:50:48.000Z',
+            updatedAt: '2025-09-07T08:50:48.000Z',
+            visitCount: 1,
+            totalPages: 1,
+            keywordStats: [],
+            platformDeviceType: 'unknown',
+            platformDeviceModel: '',
+          },
+        ],
+        totalItems: 27,
+      },
+    },
+  })
+  async getVisitorHistoryByIpAsync(
+    @Param('userIp') userIp: string,
+    @Query('from') from?: string,
+    @Query('end') end?: string,
+  ): Promise<{ items: VisitorDto[]; totalItems: number }> {
+    switch (userIp?.trim() !== '') {
+      case true:
+        break;
+      default:
+        throw new BadRequestException('userIp는 필수입니다.');
+    }
+
+    return await this.visitorRepository.findHistoryByIpAsync(userIp, { from, end });
   }
 }
