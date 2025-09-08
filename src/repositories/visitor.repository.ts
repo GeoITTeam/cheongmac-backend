@@ -128,8 +128,8 @@ export default class VisitorRepository {
 
     let dataSql = '';
     let countSqlBuilt = '';
-    let dataArgs: any[] = [];
-    let countArgs: any[] = [];
+    let dataArgs: unknown[] = [];
+    let countArgs: unknown[] = [];
 
     switch (ipGiven) {
       case true:
@@ -271,5 +271,125 @@ export default class VisitorRepository {
     });
 
     return items;
+  }
+
+  public async findHistoryByIpAsync(
+    userIp: string,
+    params?: { from?: string; end?: string },
+  ): Promise<{ items: VisitorDto[]; totalItems: number }> {
+    const ip = String(userIp ?? '').trim();
+    const hasRange = params?.from?.trim() !== '' && params?.end?.trim() !== '';
+    const fromAt = hasRange ? `${params!.from} 00:00:00` : '';
+    const endAt = hasRange ? `${params!.end} 23:59:59` : '';
+
+    switch (ip.length > 0) {
+      case true:
+        break;
+      default:
+        return { items: [], totalItems: 0 };
+    }
+
+    const rows = await this.entityRepo
+      .createQueryBuilder('e')
+      .select([
+        'e.id AS id',
+        'e.user_ip AS userIp',
+        'e.keyword AS keyword',
+        'e.city AS city',
+        'e.dong AS dong',
+        'e.latitude AS latitude',
+        'e.longitude AS longitude',
+        'e.provider AS provider',
+        'e.platform AS platform',
+        'e.created_at AS createdAt',
+        'e.updated_at AS updatedAt',
+      ])
+      .where('e.user_ip = :ip', { ip })
+      .andWhere(hasRange ? 'e.created_at BETWEEN :from AND :end' : '1=1', hasRange ? { from: fromAt, end: endAt } : {})
+      .orderBy('e.created_at', 'DESC')
+      .getRawMany();
+
+    // UA 파싱 유틸 (로컬)
+    const extractDeviceInfoFromUA = (
+      uaRaw: unknown,
+    ): { type: 'mobile' | 'desktop' | 'tablet' | 'unknown'; model: string } => {
+      const ua = String(uaRaw ?? '').trim();
+
+      let type: 'mobile' | 'desktop' | 'tablet' | 'unknown' = 'unknown';
+      let model = '';
+
+      switch (true) {
+        case /iPad/i.test(ua):
+          type = 'tablet';
+          break;
+        case /Android/i.test(ua) && /Mobile/i.test(ua):
+          type = 'mobile';
+          break;
+        case /Android/i.test(ua) && !/Mobile/i.test(ua):
+          type = 'tablet';
+          break;
+        case /iPhone/i.test(ua):
+          type = 'mobile';
+          break;
+        case /Mobile/i.test(ua):
+          type = 'mobile';
+          break;
+        case /(Windows NT|Macintosh|X11)/i.test(ua):
+          type = 'desktop';
+          break;
+        default:
+          type = 'unknown';
+          break;
+      }
+
+      switch (true) {
+        case /;\s*([A-Za-z0-9\-_.]+)\s+Build\//.test(ua): {
+          const m = ua.match(/;\s*([A-Za-z0-9\-_.]+)\s+Build\//);
+          model = m?.[1] ?? '';
+          break;
+        }
+        case /(SM-[A-Za-z0-9\-_.]+)/i.test(ua): {
+          const m = ua.match(/(SM-[A-Za-z0-9\-_.]+)/i);
+          model = m?.[1] ?? '';
+          break;
+        }
+        case /iPhone/i.test(ua):
+          model = 'iPhone';
+          break;
+        case /iPad/i.test(ua):
+          model = 'iPad';
+          break;
+        default:
+          model = '';
+          break;
+      }
+
+      return { type, model };
+    };
+
+    const items: VisitorDto[] = rows.map((r) => {
+      const uaInfo = extractDeviceInfoFromUA(r.platform);
+
+      return {
+        id: r.id,
+        userIp: r.userIp,
+        keyword: r.keyword,
+        city: r.city,
+        dong: r.dong,
+        latitude: r.latitude,
+        longitude: r.longitude,
+        provider: r.provider,
+        platform: r.platform,
+        createdAt: new Date(r.createdAt),
+        updatedAt: new Date(r.updatedAt),
+        visitCount: 1,
+        totalPages: 1,
+        keywordStats: [],
+        platformDeviceType: uaInfo.type,
+        platformDeviceModel: uaInfo.model,
+      };
+    });
+
+    return { items, totalItems: items.length };
   }
 }
