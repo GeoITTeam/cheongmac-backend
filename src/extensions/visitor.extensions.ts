@@ -39,8 +39,8 @@ export const toVisitorsByIp = (entities: VisitorEntity[]): VisitorDto[] => {
     longitude: entity.longitude,
     provider: entity.provider,
     platform: entity.platform,
-    createdAt: String(entity.createdAt),
-    updatedAt: String(entity.updatedAt),
+    createdAt: entity.createdAt,
+    updatedAt: entity.updatedAt,
     visitCount: count,
   }));
 

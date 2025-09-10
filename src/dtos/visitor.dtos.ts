@@ -28,11 +28,11 @@ export class VisitorDto {
   @ApiProperty({ type: String })
   platform: string;
 
-  @ApiProperty({ type: String })
-  createdAt: string;
+  @ApiProperty({ type: Date })
+  createdAt: Date;
 
-  @ApiProperty({ type: String })
-  updatedAt: string;
+  @ApiProperty({ type: Date })
+  updatedAt: Date;
 
   @ApiProperty({ type: Number, required: false })
   visitCount?: number;
