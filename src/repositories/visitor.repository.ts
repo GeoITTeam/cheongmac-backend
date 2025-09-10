@@ -58,7 +58,8 @@ export default class VisitorRepository {
           created_at,
           updated_at
         FROM \`logs_dbo\`.\`entrances_power\`
-        WHERE created_at BETWEEN ? AND ?
+        WHERE created_at BETWEEN CONVERT_TZ(?, '+09:00', '+00:00')
+                            AND CONVERT_TZ(?, '+09:00', '+00:00')
         /**IP_FILTER**/
       ),
       latest AS (
@@ -115,7 +116,8 @@ export default class VisitorRepository {
       WITH base AS (
         SELECT user_ip
         FROM \`logs_dbo\`.\`entrances_power\`
-        WHERE created_at BETWEEN ? AND ?
+        WHERE created_at BETWEEN CONVERT_TZ(?, '+09:00', '+00:00')
+                            AND CONVERT_TZ(?, '+09:00', '+00:00')
         /**IP_FILTER**/
       )
       SELECT COUNT(*) AS total
@@ -191,7 +193,7 @@ export default class VisitorRepository {
           model = m?.[1] ?? '';
           break;
         }
-        case /(SM-[A-Za-z0-9\-_.]+)/i.test(ua): {
+        case /(SM-[A-Za-z0-9\\-_.]+)/i.test(ua): {
           const m = ua.match(/(SM-[A-Za-z0-9\-_.]+)/i);
           model = m?.[1] ?? '';
           break;
@@ -305,7 +307,12 @@ export default class VisitorRepository {
         'e.updated_at AS updatedAt',
       ])
       .where('e.user_ip = :ip', { ip })
-      .andWhere(hasRange ? 'e.created_at BETWEEN :from AND :end' : '1=1', hasRange ? { from: fromAt, end: endAt } : {})
+      .andWhere(
+        hasRange
+          ? "e.created_at BETWEEN CONVERT_TZ(:from, '+09:00', '+00:00') AND CONVERT_TZ(:end, '+09:00', '+00:00')"
+          : '1=1',
+        hasRange ? { from: fromAt, end: endAt } : {},
+      )
       .orderBy('e.created_at', 'DESC')
       .getRawMany();
 
@@ -348,7 +355,7 @@ export default class VisitorRepository {
           model = m?.[1] ?? '';
           break;
         }
-        case /(SM-[A-Za-z0-9\-_.]+)/i.test(ua): {
+        case /(SM-[A-Za-z0-9\\-_.]+)/i.test(ua): {
           const m = ua.match(/(SM-[A-Za-z0-9\-_.]+)/i);
           model = m?.[1] ?? '';
           break;
