@@ -29,9 +29,9 @@ export class VisitorEntity {
   @Column({ type: 'varchar', length: 255, default: '' })
   platform: string;
 
-  @Column({ name: 'created_at', type: 'datetime' })
+  @Column({ name: 'created_at', type: 'timestamp' })
   createdAt: Date;
 
-  @Column({ name: 'updated_at', type: 'datetime' })
+  @Column({ name: 'updated_at', type: 'timestamp' })
   updatedAt: Date;
 }
