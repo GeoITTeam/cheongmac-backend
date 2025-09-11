@@ -21,20 +21,29 @@ export default class VisitorController {
     required: false,
     description: '000.000.000.000 (값이 있을 경우 page는 1로 고정)',
   })
+  @ApiQuery({
+    name: 'keyword',
+    type: String,
+    required: false,
+    description: '검색 키워드(값이 있을 경우 page는 1로 고정)',
+  })
   @ApiQuery({ name: 'page', type: Number, required: false, description: '기본 1 / 페이지당 10개' })
   @ApiResponse({ status: HttpStatus.OK, type: [VisitorDto] })
   async getAllVisitorsAsync(
     @Query('from') from: string,
     @Query('end') end: string,
     @Query('ip') ip?: string,
+    @Query('keyword') keyword?: string,
     @Query('page') page?: string,
   ): Promise<VisitorDto[]> {
     const ipGiven = !!ip && ip.trim() !== '';
+    const kwGiven = !!keyword && keyword.trim() !== '';
     const rawPage = Number(page);
     let effectivePage = 1;
 
-    switch (ipGiven) {
-      case true:
+    switch (true) {
+      case ipGiven:
+      case kwGiven:
         effectivePage = 1;
         break;
       default: {
@@ -57,7 +66,7 @@ export default class VisitorController {
         break;
     }
 
-    return await this.visitorRepository.findRankByIpAsync({ from, end, ip, page: effectivePage });
+    return await this.visitorRepository.findRankByIpAsync({ from, end, ip, keyword, page: effectivePage });
   }
 
   @Get('history/:userIp')
