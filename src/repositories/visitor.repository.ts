@@ -16,15 +16,18 @@ export default class VisitorRepository {
     from: string;
     end: string;
     ip?: string;
+    keyword?: string;
     page?: number;
   }): Promise<VisitorDto[]> {
     const limit = 10;
 
     const ipGiven = !!params.ip && params.ip.trim() !== '';
+    const kwGiven = !!params.keyword && params.keyword.trim() !== '';
     let pageForQuery = 1;
 
-    switch (ipGiven) {
-      case true:
+    switch (true) {
+      case ipGiven:
+      case kwGiven:
         pageForQuery = 1;
         break;
       default: {
@@ -61,6 +64,7 @@ export default class VisitorRepository {
         WHERE created_at BETWEEN CONVERT_TZ(?, '+09:00', '+00:00')
                             AND CONVERT_TZ(?, '+09:00', '+00:00')
         /**IP_FILTER**/
+        /**KW_FILTER**/
       ),
       latest AS (
         SELECT
@@ -119,6 +123,7 @@ export default class VisitorRepository {
         WHERE created_at BETWEEN CONVERT_TZ(?, '+09:00', '+00:00')
                             AND CONVERT_TZ(?, '+09:00', '+00:00')
         /**IP_FILTER**/
+        /**KW_FILTER**/
       )
       SELECT COUNT(*) AS total
       FROM (
@@ -128,25 +133,38 @@ export default class VisitorRepository {
       ) t;
     `;
 
-    let dataSql = '';
-    let countSqlBuilt = '';
-    let dataArgs: unknown[] = [];
-    let countArgs: unknown[] = [];
+    let dataSql = baseSql;
+    let countSqlBuilt = countSql;
+    const dataArgs: unknown[] = [`${params.from} 00:00:00`, `${params.end} 23:59:59`];
+    const countArgs: unknown[] = [`${params.from} 00:00:00`, `${params.end} 23:59:59`];
 
-    switch (ipGiven) {
-      case true:
-        dataSql = baseSql.replace('/**IP_FILTER**/', "AND user_ip LIKE CONCAT('%', ?, '%')");
-        countSqlBuilt = countSql.replace('/**IP_FILTER**/', "AND user_ip LIKE CONCAT('%', ?, '%')");
-        dataArgs = [`${params.from} 00:00:00`, `${params.end} 23:59:59`, params.ip, limit, offset];
-        countArgs = [`${params.from} 00:00:00`, `${params.end} 23:59:59`, params.ip];
+    switch (true) {
+      case ipGiven:
+        dataSql = dataSql.replace('/**IP_FILTER**/', "AND user_ip LIKE CONCAT('%', ?, '%')");
+        countSqlBuilt = countSqlBuilt.replace('/**IP_FILTER**/', "AND user_ip LIKE CONCAT('%', ?, '%')");
+        dataArgs.push(params.ip);
+        countArgs.push(params.ip);
         break;
       default:
-        dataSql = baseSql.replace('/**IP_FILTER**/', '');
-        countSqlBuilt = countSql.replace('/**IP_FILTER**/', '');
-        dataArgs = [`${params.from} 00:00:00`, `${params.end} 23:59:59`, limit, offset];
-        countArgs = [`${params.from} 00:00:00`, `${params.end} 23:59:59`];
+        dataSql = dataSql.replace('/**IP_FILTER**/', '');
+        countSqlBuilt = countSqlBuilt.replace('/**IP_FILTER**/', '');
         break;
     }
+
+    switch (true) {
+      case kwGiven:
+        dataSql = dataSql.replace('/**KW_FILTER**/', "AND keyword LIKE CONCAT('%', ?, '%')");
+        countSqlBuilt = countSqlBuilt.replace('/**KW_FILTER**/', "AND keyword LIKE CONCAT('%', ?, '%')");
+        dataArgs.push(params.keyword);
+        countArgs.push(params.keyword);
+        break;
+      default:
+        dataSql = dataSql.replace('/**KW_FILTER**/', '');
+        countSqlBuilt = countSqlBuilt.replace('/**KW_FILTER**/', '');
+        break;
+    }
+
+    dataArgs.push(limit, offset);
 
     const rows = await this.dataSource.query(dataSql, dataArgs);
     const countRow = await this.dataSource.query(countSqlBuilt, countArgs);
@@ -154,7 +172,6 @@ export default class VisitorRepository {
     const totalItems = Number(countRow?.[0]?.total ?? 0);
     const totalPages = Math.max(1, Math.ceil(totalItems / limit));
 
-    // UA 파싱 유틸
     const extractDeviceInfoFromUA = (
       uaRaw: unknown,
     ): { type: 'mobile' | 'desktop' | 'tablet' | 'unknown'; model: string } => {
@@ -316,7 +333,6 @@ export default class VisitorRepository {
       .orderBy('e.created_at', 'DESC')
       .getRawMany();
 
-    // UA 파싱 유틸 (로컬)
     const extractDeviceInfoFromUA = (
       uaRaw: unknown,
     ): { type: 'mobile' | 'desktop' | 'tablet' | 'unknown'; model: string } => {
