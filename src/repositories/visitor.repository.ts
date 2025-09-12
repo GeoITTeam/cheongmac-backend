@@ -415,4 +415,179 @@ export default class VisitorRepository {
 
     return { items, totalItems: items.length };
   }
+
+  public async findHourlyIpCountsByKeywordAsync(params: {
+    date: string; // YYYY-MM-DD (KST)
+    keyword?: string; // 선택: 없으면 전체 키워드 포함
+    device?: 'pc' | 'mobile' | 'tablet' | 'unknown';
+  }): Promise<{
+    items: Array<{
+      hour: number;
+      hourLabel: string;
+      device: string;
+      keyword: string;
+      ipCounts: Array<{ ip: string; count: number }>;
+    }>;
+  }> {
+    // KST 1일 범위
+    const fromAt = `${params.date} 00:00:00`;
+    const endAt = `${params.date} 23:59:59`;
+
+    // UA → 디바이스 분류
+    const extractDeviceInfoFromUA = (uaRaw: unknown): { type: 'mobile' | 'desktop' | 'tablet' | 'unknown' } => {
+      const ua = String(uaRaw ?? '').trim();
+      let type: 'mobile' | 'desktop' | 'tablet' | 'unknown' = 'unknown';
+
+      switch (true) {
+        case /iPad/i.test(ua):
+          type = 'tablet';
+          break;
+        case /Android/i.test(ua) && /Mobile/i.test(ua):
+          type = 'mobile';
+          break;
+        case /Android/i.test(ua) && !/Mobile/i.test(ua):
+          type = 'tablet';
+          break;
+        case /iPhone/i.test(ua):
+          type = 'mobile';
+          break;
+        case /Mobile/i.test(ua):
+          type = 'mobile';
+          break;
+        case /(Windows NT|Macintosh|X11)/i.test(ua):
+          type = 'desktop';
+          break;
+        default:
+          type = 'unknown';
+          break;
+      }
+
+      return { type };
+    };
+
+    // ✅ 키워드 컬럼을 함께 SELECT, 그룹핑은 (시간, 키워드, IP, 플랫폼)
+    const sql = `
+      SELECT
+        HOUR(CONVERT_TZ(created_at, '+00:00', '+09:00')) AS hh,
+        keyword AS kw,
+        user_ip AS userIp,
+        platform,
+        COUNT(*) AS cnt
+      FROM \`logs_dbo\`.\`entrances_power\`
+      WHERE created_at BETWEEN CONVERT_TZ(?, '+09:00', '+00:00')
+                          AND CONVERT_TZ(?, '+09:00', '+00:00')
+      /**KW_FILTER**/
+      GROUP BY hh, kw, user_ip, platform
+      ORDER BY hh ASC, kw ASC, cnt DESC;
+    `;
+
+    let builtSql = sql;
+    const args: unknown[] = [fromAt, endAt];
+
+    switch (true) {
+      case !!params.keyword && params.keyword.trim() !== '':
+        builtSql = builtSql.replace('/**KW_FILTER**/', "AND keyword LIKE CONCAT('%', ?, '%')");
+        args.push(params.keyword);
+        break;
+      default:
+        builtSql = builtSql.replace('/**KW_FILTER**/', '');
+        break;
+    }
+
+    const rows = await this.dataSource.query(builtSql, args);
+
+    // (hour, device, keyword) → Map(ip → count)
+    type Dev = 'pc' | 'mobile' | 'tablet' | 'unknown';
+    const deviceMap = new Map<'desktop' | 'mobile' | 'tablet' | 'unknown', Dev>([
+      ['desktop', 'pc'],
+      ['mobile', 'mobile'],
+      ['tablet', 'tablet'],
+      ['unknown', 'unknown'],
+    ]);
+
+    const group = new Map<string, { hour: number; device: Dev; keyword: string; ipCounts: Map<string, number> }>();
+
+    (rows as Array<{ hh: number; kw: string; userIp: string; platform: string; cnt: number }>).forEach((r) => {
+      const devRaw = extractDeviceInfoFromUA(r.platform).type;
+      const device = deviceMap.get(devRaw) ?? 'unknown';
+      const keyword = String(r.kw ?? '').trim(); // DB의 keyword 그대로 사용
+      const key = `${r.hh}-${device}-${keyword}`;
+
+      switch (true) {
+        case !group.has(key):
+          group.set(key, { hour: Number(r.hh), device, keyword, ipCounts: new Map<string, number>() });
+          break;
+        default:
+          break;
+      }
+
+      const bucket = group.get(key)!;
+      const prev = bucket.ipCounts.get(r.userIp) ?? 0;
+      bucket.ipCounts.set(r.userIp, prev + Number(r.cnt));
+    });
+
+    // 선택: device 필터
+    const filtered = Array.from(group.values()).filter((g) => {
+      switch (true) {
+        case !!params.device:
+          return g.device === params.device;
+        default:
+          return true;
+      }
+    });
+
+    // 정렬: 시간 ASC → 키워드 ASC → 디바이스 우선순위(mobile → pc → tablet → unknown)
+    const weight = (d: Dev) => {
+      switch (d) {
+        case 'mobile':
+          return 0;
+        case 'pc':
+          return 1;
+        case 'tablet':
+          return 2;
+        default:
+          return 3;
+      }
+    };
+
+    filtered.sort((a, b) => {
+      const wa = weight(a.device);
+      const wb = weight(b.device);
+
+      switch (true) {
+        case wa !== wb:
+          return wa - wb;
+        case a.hour !== b.hour:
+          return a.hour - b.hour;
+        default:
+          return a.keyword.localeCompare(b.keyword);
+      }
+    });
+
+    const items = filtered.map((g) => {
+      const ipCounts = Array.from(g.ipCounts.entries())
+        .map(([ip, count]) => ({ ip, count }))
+        .sort((x, y) => {
+          switch (true) {
+            case x.count !== y.count:
+              return y.count - x.count;
+            default:
+              return x.ip.localeCompare(y.ip);
+          }
+        });
+
+      const hour = Number(g.hour);
+      const hourLabel = `${String(hour).padStart(2, '0')}시~${String((hour + 1) % 24).padStart(2, '0')}시`;
+
+      return {
+        hour,
+        hourLabel,
+        device: g.device,
+        keyword: g.keyword, // ← DB의 키워드 그대로 노출
+        ipCounts,
+      };
+    });
+
+    return { items };
+  }
 }
