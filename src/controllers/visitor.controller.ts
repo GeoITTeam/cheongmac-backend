@@ -118,4 +118,75 @@ export default class VisitorController {
 
     return await this.visitorRepository.findHistoryByIpAsync(userIp, { from, end });
   }
+
+  @Get('rankByTime')
+  @ApiOperation({
+    summary:
+      '단일 날짜에서 (선택: 특정 키워드) 방문 로그를 1시간 단위 · 디바이스별 · 키워드별로 묶어 IP 카운트(KST 기준)',
+  })
+  @ApiQuery({ name: 'date', type: String, required: true, description: 'YYYY-MM-DD (KST)' })
+  @ApiQuery({
+    name: 'keyword',
+    type: String,
+    required: false,
+    description: '검색 키워드(선택, 미지정 시 모든 키워드 포함)',
+  })
+  @ApiQuery({
+    name: 'device',
+    type: String,
+    required: false,
+    description: '선택: pc|mobile|tablet|unknown (지정 시 해당 디바이스만 반환)',
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    schema: {
+      example: {
+        items: [
+          {
+            hour: 11,
+            hourLabel: '11시~12시',
+            device: 'mobile',
+            keyword: '청맥병원',
+            ipCounts: [
+              { ip: '211.106.254.67', count: 2 },
+              { ip: '211.235.96.141', count: 1 },
+            ],
+          },
+          {
+            hour: 11,
+            hourLabel: '11시~12시',
+            device: 'pc',
+            keyword: '하지정맥류치료',
+            ipCounts: [{ ip: '211.193.97.80', count: 1 }],
+          },
+        ],
+      },
+    },
+  })
+  async getHourlyRankByKeywordAsync(
+    @Query('date') date: string,
+    @Query('keyword') keyword?: string,
+    @Query('device') device?: 'pc' | 'mobile' | 'tablet' | 'unknown',
+  ): Promise<{
+    items: Array<{
+      hour: number;
+      hourLabel: string;
+      device: string;
+      keyword: string;
+      ipCounts: Array<{ ip: string; count: number }>;
+    }>;
+  }> {
+    switch (true) {
+      case !date:
+        throw new BadRequestException('date는 필수입니다.');
+      default:
+        break;
+    }
+
+    return await this.visitorRepository.findHourlyIpCountsByKeywordAsync({
+      date,
+      keyword,
+      device,
+    });
+  }
 }
