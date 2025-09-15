@@ -198,9 +198,11 @@ const allSchedules = [TasksSchedule];
       username: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
       entities: ['dist/**/*.entity{.ts,.js}'],
+      /* 
       ssl: {
         ca: fs.readFileSync('certs/DigiCertGlobalRootCA.crt.pem').toString(),
       },
+       */
     }),
     TypeOrmModule.forFeature([...allEntities, ...allLogEntities], 'default'),
     ScheduleModule.forRoot(),
