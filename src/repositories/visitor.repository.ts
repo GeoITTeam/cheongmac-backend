@@ -590,4 +590,77 @@ export default class VisitorRepository {
 
     return { items };
   }
+
+  public async findStatsAsync(params: {
+    from: string; // YYYY-MM-DD
+    end: string; // YYYY-MM-DD
+  }): Promise<{
+    topKeywords: Array<{ keyword: string; count: number }>;
+    topIps: Array<{ ip: string; count: number }>;
+    topHours: Array<{ hour: number; hourLabel: string; count: number }>;
+  }> {
+    const fromAt = `${params.from} 00:00:00`;
+    const endAt = `${params.end} 23:59:59`;
+
+    // 참고: 시간 변환은 MySQL CONVERT_TZ 사용 (UTC<->KST)
+    // 공식 문서: dev.mysql.com Date and Time Functions - CONVERT_TZ, HOUR  참조
+
+    // TOP100 키워드
+    const kwSql = `
+      SELECT keyword AS keyword, COUNT(*) AS count
+      FROM \`logs_dbo\`.\`entrances_power\`
+      WHERE created_at BETWEEN CONVERT_TZ(?, '+09:00', '+00:00')
+                          AND CONVERT_TZ(?, '+09:00', '+00:00')
+      GROUP BY keyword
+      ORDER BY count DESC, keyword ASC
+      LIMIT 100;
+    `;
+    const kwRows = await this.dataSource.query(kwSql, [fromAt, endAt]);
+
+    // TOP100 IP
+    const ipSql = `
+      SELECT user_ip AS ip, COUNT(*) AS count
+      FROM \`logs_dbo\`.\`entrances_power\`
+      WHERE created_at BETWEEN CONVERT_TZ(?, '+09:00', '+00:00')
+                          AND CONVERT_TZ(?, '+09:00', '+00:00')
+      GROUP BY user_ip
+      ORDER BY count DESC, ip ASC
+      LIMIT 100;
+    `;
+    const ipRows = await this.dataSource.query(ipSql, [fromAt, endAt]);
+
+    // TOP100 시간대(1시간 단위, KST). 로그 건수 기준.
+    // 필요 시 DISTINCT user_ip로 변경 가능: COUNT(DISTINCT user_ip) AS count
+    const hourSql = `
+      SELECT
+        HOUR(CONVERT_TZ(created_at, '+00:00', '+09:00')) AS hour,
+        COUNT(*) AS count
+      FROM \`logs_dbo\`.\`entrances_power\`
+      WHERE created_at BETWEEN CONVERT_TZ(?, '+09:00', '+00:00')
+                          AND CONVERT_TZ(?, '+09:00', '+00:00')
+      GROUP BY hour
+      ORDER BY count DESC, hour ASC
+      LIMIT 100;
+    `;
+    const hourRows = await this.dataSource.query(hourSql, [fromAt, endAt]);
+
+    const topKeywords = (kwRows as Array<{ keyword: string; count: number }>).map((r) => ({
+      keyword: String(r.keyword ?? ''),
+      count: Number(r.count ?? 0),
+    }));
+
+    const topIps = (ipRows as Array<{ ip: string; count: number }>).map((r) => ({
+      ip: String(r.ip ?? ''),
+      count: Number(r.count ?? 0),
+    }));
+
+    const topHours = (hourRows as Array<{ hour: number; count: number }>).map((r) => {
+      const h = Number(r.hour ?? 0);
+      const next = (h + 1) % 24;
+      const hourLabel = `${String(h).padStart(2, '0')}시~${String(next).padStart(2, '0')}시`;
+      return { hour: h, hourLabel, count: Number(r.count ?? 0) };
+    });
+
+    return { topKeywords, topIps, topHours };
+  }
 }
