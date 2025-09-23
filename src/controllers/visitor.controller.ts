@@ -189,4 +189,38 @@ export default class VisitorController {
       device,
     });
   }
+
+  @Get('stats')
+  @ApiOperation({
+    summary: '해당 기간(KST) 동안 키워드/IP/시간대 TOP3 통계',
+  })
+  @ApiQuery({ name: 'from', type: String, required: true, description: 'YYYY-MM-DD (KST)' })
+  @ApiQuery({ name: 'end', type: String, required: true, description: 'YYYY-MM-DD (KST)' })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    schema: {
+      example: {
+        topKeywords: [{ keyword: '청맥병원', count: 123 }],
+        topIps: [{ ip: '1.2.3.4', count: 45 }],
+        topHours: [{ hour: 11, hourLabel: '11시~12시', count: 67 }],
+      },
+    },
+  })
+  async getStatsAsync(
+    @Query('from') from: string,
+    @Query('end') end: string,
+  ): Promise<{
+    topKeywords: Array<{ keyword: string; count: number }>;
+    topIps: Array<{ ip: string; count: number }>;
+    topHours: Array<{ hour: number; hourLabel: string; count: number }>;
+  }> {
+    switch (true) {
+      case !from || !end:
+        throw new BadRequestException('from, end는 필수입니다.');
+      default:
+        break;
+    }
+
+    return await this.visitorRepository.findStatsAsync({ from, end });
+  }
 }
