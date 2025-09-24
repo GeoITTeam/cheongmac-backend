@@ -591,19 +591,15 @@ export default class VisitorRepository {
     return { items };
   }
 
-  public async findStatsAsync(params: {
-    from: string; // YYYY-MM-DD
-    end: string; // YYYY-MM-DD
-  }): Promise<{
+  public async findStatsAsync(params: { from: string; end: string }): Promise<{
     topKeywords: Array<{ keyword: string; count: number }>;
     topIps: Array<{ ip: string; count: number }>;
     topHours: Array<{ hour: number; hourLabel: string; count: number }>;
+    topCities: Array<{ city: string; count: number }>;
+    topRegions: Array<{ region: string; count: number }>;
   }> {
     const fromAt = `${params.from} 00:00:00`;
     const endAt = `${params.end} 23:59:59`;
-
-    // 참고: 시간 변환은 MySQL CONVERT_TZ 사용 (UTC<->KST)
-    // 공식 문서: dev.mysql.com Date and Time Functions - CONVERT_TZ, HOUR  참조
 
     // TOP100 키워드
     const kwSql = `
@@ -630,7 +626,6 @@ export default class VisitorRepository {
     const ipRows = await this.dataSource.query(ipSql, [fromAt, endAt]);
 
     // TOP100 시간대(1시간 단위, KST). 로그 건수 기준.
-    // 필요 시 DISTINCT user_ip로 변경 가능: COUNT(DISTINCT user_ip) AS count
     const hourSql = `
       SELECT
         HOUR(CONVERT_TZ(created_at, '+00:00', '+09:00')) AS hour,
@@ -643,6 +638,32 @@ export default class VisitorRepository {
       LIMIT 100;
     `;
     const hourRows = await this.dataSource.query(hourSql, [fromAt, endAt]);
+
+    // ✅ TOP100 city 단위
+    const citySql = `
+      SELECT city AS city, COUNT(*) AS count
+      FROM \`logs_dbo\`.\`entrances_power\`
+      WHERE created_at BETWEEN CONVERT_TZ(?, '+09:00', '+00:00')
+                          AND CONVERT_TZ(?, '+09:00', '+00:00')
+      GROUP BY city
+      ORDER BY count DESC, city ASC
+      LIMIT 100;
+    `;
+    const cityRows = await this.dataSource.query(citySql, [fromAt, endAt]);
+
+    // ✅ TOP100 지역 (city + ' ' + dong)
+    const regionSql = `
+      SELECT
+        TRIM(CONCAT_WS(' ', city, dong)) AS region,
+        COUNT(*) AS count
+      FROM \`logs_dbo\`.\`entrances_power\`
+      WHERE created_at BETWEEN CONVERT_TZ(?, '+09:00', '+00:00')
+                          AND CONVERT_TZ(?, '+09:00', '+00:00')
+      GROUP BY region
+      ORDER BY count DESC, region ASC
+      LIMIT 100;
+    `;
+    const regionRows = await this.dataSource.query(regionSql, [fromAt, endAt]);
 
     const topKeywords = (kwRows as Array<{ keyword: string; count: number }>).map((r) => ({
       keyword: String(r.keyword ?? ''),
@@ -661,7 +682,17 @@ export default class VisitorRepository {
       return { hour: h, hourLabel, count: Number(r.count ?? 0) };
     });
 
-    return { topKeywords, topIps, topHours };
+    const topCities = (cityRows as Array<{ city: string; count: number }>).map((r) => ({
+      city: String(r.city ?? '').trim(),
+      count: Number(r.count ?? 0),
+    }));
+
+    const topRegions = (regionRows as Array<{ region: string; count: number }>).map((r) => ({
+      region: String(r.region ?? '').trim(),
+      count: Number(r.count ?? 0),
+    }));
+
+    return { topKeywords, topIps, topHours, topCities, topRegions };
   }
 
   // ✅ 수정: 키워드 완전 일치 히스토리 조회(페이지네이션 + 정렬)

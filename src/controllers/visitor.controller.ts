@@ -219,7 +219,7 @@ export default class VisitorController {
 
   @Get('stats')
   @ApiOperation({
-    summary: '해당 기간(KST) 동안 키워드/IP/시간대 TOP3 통계',
+    summary: '해당 기간(KST) 동안 키워드/IP/시간대/도시/지역 TOP 통계',
   })
   @ApiQuery({ name: 'from', type: String, required: true, description: 'YYYY-MM-DD (KST)' })
   @ApiQuery({ name: 'end', type: String, required: true, description: 'YYYY-MM-DD (KST)' })
@@ -230,6 +230,7 @@ export default class VisitorController {
         topKeywords: [{ keyword: '청맥병원', count: 123 }],
         topIps: [{ ip: '1.2.3.4', count: 45 }],
         topHours: [{ hour: 11, hourLabel: '11시~12시', count: 67 }],
+        topRegions: [{ region: '부산 해운대', count: 12 }],
       },
     },
   })
@@ -240,6 +241,8 @@ export default class VisitorController {
     topKeywords: Array<{ keyword: string; count: number }>;
     topIps: Array<{ ip: string; count: number }>;
     topHours: Array<{ hour: number; hourLabel: string; count: number }>;
+    topCities: Array<{ city: string; count: number }>;
+    topRegions: Array<{ region: string; count: number }>;
   }> {
     switch (true) {
       case !from || !end:
