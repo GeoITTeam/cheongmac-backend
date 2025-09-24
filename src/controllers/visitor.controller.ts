@@ -28,14 +28,41 @@ export default class VisitorController {
     description: '검색 키워드(값이 있을 경우 page는 1로 고정)',
   })
   @ApiQuery({ name: 'page', type: Number, required: false, description: '기본 1 / 페이지당 10개' })
-  @ApiResponse({ status: HttpStatus.OK, type: [VisitorDto] })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    schema: {
+      example: {
+        items: [
+          {
+            id: 1,
+            userIp: '127.0.0.1',
+            keyword: '예시',
+            city: '부산',
+            dong: '해운대',
+            latitude: '35.1587',
+            longitude: '129.1604',
+            provider: 'KT',
+            platform: 'Mozilla/5.0 ...',
+            createdAt: '2025-09-07T08:50:48.000Z',
+            updatedAt: '2025-09-07T08:50:48.000Z',
+            visitCount: 3,
+            totalPages: 12,
+            keywordStats: [],
+            platformDeviceType: 'mobile',
+            platformDeviceModel: 'iPhone',
+          },
+        ],
+        totalItems: 118,
+      },
+    },
+  })
   async getAllVisitorsAsync(
     @Query('from') from: string,
     @Query('end') end: string,
     @Query('ip') ip?: string,
     @Query('keyword') keyword?: string,
     @Query('page') page?: string,
-  ): Promise<VisitorDto[]> {
+  ): Promise<{ items: VisitorDto[]; totalItems: number }> {
     const ipGiven = !!ip && ip.trim() !== '';
     const kwGiven = !!keyword && keyword.trim() !== '';
     const rawPage = Number(page);
@@ -222,5 +249,72 @@ export default class VisitorController {
     }
 
     return await this.visitorRepository.findStatsAsync({ from, end });
+  }
+
+  @Get('historyByKeywordExact')
+  @ApiOperation({
+    summary: '키워드 완전 일치 방문 기록(정렬 asc|desc, 기본 desc)',
+  })
+  @ApiQuery({ name: 'keyword', type: String, required: true, description: '완전 일치 키워드' })
+  @ApiQuery({
+    name: 'sort',
+    type: String,
+    required: false,
+    description: 'asc | desc (기본 desc)',
+  })
+  @ApiQuery({
+    name: 'page',
+    type: Number,
+    required: false,
+    description: '기본 1 / 페이지당 10개',
+  })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    schema: {
+      example: {
+        items: [
+          {
+            id: 1,
+            userIp: '127.0.0.1',
+            keyword: '청맥병원',
+            city: '부산',
+            dong: '해운대',
+            latitude: '35.1587',
+            longitude: '129.1604',
+            provider: 'KT',
+            platform: 'Mozilla/5.0 ...',
+            createdAt: '2025-09-07T08:50:48.000Z',
+            updatedAt: '2025-09-07T08:50:48.000Z',
+            visitCount: 1,
+            totalPages: 8,
+            keywordStats: [],
+            platformDeviceType: 'desktop',
+            platformDeviceModel: '',
+          },
+        ],
+        totalItems: 73,
+      },
+    },
+  })
+  async getHistoryByKeywordExactAsync(
+    @Query('keyword') keyword: string,
+    @Query('sort') sort?: 'asc' | 'desc',
+    @Query('page') page?: string,
+  ): Promise<{ items: VisitorDto[]; totalItems: number }> {
+    switch (true) {
+      case !!keyword && keyword.trim() !== '':
+        break;
+      default:
+        throw new BadRequestException('keyword는 필수입니다.');
+    }
+
+    const p = Number(page);
+    const effectivePage = Number.isFinite(p) && p > 0 ? p : 1;
+
+    return await this.visitorRepository.findHistoryByKeywordExactAsync({
+      keyword,
+      sort,
+      page: effectivePage,
+    });
   }
 }

@@ -18,7 +18,7 @@ export default class VisitorRepository {
     ip?: string;
     keyword?: string;
     page?: number;
-  }): Promise<VisitorDto[]> {
+  }): Promise<{ items: VisitorDto[]; totalItems: number }> {
     const limit = 10;
 
     const ipGiven = !!params.ip && params.ip.trim() !== '';
@@ -289,7 +289,7 @@ export default class VisitorRepository {
       } as VisitorDto;
     });
 
-    return items;
+    return { items, totalItems };
   }
 
   public async findHistoryByIpAsync(
@@ -662,5 +662,146 @@ export default class VisitorRepository {
     });
 
     return { topKeywords, topIps, topHours };
+  }
+
+  // ✅ 수정: 키워드 완전 일치 히스토리 조회(페이지네이션 + 정렬)
+  public async findHistoryByKeywordExactAsync(params: {
+    keyword: string;
+    sort?: 'asc' | 'desc';
+    page?: number;
+  }): Promise<{ items: VisitorDto[]; totalItems: number }> {
+    const keyword = String(params.keyword ?? '').trim();
+
+    switch (true) {
+      case keyword.length > 0:
+        break;
+      default:
+        return { items: [], totalItems: 0 };
+    }
+
+    const sort = (() => {
+      switch (params.sort) {
+        case 'asc':
+          return 'ASC';
+        default:
+          return 'DESC';
+      }
+    })();
+
+    const limit = 10;
+    const p = Number(params.page ?? 1);
+    const pageForQuery = Number.isFinite(p) && p > 0 ? p : 1;
+    const offset = (pageForQuery - 1) * limit;
+
+    // count
+    const totalItems = await this.entityRepo
+      .createQueryBuilder('e')
+      .where('e.keyword = :keyword', { keyword })
+      .getCount();
+
+    const totalPages = Math.max(1, Math.ceil(totalItems / limit));
+
+    // data
+    const rows = await this.entityRepo
+      .createQueryBuilder('e')
+      .select([
+        'e.id AS id',
+        'e.user_ip AS userIp',
+        'e.keyword AS keyword',
+        'e.city AS city',
+        'e.dong AS dong',
+        'e.latitude AS latitude',
+        'e.longitude AS longitude',
+        'e.provider AS provider',
+        'e.platform AS platform',
+        'e.created_at AS createdAt',
+        'e.updated_at AS updatedAt',
+      ])
+      .where('e.keyword = :keyword', { keyword }) // 완전 일치: '='
+      .orderBy('e.created_at', sort as 'ASC' | 'DESC')
+      .limit(limit)
+      .offset(offset)
+      .getRawMany();
+
+    const extractDeviceInfoFromUA = (
+      uaRaw: unknown,
+    ): { type: 'mobile' | 'desktop' | 'tablet' | 'unknown'; model: string } => {
+      const ua = String(uaRaw ?? '').trim();
+
+      let type: 'mobile' | 'desktop' | 'tablet' | 'unknown' = 'unknown';
+      let model = '';
+
+      switch (true) {
+        case /iPad/i.test(ua):
+          type = 'tablet';
+          break;
+        case /Android/i.test(ua) && /Mobile/i.test(ua):
+          type = 'mobile';
+          break;
+        case /Android/i.test(ua) && !/Mobile/i.test(ua):
+          type = 'tablet';
+          break;
+        case /iPhone/i.test(ua):
+          type = 'mobile';
+          break;
+        case /Mobile/i.test(ua):
+          type = 'mobile';
+          break;
+        case /(Windows NT|Macintosh|X11)/i.test(ua):
+          type = 'desktop';
+          break;
+        default:
+          type = 'unknown';
+          break;
+      }
+
+      switch (true) {
+        case /;\s*([A-Za-z0-9\-_.]+)\s+Build\//.test(ua): {
+          const m = ua.match(/;\s*([A-Za-z0-9\-_.]+)\s+Build\//);
+          model = m?.[1] ?? '';
+          break;
+        }
+        case /(SM-[A-Za-z0-9\\-_.]+)/i.test(ua): {
+          const m = ua.match(/(SM-[A-Za-z0-9\-_.]+)/i);
+          model = m?.[1] ?? '';
+          break;
+        }
+        case /iPhone/i.test(ua):
+          model = 'iPhone';
+          break;
+        case /iPad/i.test(ua):
+          model = 'iPad';
+          break;
+        default:
+          model = '';
+          break;
+      }
+
+      return { type, model };
+    };
+
+    const items: VisitorDto[] = rows.map((r) => {
+      const uaInfo = extractDeviceInfoFromUA(r.platform);
+      return {
+        id: r.id,
+        userIp: r.userIp,
+        keyword: r.keyword, // 그대로(가공 없음)
+        city: r.city,
+        dong: r.dong,
+        latitude: r.latitude,
+        longitude: r.longitude,
+        provider: r.provider,
+        platform: r.platform,
+        createdAt: new Date(r.createdAt),
+        updatedAt: new Date(r.updatedAt),
+        visitCount: 1,
+        totalPages, // ✅ rankByIp와 동일한 방식(첫 아이템에서 읽음)
+        keywordStats: [], // 본 API는 IP 누적 통계 제공 X
+        platformDeviceType: uaInfo.type,
+        platformDeviceModel: uaInfo.model,
+      };
+    });
+
+    return { items, totalItems };
   }
 }
