@@ -727,7 +727,7 @@ export default class VisitorRepository {
     // count
     const totalItems = await this.entityRepo
       .createQueryBuilder('e')
-      .where('e.keyword = :keyword', { keyword })
+      .where('e.keyword LIKE :keyword', { keyword: `%${keyword}%` })
       .getCount();
 
     const totalPages = Math.max(1, Math.ceil(totalItems / limit));
@@ -748,7 +748,7 @@ export default class VisitorRepository {
         'e.created_at AS createdAt',
         'e.updated_at AS updatedAt',
       ])
-      .where('e.keyword = :keyword', { keyword }) // 완전 일치: '='
+      .where('e.keyword LIKE :keyword', { keyword: `%${keyword}%` }) // 부분 일치: LIKE
       .orderBy('e.created_at', sort as 'ASC' | 'DESC')
       .limit(limit)
       .offset(offset)

@@ -230,7 +230,8 @@ export default class VisitorController {
         topKeywords: [{ keyword: '청맥병원', count: 123 }],
         topIps: [{ ip: '1.2.3.4', count: 45 }],
         topHours: [{ hour: 11, hourLabel: '11시~12시', count: 67 }],
-        topRegions: [{ region: '부산 해운대', count: 12 }],
+        topCities: [{ region: '부산광역시', count: 12 }],
+        topRegions: [{ region: '부산광역시 부산진구 부전2동', count: 12 }],
       },
     },
   })
