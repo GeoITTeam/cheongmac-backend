@@ -695,7 +695,6 @@ export default class VisitorRepository {
     return { topKeywords, topIps, topHours, topCities, topRegions };
   }
 
-  // ✅ 수정: 키워드 완전 일치 히스토리 조회(페이지네이션 + 정렬)
   public async findHistoryByKeywordExactAsync(params: {
     keyword: string;
     sort?: 'asc' | 'desc';
@@ -834,5 +833,113 @@ export default class VisitorRepository {
     });
 
     return { items, totalItems };
+  }
+
+  public async findStatsByKeywordMonthlyAsync(params: { from: string; end: string }): Promise<{
+    items: Array<{
+      month: string;
+      keywords: Array<{ keyword: string; count: number }>;
+    }>;
+  }> {
+    const normalizeMonth = (v: string): string => {
+      const s = String(v ?? '').trim();
+      return s.slice(0, 7);
+    };
+
+    const fromMonth = normalizeMonth(params.from);
+    const endMonth = normalizeMonth(params.end);
+
+    const fromAt = `${fromMonth}-01 00:00:00`;
+
+    const calcNextMonthFirst = (ym: string): string => {
+      const y = Number(ym.slice(0, 4));
+      const m = Number(ym.slice(5, 7));
+
+      let ny = y;
+      let nm = m + 1;
+
+      switch (true) {
+        case nm === 13:
+          ny = y + 1;
+          nm = 1;
+          break;
+        default:
+          break;
+      }
+
+      return `${String(ny).padStart(4, '0')}-${String(nm).padStart(2, '0')}-01 00:00:00`;
+    };
+
+    const endExclusiveAt = calcNextMonthFirst(endMonth);
+
+    const sql = `
+    WITH base AS (
+      SELECT keyword
+      FROM \`logs_dbo\`.\`entrances_power\`
+      WHERE created_at >= CONVERT_TZ(?, '+09:00', '+00:00')
+        AND created_at <  CONVERT_TZ(?, '+09:00', '+00:00')
+    ),
+    agg AS (
+      SELECT
+        keyword,
+        COUNT(*) AS cnt
+      FROM base
+      GROUP BY keyword
+    ),
+    ranked AS (
+      SELECT
+        keyword,
+        cnt,
+        ROW_NUMBER() OVER (ORDER BY cnt DESC, keyword ASC) AS rn
+      FROM agg
+    )
+    SELECT JSON_ARRAYAGG(JSON_OBJECT('keyword', t.keyword, 'count', t.cnt)) AS keywords
+    FROM (
+      SELECT keyword, cnt
+      FROM ranked
+      ORDER BY cnt DESC, keyword ASC
+    ) t;
+  `;
+
+    const rows = await this.dataSource.query(sql, [fromAt, endExclusiveAt]);
+
+    let keywords: Array<{ keyword: string; count: number }> = [];
+
+    const raw = rows?.[0]?.keywords;
+
+    switch (true) {
+      case raw !== undefined && raw !== null: {
+        try {
+          const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+
+          switch (Array.isArray(parsed)) {
+            case true:
+              keywords = parsed.map((x: any) => ({
+                keyword: String(x?.keyword ?? ''),
+                count: Number(x?.count ?? 0),
+              }));
+              break;
+            default:
+              keywords = [];
+              break;
+          }
+        } catch {
+          keywords = [];
+        }
+        break;
+      }
+      default:
+        keywords = [];
+        break;
+    }
+
+    return {
+      items: [
+        {
+          month: 'TOTAL',
+          keywords,
+        },
+      ],
+    };
   }
 }

@@ -321,4 +321,52 @@ export default class VisitorController {
       page: effectivePage,
     });
   }
+
+  @Get('statsByKeywordMonthly')
+  @ApiOperation({
+    summary: '해당 기간(KST) 동안 월별 키워드 유입 TOP 통계',
+  })
+  @ApiQuery({ name: 'from', type: String, required: true, description: 'YYYY-MM (KST)' })
+  @ApiQuery({ name: 'end', type: String, required: true, description: 'YYYY-MM (KST)' })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    schema: {
+      example: {
+        items: [
+          {
+            month: 'TOTAL',
+            keywords: [
+              { keyword: '청맥병원', count: 614 },
+              { keyword: '부산청맥병원', count: 133 },
+            ],
+          },
+        ],
+      },
+    },
+  })
+  async getStatsByKeywordMonthlyAsync(
+    @Query('from') from: string,
+    @Query('end') end: string,
+  ): Promise<{
+    items: Array<{
+      month: string;
+      keywords: Array<{ keyword: string; count: number }>;
+    }>;
+  }> {
+    const isValidMonth = (v: string): boolean => {
+      const s = String(v ?? '').trim();
+      return /^\d{4}-\d{2}$/.test(s) || /^\d{4}-\d{2}-\d{2}$/.test(s);
+    };
+
+    switch (true) {
+      case !from || !end:
+        throw new BadRequestException('from, end는 필수입니다.');
+      case !isValidMonth(from) || !isValidMonth(end):
+        throw new BadRequestException('from, end는 YYYY-MM 형식이어야 합니다. (또는 YYYY-MM-DD)');
+      default:
+        break;
+    }
+
+    return await this.visitorRepository.findStatsByKeywordMonthlyAsync({ from, end });
+  }
 }
